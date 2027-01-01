@@ -42,7 +42,9 @@ test("deploy script never prints the Cloudflare token", () => {
 });
 
 test("deploy script explains the missing token and exits non-zero", () => {
-  const result = runScript([]);
+  // The test runs from a feature branch; bypass only the deploy-branch guard so
+  // the missing-token preflight is the condition under test.
+  const result = runScript([], { DEPLOY_ALLOW_DIRTY: "1" });
   assert.notEqual(result.status, 0);
   assert.match(result.stderr, /CLOUDFLARE_API_TOKEN is required/);
 });
