@@ -85,7 +85,7 @@ AI_ASSISTANT_GROQ_ENABLED = "true"
 AI_ASSISTANT_OPENROUTER_ENABLED = "true"
 AI_ASSISTANT_OPENROUTER_MODEL = "openrouter/auto"
 AI_ASSISTANT_OPENROUTER_WEB_SEARCH_MODEL = "openrouter/auto"
-AI_ASSISTANT_AUTO_ORDER = "deepseek,glm,relink,cloudflare,openrouter,openai,anthropic,groq,gemini,compat"
+AI_ASSISTANT_AUTO_ORDER = "deepseek,glm,gemini,relink,cloudflare,openrouter,openai,anthropic,groq,compat"
 AI_ASSISTANT_CLOUDFLARE_MODEL = "@cf/openai/gpt-oss-20b"
 CLOUDFLARE_ACCOUNT_ID = "1c4561d1aac72e57a74f1e8737cb5728"
 

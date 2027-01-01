@@ -66,7 +66,7 @@ test("production Copilot runs Cloudflare, Gemini and OpenRouter in failover orde
   assert.match(wrangler, /AI_ASSISTANT_GEMINI_ENABLED = "true"/);
   assert.match(wrangler, /AI_ASSISTANT_CLOUDFLARE_ENABLED = "true"/);
   assert.match(wrangler, /AI_ASSISTANT_ANTHROPIC_ENABLED = "true"/);
-  assert.match(wrangler, /AI_ASSISTANT_AUTO_ORDER = "deepseek,glm,relink,cloudflare,openrouter,openai,anthropic,groq,gemini,compat"/);
+  assert.match(wrangler, /AI_ASSISTANT_AUTO_ORDER = "deepseek,glm,gemini,relink,cloudflare,openrouter,openai,anthropic,groq,compat"/);
   assert.match(wrangler, /AI_ASSISTANT_CLOUDFLARE_MODEL = "@cf\/openai\/gpt-oss-20b"/);
   assert.match(wrangler, /AI_ASSISTANT_OPENROUTER_ENABLED = "true"/);
   assert.match(adapter, /openrouter: \{/);
