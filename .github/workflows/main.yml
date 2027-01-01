@@ -1085,7 +1085,7 @@ jobs:
           grep -Fq 'clinical-workspace-clean.css?v=20261216-clean-shell-v1' <<< "$html"
           grep -Fq 'kedaicerita-dashboard.css?v=20261227-responsive-layout-v5' <<< "$html"
           grep -Fq 'kedaicerita-dashboard.js?v=20261227-kc-dashboard-v2' <<< "$html"
-          api_version="$(wait_for_api_release "$base" "1.47.0" "apex domain")"
+          api_version="$(wait_for_api_release "$base" "1.48.0" "apex domain")"
           drawing_html="$(wait_for_page_content "$base/sesi-menggambar.html" 'Unggah hasil gambar HTP (satu paket)' 'Sesi Menggambar client form')"
           grep -Fq 'photo-htp' <<< "$drawing_html"
           grep -Fq 'drawing-session-client-v7.js' <<< "$drawing_html"
@@ -1124,7 +1124,7 @@ jobs:
           grep -Fq 'grid-template-columns:minmax(0,1fr) minmax(0,1fr)' <<< "$www_login_glass_css"
           if grep -Fq '<button id="btn-cancel-pin"' <<< "$html"; then echo "::error::Obsolete login clear button is still present"; exit 1; fi
           if grep -Fq '<button id="btn-cancel-pin"' <<< "$www_html"; then echo "::error::Obsolete login clear button is still present on www"; exit 1; fi
-          www_api_version="$(wait_for_api_release "https://kedaicerita.kevintimotiussimarmata.workers.dev" "1.47.0" "www domain")"
+          www_api_version="$(wait_for_api_release "https://kedaicerita.kevintimotiussimarmata.workers.dev" "1.48.0" "www domain")"
           grep -Fq 'assistant-floating.css?v=20261231-hasil-terpadu-v2' <<< "$html"
           grep -Fq 'questionnaire-ui.css?v=20261213-responsive-v1' <<< "$html"
           grep -Fq 'Ruang tenang untuk bercerita dan menjaga dirimu.' <<< "$html"
