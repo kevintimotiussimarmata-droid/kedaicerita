@@ -252,7 +252,7 @@ export async function callGeneralAssistantProvider(provider, env, messages, opti
         headers: {
           "content-type": "application/json",
           Authorization: "Bearer " + env.OPENROUTER_API_KEY.trim(),
-          "HTTP-Referer": "https://kedaicerita.dheryfinandaaa.workers.dev",
+          "HTTP-Referer": "https://kedaicerita.kevintimotiussimarmata.workers.dev",
           "X-Title": "Asesmen Klinis App AI Copilot"
         },
         body: JSON.stringify({

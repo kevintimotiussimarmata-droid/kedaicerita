@@ -1215,7 +1215,7 @@ export default {
 };
 
 
-const DEFAULT_VAPID_SUBJECT = "https://kedaicerita.dheryfinandaaa.workers.dev";
+const DEFAULT_VAPID_SUBJECT = "https://kedaicerita.kevintimotiussimarmata.workers.dev";
 const getVapidPublicKey = (env) => String(env?.VAPID_PUBLIC_KEY || "").trim();
 const getVapidSubject = (env) => String(env?.VAPID_SUBJECT || DEFAULT_VAPID_SUBJECT).trim();
 
@@ -6906,7 +6906,7 @@ async function callGeneralAssistantWebSearch(env, messages) {
       headers: {
         "content-type": "application/json",
         Authorization: "Bearer " + env.OPENROUTER_API_KEY.trim(),
-        "HTTP-Referer": "https://kedaicerita.dheryfinandaaa.workers.dev",
+        "HTTP-Referer": "https://kedaicerita.kevintimotiussimarmata.workers.dev",
         "X-Title": "Asesmen Klinis App AI Copilot"
       },
       body: JSON.stringify({

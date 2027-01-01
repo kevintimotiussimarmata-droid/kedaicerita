@@ -14,7 +14,7 @@ set -euo pipefail
 root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$root"
 
-base="${DEPLOY_BASE_URL:-https://kedaicerita.dheryfinandaaa.workers.dev}"
+base="${DEPLOY_BASE_URL:-https://kedaicerita.kevintimotiussimarmata.workers.dev}"
 wrangler_version="${DEPLOY_WRANGLER_VERSION:-4.171.0}"
 dry_run=0
 smoke_only=0

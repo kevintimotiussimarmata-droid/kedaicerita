@@ -599,7 +599,7 @@ export function resolveFiveProviderExecutor(env = {}, fetchImpl = fetch) {
         } else {
           headers.Authorization = "Bearer " + cfg.apiKey;
           if (key === "openrouter") {
-            headers["HTTP-Referer"] = "https://kedaicerita.dheryfinandaaa.workers.dev";
+            headers["HTTP-Referer"] = "https://kedaicerita.kevintimotiussimarmata.workers.dev";
             headers["X-Title"] = "Asesmen Klinis App v1.44";
           }
           const models = {

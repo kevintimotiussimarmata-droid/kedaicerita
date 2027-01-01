@@ -20,7 +20,7 @@ test("automatic Cloudflare deployment smoke test follows the Worker semantic rel
   const version = productionVersion();
   assert.ok(mainWorkflow.includes('wait_for_api_release "$base" "' + version + '" "apex domain"'),
     "automatic production smoke test must expect Worker version " + version);
-  assert.ok(mainWorkflow.includes('wait_for_api_release "https://kedaicerita.dheryfinandaaa.workers.dev" "' + version + '" "www domain"'),
+  assert.ok(mainWorkflow.includes('wait_for_api_release "https://kedaicerita.kevintimotiussimarmata.workers.dev" "' + version + '" "www domain"'),
     "www production smoke test must expect Worker version " + version);
   assert.ok(mainWorkflow.includes("Production smoke test passed: Worker API v" + version + " and app shell v" + version),
     "production smoke summary must report the same semantic release");

@@ -12,11 +12,11 @@ test("production smoke test waits for the new Worker API release on both custom 
   assert.match(workflow, /for attempt in \$\(seq 1 90\)/);
   assert.match(workflow, /sleep 2/);
   assert.match(workflow, /wait_for_api_release "\$base" "1\.47.0" "apex domain"/);
-  assert.match(workflow, /wait_for_api_release "https:\/\/kedaicerita\.dheryfinandaaa\.workers\.dev" "1\.47.0" "www domain"/);
+  assert.match(workflow, /wait_for_api_release "https:\/\/kedaicerita\.kevintimotiussimarmata\.workers\.dev" "1\.47.0" "www domain"/);
   assert.match(workflow, /wait_for_page_assets\(\)/);
   assert.match(workflow, /wait_for_page_assets "\$base\/" 'apex HTML with the current release assets'/);
   assert.match(workflow, /wait_for_page_content "\$base\/sw-v11\.js" '\/clinical-workspace-clean\.css\?v=20261216-clean-shell-v1'/);
-  assert.match(workflow, /wait_for_page_assets "https:\/\/kedaicerita\.dheryfinandaaa\.workers\.dev\/" 'www HTML with the current release assets'/);
+  assert.match(workflow, /wait_for_page_assets "https:\/\/kedaicerita\.kevintimotiussimarmata\.workers\.dev\/" 'www HTML with the current release assets'/);
   assert.match(workflow, /did not expose API release/);
   assert.doesNotMatch(workflow, /d\.get\("version"\) == "1\.22"/);
 });

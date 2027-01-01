@@ -12,7 +12,7 @@ Before planning, auditing, or changing code, load `.ai/bootstrap/boot.md` and `.
 
 ## Environment notes for agents
 
-- `kedaicerita.my` does not resolve from the sandbox; use `https://kedaicerita.dheryfinandaaa.workers.dev` for live checks.
+- `kedaicerita.my` does not resolve from the sandbox; use `https://kedaicerita.kevintimotiussimarmata.workers.dev` for live checks.
 - Deploy verification without GitHub API: `GET /api/version` returns `version`, `buildId`, `deployedAt`; asset freshness is confirmed by fetching `/` and the versioned asset URLs.
 - GitHub Actions can be disabled at the account level ("Actions has been disabled for this user", HTTP 422 on dispatch). Pushes then stop creating runs even though the code is fine; ask the owner to re-enable Actions under Billing instead of rewriting the workflow.
 - The production smoke step retries a page until every asset in the release appears (`wait_for_page_assets`); bump the asset versions in `index.html`, `sw-v11.js`, `.github/workflows/main.yml`, and the tests together, otherwise the smoke check fails on stale edge HTML.

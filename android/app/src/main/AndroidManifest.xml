@@ -51,7 +51,7 @@
                 <category android:name="android.intent.category.BROWSABLE" />
                 <data android:scheme="https" android:host="kedaicerita.my.id" android:pathPrefix="/jurnal/" />
                 <data android:scheme="https" android:host="www.kedaicerita.my.id" android:pathPrefix="/jurnal/" />
-                <data android:scheme="https" android:host="kedaicerita.dheryfinandaaa.workers.dev" android:pathPrefix="/jurnal/" />
+                <data android:scheme="https" android:host="kedaicerita.kevintimotiussimarmata.workers.dev" android:pathPrefix="/jurnal/" />
             </intent-filter>
         </activity>
     </application>

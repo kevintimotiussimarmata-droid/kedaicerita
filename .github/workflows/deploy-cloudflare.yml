@@ -72,7 +72,7 @@ jobs:
         shell: bash
         run: |
           set -euxo pipefail
-          base="https://kedaicerita.dheryfinandaaa.workers.dev"
+          base="https://kedaicerita.kevintimotiussimarmata.workers.dev"
           ok=0
           for attempt in $(seq 1 15); do
             body="$(curl --silent --show-error --location --max-time 15 "$base/api/version?deploy_check=$GITHUB_SHA-$attempt" || true)"
@@ -140,7 +140,7 @@ jobs:
           grep -Fq 'results.hidden = !verified || drawingPermissions.canReview !== true' /tmp/psych-tools-workflow.js
           grep -Fq 'drawingPermissionsPromiseToken' /tmp/psych-tools-workflow.js
           grep -Fq 'latest.counselorToken === token' /tmp/psych-tools-workflow.js
-          for base in "https://kedaicerita.dheryfinandaaa.workers.dev"; do
+          for base in "https://kedaicerita.kevintimotiussimarmata.workers.dev"; do
             status=$(curl --silent --show-error --location --output /tmp/drawing-unauth.json --write-out '%{http_code}' "$base/api/drawing/session?token=invalid")
             test "$status" = "401"
             status=$(curl --silent --show-error --location --output /tmp/drawing-results-unauth.json --write-out '%{http_code}' "$base/api/drawing/results?clientId=CLI-TEST")

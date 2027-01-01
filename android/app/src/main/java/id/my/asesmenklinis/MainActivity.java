@@ -31,7 +31,7 @@ public class MainActivity extends Activity {
     private static final String APP_HOST = "kedaicerita.my.id";
     private static final String WWW_HOST = "www.kedaicerita.my.id";
     // Alamat lama tetap dipercaya agar tautan yang sudah dikirim ke klien tidak mati.
-    private static final String LEGACY_HOST = "kedaicerita.dheryfinandaaa.workers.dev";
+    private static final String LEGACY_HOST = "kedaicerita.kevintimotiussimarmata.workers.dev";
     private static final int FILE_CHOOSER_REQUEST = 4107;
     private static final int MEDIA_PERMISSION_REQUEST = 4108;
 
