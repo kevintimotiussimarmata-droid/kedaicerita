@@ -35,6 +35,17 @@
       return;
     }
 
+    // Cognitive Lab is a separate performance-task module, not part of the Sesi 1–25 self-report catalogue.
+    if (!sessionTools.querySelector("[data-cognitive-lab-entry]")) {
+      const labEntry = document.createElement("a");
+      labEntry.href = "cognitive-lab.html";
+      labEntry.dataset.cognitiveLabEntry = "true";
+      labEntry.className = "block rounded-2xl border border-violet-200 bg-white p-4 mb-4 shadow-sm hover:border-violet-400 focus:outline-none focus:ring-2 focus:ring-violet-500";
+      labEntry.setAttribute("aria-label", "Buka Cognitive Lab, tes performa kognitif objektif");
+      labEntry.innerHTML = '<div class="flex flex-wrap items-center justify-between gap-3"><div><p class="text-xs font-bold uppercase tracking-wider text-violet-700">Modul terpisah · V1</p><h2 class="text-lg font-bold text-slate-900">Cognitive Lab</h2><p class="text-sm text-slate-600">Stroop · Go/No-Go · Reaction Time · CPT · Digit Span</p></div><span class="rounded-xl bg-violet-700 px-4 py-2 text-sm font-semibold text-white">Buka Lab</span></div>';
+      sessionTools.prepend(labEntry);
+    }
+
     const reportHeader = document.getElementById("report-client-title")?.closest(".glass-panel");
     const alerts = document.getElementById("clinical-alerts");
     const validity = document.getElementById("response-validity-box");
