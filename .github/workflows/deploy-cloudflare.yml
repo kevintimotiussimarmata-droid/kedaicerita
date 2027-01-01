@@ -53,14 +53,14 @@ jobs:
       - name: Verify Cloudflare API token and account access
         env:
           CF_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          CF_ACCOUNT_ID: 1a72712c9c52e134d15af29a30a26a20
+          CF_ACCOUNT_ID: 1c4561d1aac72e57a74f1e8737cb5728
         shell: bash
         run: bash .github/scripts/verify-cloudflare-token.sh
 
       - name: Deploy Worker and complete static asset manifest
         env:
           CLOUDFLARE_API_TOKEN: ${{ env.CF_API_TOKEN_NORMALIZED }}
-          CLOUDFLARE_ACCOUNT_ID: 1a72712c9c52e134d15af29a30a26a20
+          CLOUDFLARE_ACCOUNT_ID: 1c4561d1aac72e57a74f1e8737cb5728
         run: |
           if [ -z "$CLOUDFLARE_API_TOKEN" ]; then
             echo "::error::GitHub Actions secret CLOUDFLARE_API_TOKEN is missing."
