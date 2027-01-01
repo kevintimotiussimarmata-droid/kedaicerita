@@ -2,7 +2,14 @@
 // Each provider is disabled unless its dedicated AI_ASSISTANT_*_ENABLED flag is true.
 import { resolveOpenAiCompatibleEndpoint } from "./multi-provider-tri-ai.js";
 
-const PROVIDER_ORDER = ["gemini", "groq", "openai", "cloudflare", "openrouter", "anthropic", "compat"];
+// OpenAI-compatible providers for the general assistant only (never clinical routes).
+const EXTRA = {
+  deepseek: { flag: "AI_ASSISTANT_DEEPSEEK_ENABLED", key: "DEEPSEEK_API_KEY", modelVar: "AI_ASSISTANT_DEEPSEEK_MODEL", model: "deepseek-flash", url: "https://api.deepseek.com/chat/completions" },
+  glm: { flag: "AI_ASSISTANT_GLM_ENABLED", key: "GLM_API_KEY", modelVar: "AI_ASSISTANT_GLM_MODEL", model: "glm-5.3", url: "https://api.z.ai/api/paas/v4/chat/completions" },
+  relink: { flag: "AI_ASSISTANT_RELINK_ENABLED", key: "RELINKGATEWAY_API_KEY", modelVar: "AI_ASSISTANT_RELINK_MODEL", model: "", url: "https://api.relink-gateway.biz.id/v1/chat/completions" }
+};
+
+const PROVIDER_ORDER = ["deepseek", "glm", "relink", "gemini", "groq", "openai", "cloudflare", "openrouter", "anthropic", "compat"];
 
 function enabled(value) {
   return String(value || "false").toLowerCase() === "true";
@@ -54,9 +61,18 @@ export function assistantProviderStatus(env = {}) {
     }
   };
 
+  for (const [name, extra] of Object.entries(EXTRA)) {
+    providers[name] = {
+      enabled: enabled(env[extra.flag]),
+      credentialConfigured: Boolean(String(env[extra.key] || "").trim()),
+      model: String(env[extra.modelVar] || extra.model),
+      integrationImplemented: true
+    };
+  }
+
   for (const [name, item] of Object.entries(providers)) {
     item.available = item.enabled && item.credentialConfigured &&
-      ((name !== "cloudflare" && name !== "compat") || Boolean(item.model.trim()));
+      ((name !== "cloudflare" && name !== "compat" && name !== "relink") || Boolean(item.model.trim()));
     item.reason = item.available ? "ready" :
       !item.enabled ? "disabled_by_owner" :
       !item.credentialConfigured ? "missing_credential_or_binding" :
@@ -124,7 +140,7 @@ function normalizeGeminiContents(messages) {
 
 function extractText(provider, data) {
   let text = "";
-  if (provider === "openai" || provider === "groq" || provider === "openrouter" || provider === "compat") {
+  if (provider === "openai" || provider === "groq" || provider === "openrouter" || provider === "compat" || Object.hasOwn(EXTRA, provider)) {
     const content = data && data.choices && data.choices[0] && data.choices[0].message && data.choices[0].message.content;
     text = typeof content === "string" ? content :
       Array.isArray(content) ? content.map(part => part && part.text || "").join("\n") : "";
@@ -183,6 +199,11 @@ export async function callGeneralAssistantProvider(provider, env, messages, opti
     error.code = "ASSISTANT_GEMINI_NONCLINICAL_SCOPE_ONLY";
     throw error;
   }
+  if (Object.hasOwn(EXTRA, provider) && isGeminiNonClinicalRequest(messages)) {
+    const error = new Error("Provider " + provider + " hanya untuk informasi umum, bukan untuk kasus atau data klien.");
+    error.code = "ASSISTANT_NONCLINICAL_SCOPE_ONLY";
+    throw error;
+  }
   const maxTokens = Math.min(1800, Math.max(128, Number(options.maxOutputTokens) || 1200));
   const timeoutMs = Math.min(30000, Math.max(5000, Number(options.timeoutMs) || (provider === "cloudflare" ? 28000 : 20000)));
   const { controller, clear } = createTimeout(timeoutMs);
@@ -191,7 +212,20 @@ export async function callGeneralAssistantProvider(provider, env, messages, opti
     : String(options.systemInstruction || "Anda adalah asisten umum yang membantu secara akurat, jelas, dan sopan. Jangan mengaku mengakses data aplikasi. Jangan membuat diagnosis atau keputusan klinis.");
   try {
     let data;
-    if (provider === "groq") {
+    if (Object.hasOwn(EXTRA, provider)) {
+      const extra = EXTRA[provider];
+      const response = await fetch(extra.url, {
+        method: "POST",
+        headers: { "content-type": "application/json", Authorization: "Bearer " + env[extra.key].trim() },
+        body: JSON.stringify({
+          model: config.model,
+          messages: [{ role: "system", content: system }, ...messages],
+          max_tokens: maxTokens
+        }),
+        signal: controller.signal
+      });
+      data = await readProviderJson(response, provider);
+    } else if (provider === "groq") {
       const response = await fetch("https://api.groq.com/openai/v1/chat/completions", {
         method: "POST",
         headers: { "content-type": "application/json", Authorization: "Bearer " + env.GROQ_API_KEY.trim() },

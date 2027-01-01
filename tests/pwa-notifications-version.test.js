@@ -75,7 +75,7 @@ test("installed PWA fetches current deployed scripts before using offline cache"
  assert.ok(sw.includes('/clinical-workspace-clean.css?v=20261216-clean-shell-v1'));
  assert.ok(!sw.includes('/theme-modern-lavender-counselor.css?v=20261212-counselor-palette-v2'));
  assert.ok(sw.includes('/assistant-floating.css?v=20261231-hasil-terpadu-v2'));
- assert.ok(sw.includes('/assistant-floating.js?v=20261231-hasil-terpadu-v2'));
+ assert.ok(sw.includes('/assistant-floating.js?v=20270102-ai-baru-v1'));
  assert.ok(!sw.includes('/counselor-workspace-redesign.css?v=20261214-profile-profession-v1'));
  assert.ok(sw.includes('/counselor-workspace-redesign.js?v=20261214-layout3'));
  assert.match(sw,/fetch\(request,\{cache:"no-store"\}\)/);

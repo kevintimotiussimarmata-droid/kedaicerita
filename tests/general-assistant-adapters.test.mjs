@@ -232,7 +232,7 @@ test("provider status and default automatic order include the supported OpenRout
     AI: { run: async () => ({ response: "ok" }) }
   };
   const status = assistantProviderStatus(env);
-  assert.deepEqual(status.order, ["gemini", "groq", "openai", "cloudflare", "openrouter", "anthropic", "compat"]);
+  assert.deepEqual(status.order, ["deepseek", "glm", "relink", "gemini", "groq", "openai", "cloudflare", "openrouter", "anthropic", "compat"]);
   assert.deepEqual(getGeneralAssistantProviderOrder(env), ["gemini", "openai", "cloudflare"]);
 });
 
@@ -300,4 +300,16 @@ test("Gemini rejects client drawing requests before network", async () => {
     );
     assert.equal(called, false);
   } finally { globalThis.fetch = originalFetch; }
+});
+
+test("DeepSeek and GLM call their own endpoints; RelinkGateway stays off without a model", async () => {
+  const env = { AI_ASSISTANT_DEEPSEEK_ENABLED: "true", DEEPSEEK_API_KEY: "k1", AI_ASSISTANT_GLM_ENABLED: "true", GLM_API_KEY: "k2", AI_ASSISTANT_RELINK_ENABLED: "true", RELINKGATEWAY_API_KEY: "k3" };
+  assert.deepEqual(assistantProviderStatus(env).available, ["deepseek", "glm"]);
+  const originalFetch = globalThis.fetch;
+  const urls = [];
+  globalThis.fetch = async url => { urls.push(url); return new Response(JSON.stringify({ choices: [{ message: { content: "ok" } }] })); };
+  try {
+    for (const name of ["deepseek", "glm"]) await callGeneralAssistantProvider(name, env, [{ role: "user", content: "Apa itu empati?" }]);
+  } finally { globalThis.fetch = originalFetch; }
+  assert.deepEqual(urls, ["https://api.deepseek.com/chat/completions", "https://api.z.ai/api/paas/v4/chat/completions"]);
 });

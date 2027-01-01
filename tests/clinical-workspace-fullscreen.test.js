@@ -64,5 +64,5 @@ test("mobile AI Copilot opens an accessible, keyboard-safe modern conversation w
   assert.ok(assistant.includes('document.body.classList.toggle("gaa-panel-open", modalOpen)'));
   assert.ok(assistant.includes('event.key === "Escape" && state.open'));
   assert.ok(html.includes("assistant-floating.css?v=20261231-hasil-terpadu-v2"));
-  assert.ok(html.includes("assistant-floating.js?v=20261231-hasil-terpadu-v2"));
+  assert.ok(html.includes("assistant-floating.js?v=20270102-ai-baru-v1"));
 });

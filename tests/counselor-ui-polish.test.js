@@ -119,6 +119,6 @@ test("AI Copilot and dashboard recovery remain independent of the replaced shell
   const recoveryStyles = dashboardRecovery.slice(start, end);
   assert.ok(recoveryStyles.includes("#dashboard-recovery-content"));
   assert.ok(!recoveryStyles.includes("#counselor-bottom-nav"));
-  assert.ok(html.includes("assistant-floating.js?v=20261231-hasil-terpadu-v2"));
+  assert.ok(html.includes("assistant-floating.js?v=20270102-ai-baru-v1"));
   assert.ok(html.includes("dashboard-recovery.js?v=20261231-perbaikan-audit-v4"));
 });
