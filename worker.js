@@ -9302,7 +9302,9 @@ if (body.type === "client_record_guarded_put") {
               const state=await txn.get("client-session-write:"+sessionKey);
               if (!state) continue;
               const finalizing=Boolean(state.finalizing && Number(state.finalizingUntil)>now);
-              const writers=Number(state.writerExpiresAt)>now?Number(state.activeWriters)||0:0;
+              const writerExpiresAt=Number(state.writerExpiresAt);
+              const leaseExpired=Number.isFinite(writerExpiresAt)&&writerExpiresAt>0&&writerExpiresAt<=now;
+              const writers=leaseExpired?0:Number(state.activeWriters)||0;
               if (finalizing || writers>0) return {ok:false,reason:"client_write_in_progress"};
             }
             const tombstone={clientId,deletedAt:now,version:1};
