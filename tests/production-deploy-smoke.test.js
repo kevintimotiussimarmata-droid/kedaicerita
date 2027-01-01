@@ -1,0 +1,78 @@
+const test = require("node:test");
+const assert = require("node:assert/strict");
+const fs = require("node:fs");
+
+const workflow = fs.readFileSync(".github/workflows/main.yml", "utf8");
+const deployWorkflow = fs.readFileSync(".github/workflows/deploy-cloudflare.yml", "utf8");
+
+test("production smoke test waits for the new Worker API release on both custom domains", () => {
+  assert.match(workflow, /wait_for_api_release\(\)/);
+  assert.match(workflow, /wait_for_page_content\(\)/);
+  assert.doesNotMatch(workflow, /expected_build_id/);
+  assert.match(workflow, /for attempt in \$\(seq 1 90\)/);
+  assert.match(workflow, /sleep 2/);
+  assert.match(workflow, /wait_for_api_release "\$base" "1\.47.0" "apex domain"/);
+  assert.match(workflow, /wait_for_api_release "https:\/\/kedaicerita\.dheryfinandaaa\.workers\.dev" "1\.47.0" "www domain"/);
+  assert.match(workflow, /wait_for_page_assets\(\)/);
+  assert.match(workflow, /wait_for_page_assets "\$base\/" 'apex HTML with the current release assets'/);
+  assert.match(workflow, /wait_for_page_content "\$base\/sw-v11\.js" '\/clinical-workspace-clean\.css\?v=20261216-clean-shell-v1'/);
+  assert.match(workflow, /wait_for_page_assets "https:\/\/kedaicerita\.dheryfinandaaa\.workers\.dev\/" 'www HTML with the current release assets'/);
+  assert.match(workflow, /did not expose API release/);
+  assert.doesNotMatch(workflow, /d\.get\("version"\) == "1\.22"/);
+});
+
+
+test("production smoke verifies KedaiCerita split-screen login, clean workspace, and removal of the clear button", () => {
+  assert.ok(workflow.includes("grid-template-columns:minmax(0,1fr) minmax(0,1fr)"));
+  assert.ok(workflow.includes("clinical-workspace-clean.css?v=20261216-clean-shell-v1"));
+  assert.ok(workflow.includes('<button id="btn-cancel-pin"'));
+  assert.ok(workflow.includes("asesmen-klinis-shell-v92-assessment-dashboard-v2-"));
+  assert.ok(workflow.includes("counselor-login-glass.css?v=20261227-kedaicerita-v1"));
+  assert.ok(workflow.includes("Ruang tenang untuk bercerita dan menjaga dirimu."));
+});
+
+test("production smoke verifies optional HIV archive and integrated PDF assets", () => {
+  assert.match(workflow, /client-records-v20261210\.js/);
+  assert.match(workflow, /integrated_report_js=.*integrated-assessment-report-v20261210\.js/);
+  assert.match(workflow, /integrated_report_js=.*integrated-assessment-report-v20261210\.js/);
+  assert.match(workflow, /Muat arsip HIV/);
+  assert.match(workflow, /consent\.accepted===true/);
+});
+
+ 
+test("production smoke reports the exact failing command instead of an opaque exit code", () => {
+  assert.match(workflow, /trap .*Production smoke verification failed.*BASH_COMMAND.* ERR/);
+  assert.match(workflow, /set -x/);
+});
+
+const html = fs.readFileSync("index.html", "utf8");
+const serviceWorker = fs.readFileSync("sw-v11.js", "utf8");
+
+test("Menu 6 personality client asset is synchronized across HTML, PWA, and production smoke", () => {
+  const personalityHtml = fs.readFileSync("personality-assessment.html", "utf8");
+  assert.ok(personalityHtml.includes("personality-assessment-client.js?v=menu6-assessments-v3"));
+  assert.ok(serviceWorker.includes("/personality-assessment-client.js?v=menu6-assessments-v3"));
+  assert.ok(workflow.includes("personality-assessment-client.js?v=menu6-assessments-v3"));
+  assert.ok(workflow.includes("personality-client.js?v=menu6-mbti40-v4"), "Production smoke must verify the current standalone MBTI client URL");
+  assert.ok(workflow.includes("signatureDrawn=true"), "Production smoke must verify the deployed signature stroke guard");
+  assert.ok(workflow.includes("/personality-client.js?v=menu6-mbti40-v4"), "Production smoke must verify the current PWA MBTI asset URL");
+});
+
+
+test("KedaiCerita dashboard assets and release are wired into the PWA shell", () => {
+  const index = fs.readFileSync("index.html", "utf8");
+  const shell = fs.readFileSync("sw-v11.js", "utf8");
+  const dashboard = fs.readFileSync("dashboard-ui.js", "utf8");
+  const drawer = fs.readFileSync("dashboard-drawer-navigation.js", "utf8");
+  assert.ok(index.includes("kedaicerita-dashboard.css?v=20261227-responsive-layout-v5"));
+  assert.ok(index.includes("kedaicerita-dashboard.js?v=20261227-kc-dashboard-v2"));
+  assert.ok(shell.includes("/kedaicerita-dashboard.css?v=20261227-responsive-layout-v5"));
+  assert.ok(shell.includes("/kedaicerita-dashboard.js?v=20261227-kc-dashboard-v2"));
+  assert.match(drawer, /window\.innerWidth < 900/);
+  assert.ok(dashboard.includes('displayLabel:"Dashboard"'));
+  assert.ok(dashboard.includes('displayLabel:"Alat Test Psikologi"'));
+  assert.ok(dashboard.includes('label:"Jurnaling Klien"'));
+  assert.ok(dashboard.includes('displayLabel:"Telehealth Session"'));
+  assert.ok(dashboard.includes('data-section="billing"'));
+  assert.ok(dashboard.includes('aria-current","page"'));
+});

@@ -1,0 +1,227 @@
+/* Hasil Asesmen dashboard v1.48.0 */
+body.counselor-dashboard-active #assessment-score-section.hasil-page { width:100%; max-width:none; }
+.assessment-dashboard-shell { margin:0 0 22px; color:#30254b; }
+.assessment-dashboard-heading { display:flex; align-items:flex-end; justify-content:space-between; gap:16px; padding:22px 24px; border:1px solid #e8e3f4; border-radius:22px; background:linear-gradient(120deg,#f7f3ff 0%,#f2fbfa 100%); box-shadow:0 10px 28px rgba(67,47,112,.07); }
+.assessment-dashboard-heading-copy { min-width:0; }
+.assessment-dashboard-eyebrow { display:block; margin-bottom:7px; color:#6e55a5; font-size:.68rem; font-weight:800; letter-spacing:.13em; }
+.assessment-dashboard-heading h2 { margin:0; color:#34244f; font-size:clamp(1.35rem,2.7vw,2rem); font-weight:800; letter-spacing:-.035em; line-height:1.15; }
+.assessment-dashboard-heading p { margin:8px 0 0; color:#716783; font-size:.88rem; line-height:1.55; }
+.assessment-print-button { flex:0 0 auto; min-height:42px; padding:10px 15px; border:0; border-radius:12px; background:#5c4592; color:#fff; font-size:.78rem; font-weight:750; box-shadow:0 5px 12px rgba(92,69,146,.18); cursor:pointer; }
+.assessment-print-button:hover { background:#493477; }
+.assessment-client-strip { display:flex; align-items:center; flex-wrap:wrap; gap:8px 12px; margin:13px 0; padding:12px 16px; border:1px solid #e8e3f4; border-radius:14px; background:#fff; }
+.assessment-client-label { color:#887e9b; font-size:.72rem; font-weight:700; }
+.assessment-client-name { color:#392b57; font-size:.9rem; }
+.assessment-client-meta { flex-basis:100%; color:#8a8197; font-size:.7rem; line-height:1.45; }
+.assessment-kpi-grid { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:11px; margin:13px 0 16px; }
+.assessment-kpi { min-width:0; display:flex; flex-direction:column; gap:6px; padding:15px 14px; border:1px solid #e9e5f0; border-radius:16px; background:#fff; box-shadow:0 5px 16px rgba(52,36,79,.045); }
+.assessment-kpi::before { content:""; width:27px; height:4px; border-radius:4px; background:#8b70c2; }
+.assessment-kpi-amber::before { background:#d69a39; } .assessment-kpi-rose::before { background:#cf7189; } .assessment-kpi-teal::before { background:#4ba99d; } .assessment-kpi-blue::before { background:#6388c5; }
+.assessment-kpi-label { color:#81788e; font-size:.68rem; font-weight:750; line-height:1.35; }
+.assessment-kpi-value { color:#382951; font-size:1.55rem; font-weight:850; line-height:1.15; overflow-wrap:anywhere; }
+.assessment-kpi-hint { color:#9a93a4; font-size:.64rem; line-height:1.4; }
+.assessment-dashboard-tabs { display:flex; gap:7px; overflow-x:auto; padding:5px 1px 10px; border-bottom:1px solid #e9e4f0; scrollbar-width:thin; }
+.assessment-tab { flex:0 0 auto; min-height:38px; padding:8px 13px; border:1px solid #e8e3f0; border-radius:10px; background:#fff; color:#756b85; font-size:.76rem; font-weight:750; cursor:pointer; }
+.assessment-tab:hover,.assessment-tab.is-active { border-color:#cfc2e8; background:#f3effb; color:#5a408d; }
+.assessment-dashboard-status { min-height:18px; margin:8px 2px 0; color:#82798e; font-size:.68rem; }
+#assessment-score-section .skor-table { border-radius:14px; overflow:hidden; }
+#assessment-score-section .skor-table th { background:#f0edf8!important; color:#51406f!important; }
+#assessment-score-section .skor-table td { background:#fff; }
+@media(max-width:900px) { .assessment-kpi-grid { grid-template-columns:repeat(3,minmax(0,1fr)); } }
+@media(max-width:600px) {
+ .assessment-dashboard-heading { align-items:flex-start; flex-direction:column; padding:18px 16px; border-radius:18px; }
+ .assessment-print-button { width:100%; }
+ .assessment-kpi-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; }
+ .assessment-kpi { padding:12px 11px; }
+ .assessment-kpi-value { font-size:1.35rem; }
+ .assessment-kpi:last-child { grid-column:1/-1; }
+ .assessment-tab { min-height:36px; padding:8px 11px; }
+}
+@media print {
+ .assessment-dashboard-heading { background:#fff!important; box-shadow:none!important; }
+ .assessment-print-button,.assessment-dashboard-tabs,.assessment-dashboard-status { display:none!important; }
+ .assessment-kpi { break-inside:avoid; box-shadow:none!important; }
+}
+
+/* Primary counselor Hasil Asesmen workspace (authenticated integrated report). */
+#clinical-workspace .assessment-results-report { gap:18px; }
+#clinical-workspace .cw-integrated-report .cw-hero.assessment-results-hero {
+ display:flex;align-items:center;gap:18px;padding:clamp(18px,3vw,28px);
+ border:1px solid rgba(91,63,160,.16)!important;border-radius:22px!important;
+ background:linear-gradient(118deg,#30205b 0%,#5b3fa0 55%,#176e69 100%)!important;
+ box-shadow:0 14px 34px rgba(48,32,91,.18)!important;
+}
+#clinical-workspace .cw-integrated-report .cw-hero.assessment-results-hero .cw-back-list {
+ flex:0 0 auto;min-height:42px;padding:10px 14px;border-radius:12px;
+ background:rgba(255,255,255,.14)!important;border:1px solid rgba(255,255,255,.35)!important;
+ color:#fff!important;font-weight:750;
+}
+#clinical-workspace .cw-integrated-report .cw-hero.assessment-results-hero .cw-integrated-title>.cw-muted {
+ color:#e7ddff!important;font-size:.67rem;font-weight:850;letter-spacing:.14em;
+}
+#clinical-workspace .cw-integrated-report .cw-hero.assessment-results-hero .cw-integrated-title h2 {
+ color:#fff!important;font-size:clamp(1.45rem,3vw,2.15rem);line-height:1.12;
+ letter-spacing:-.035em;font-weight:850;
+}
+#clinical-workspace .cw-integrated-report .cw-hero.assessment-results-hero .cw-integrated-title p {
+ color:rgba(255,255,255,.82)!important;font-size:.82rem;line-height:1.55;
+}
+#clinical-workspace .assessment-results-overview {
+ display:grid;gap:15px;margin:2px 0 8px;padding:clamp(14px,2.2vw,21px);
+ border:1px solid #e7e2f1;border-radius:20px;
+ background:linear-gradient(145deg,#faf8ff 0%,#fff 54%,#f0faf8 100%);
+ box-shadow:0 8px 24px rgba(48,32,91,.055);
+}
+#clinical-workspace .assessment-results-overview-heading {display:grid;gap:4px}
+#clinical-workspace .assessment-results-eyebrow {color:#7254a4;font-size:.65rem;font-weight:850;letter-spacing:.14em}
+#clinical-workspace .assessment-results-overview-heading h3 {
+ margin:0;color:#30234d;font-size:clamp(1.05rem,2vw,1.35rem);font-weight:850;letter-spacing:-.025em;
+}
+#clinical-workspace .assessment-results-overview-heading p {
+ max-width:780px;margin:0;color:#746b82;font-size:.75rem;line-height:1.55;
+}
+#clinical-workspace .assessment-results-kpis {
+ grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:10px!important;margin:0!important;
+}
+#clinical-workspace .assessment-results-kpis .cw-kpi {
+ position:relative;overflow:hidden;min-height:112px;padding:14px!important;
+ border:1px solid #e8e4ef!important;border-radius:15px!important;
+ background:#fff!important;box-shadow:0 3px 12px rgba(48,32,91,.045)!important;
+}
+#clinical-workspace .assessment-results-kpis .cw-kpi::before {
+ content:"";position:absolute;inset:0 0 auto;height:4px;background:#7557aa;
+}
+#clinical-workspace .assessment-results-kpis .cw-kpi:nth-child(2)::before {background:#d59a43}
+#clinical-workspace .assessment-results-kpis .cw-kpi:nth-child(3)::before {background:#4d9c91}
+#clinical-workspace .assessment-results-kpis .cw-kpi:nth-child(4)::before {background:#688ac6}
+#clinical-workspace .assessment-results-kpis .cw-kpi:nth-child(5)::before {background:#bd7794}
+#clinical-workspace .assessment-results-kpis .cw-kpi-label {color:#746b82!important;font-size:.68rem!important}
+#clinical-workspace .assessment-results-kpis .cw-kpi-value {color:#30234d!important;font-size:clamp(1.25rem,2vw,1.65rem)!important}
+#clinical-workspace .assessment-results-kpis .cw-kpi-caption {color:#91899e!important;font-size:.63rem!important}
+#clinical-workspace .cw-integrated-report .assessment-results-overview .cw-result-tabs {
+ position:static!important;display:flex;flex-wrap:nowrap;gap:7px!important;overflow-x:auto;
+ margin:0!important;padding:9px!important;border:1px solid #e7e2ef!important;
+ border-radius:14px!important;background:#fff!important;
+ box-shadow:0 3px 12px rgba(48,32,91,.045)!important;scrollbar-width:thin;
+}
+#clinical-workspace .cw-integrated-report .assessment-results-overview .cw-result-tabs button {
+ flex:0 0 auto;min-height:39px;padding:9px 14px!important;border:1px solid #e8e3ef!important;
+ border-radius:11px!important;background:#fff!important;color:#6f667e!important;
+ font-size:.72rem!important;font-weight:750!important;
+}
+#clinical-workspace .cw-integrated-report .assessment-results-overview .cw-result-tabs button[aria-selected="true"] {
+ border-color:#5b3fa0!important;background:#5b3fa0!important;color:#fff!important;
+ box-shadow:0 4px 11px rgba(91,63,160,.2)!important;
+}
+#clinical-workspace .assessment-results-panel {gap:14px;min-width:0}
+#clinical-workspace .assessment-results-panel .cw-report-card {
+ border:1px solid #e8e4ef!important;border-radius:17px!important;
+ box-shadow:0 4px 15px rgba(48,32,91,.045)!important;
+}
+#clinical-workspace .assessment-results-panel .cw-report-card>h3 {color:#382a56!important;font-weight:850!important}
+@media(max-width:1100px) {
+ #clinical-workspace .assessment-results-kpis {grid-template-columns:repeat(3,minmax(0,1fr))!important}
+}
+@media(max-width:640px) {
+ #clinical-workspace .cw-integrated-report .cw-hero.assessment-results-hero {align-items:flex-start;flex-direction:column;gap:12px;padding:17px!important;border-radius:18px}
+ #clinical-workspace .cw-integrated-report .cw-hero.assessment-results-hero .cw-back-list {width:100%;justify-content:center}
+ #clinical-workspace .assessment-results-overview {padding:13px;border-radius:16px}
+ #clinical-workspace .assessment-results-kpis {grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important}
+ #clinical-workspace .assessment-results-kpis .cw-kpi {min-height:100px;padding:12px!important}
+ #clinical-workspace .cw-integrated-report .assessment-results-overview .cw-result-tabs {padding:7px!important}
+ #clinical-workspace .cw-integrated-report .assessment-results-overview .cw-result-tabs button {min-height:37px;padding:8px 11px!important}
+}
+@media(max-width:380px) {
+ #clinical-workspace .assessment-results-kpis {grid-template-columns:minmax(0,1fr)!important}
+}
+
+
+/* Full visual system for the primary authenticated client report. These rules
+   deliberately cover the report body as well as its hero/KPI navigation. */
+#clinical-workspace {
+  color:#25233a!important;
+  font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif!important;
+}
+#clinical-workspace .cw-integrated-report.assessment-results-report {
+  display:grid!important;gap:18px!important;min-width:0;width:100%;
+  padding:clamp(12px,2vw,22px)!important;border:1px solid #e8e7f0!important;
+  border-radius:24px!important;background:#f5f6fa!important;
+  box-shadow:0 12px 34px rgba(31,35,55,.07)!important;
+}
+#clinical-workspace .cw-integrated-report .assessment-results-hero {
+  min-height:150px!important;align-items:center!important;padding:clamp(20px,3vw,32px)!important;
+  border:0!important;border-radius:20px!important;
+  background:linear-gradient(115deg,#38236d 0%,#6046a5 58%,#147d78 100%)!important;
+  box-shadow:0 12px 28px rgba(56,35,109,.18)!important;
+}
+#clinical-workspace .cw-integrated-report .assessment-results-hero .cw-integrated-title h2 {
+  font-size:clamp(1.55rem,3vw,2.35rem)!important;line-height:1.12!important;
+}
+#clinical-workspace .cw-integrated-report .assessment-results-overview {
+  gap:16px!important;padding:clamp(16px,2.5vw,24px)!important;
+  border:1px solid #e6e5ee!important;border-radius:20px!important;
+  background:#fff!important;box-shadow:0 5px 20px rgba(31,35,55,.045)!important;
+}
+#clinical-workspace .cw-integrated-report .assessment-results-overview-heading h3 {
+  color:#28243b!important;font-size:clamp(1.1rem,2vw,1.4rem)!important;
+}
+#clinical-workspace .cw-integrated-report .assessment-results-kpis .cw-kpi {
+  min-height:122px!important;padding:17px!important;border-radius:16px!important;
+  background:#fff!important;box-shadow:0 4px 14px rgba(31,35,55,.055)!important;
+}
+#clinical-workspace .cw-integrated-report .assessment-results-tabs {
+  border-radius:15px!important;background:#f8f8fb!important;
+}
+#clinical-workspace .cw-integrated-report .assessment-results-panel {
+  display:grid!important;align-content:start;gap:16px!important;padding:clamp(2px,1vw,10px)!important;
+}
+#clinical-workspace .cw-integrated-report .assessment-results-panel[hidden] {display:none!important}
+#clinical-workspace .cw-integrated-report .assessment-results-panel .cw-report-card,
+#clinical-workspace .cw-integrated-report .assessment-results-panel .cw-report-note {
+  min-width:0;padding:clamp(15px,2vw,22px)!important;border:1px solid #e5e6ee!important;
+  border-radius:17px!important;background:#fff!important;
+  box-shadow:0 4px 16px rgba(31,35,55,.045)!important;
+}
+#clinical-workspace .cw-integrated-report .assessment-results-panel .cw-report-card h3,
+#clinical-workspace .cw-integrated-report .assessment-results-panel .cw-report-note h3 {
+  color:#30284a!important;font-weight:800!important;
+}
+#clinical-workspace .cw-integrated-report .cw-tiles {
+  display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:10px!important;
+}
+#clinical-workspace .cw-integrated-report .cw-tiles .cw-tile {
+  min-width:0;padding:14px!important;border:1px solid #e5e5ee!important;
+  border-radius:14px!important;background:#fafaff!important;text-align:left;
+}
+#clinical-workspace .cw-integrated-report .cw-tiles .cw-tile b {
+  color:#5b4195!important;font-size:1.25rem!important;
+}
+#clinical-workspace .cw-integrated-report .cw-tiles .cw-tile span {
+  color:#777487!important;font-size:.72rem!important;
+}
+#clinical-workspace .cw-grid {gap:14px!important}
+#clinical-workspace #cw-list-card,#clinical-workspace #cw-detail {
+  border:1px solid #e5e6ee!important;border-radius:18px!important;
+  background:#fff!important;box-shadow:0 5px 18px rgba(31,35,55,.045)!important;
+}
+@media(max-width:760px) {
+ #clinical-workspace .cw-integrated-report.assessment-results-report {padding:9px!important;gap:13px!important;border-radius:17px!important}
+ #clinical-workspace .cw-integrated-report .assessment-results-hero {min-height:0!important;padding:18px!important}
+ #clinical-workspace .cw-integrated-report .assessment-results-kpis {grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ #clinical-workspace .cw-integrated-report .cw-tiles {grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ #clinical-workspace .cw-integrated-report .assessment-results-panel .cw-report-card,
+ #clinical-workspace .cw-integrated-report .assessment-results-panel .cw-report-note {padding:13px!important}
+}
+@media(max-width:380px) {
+ #clinical-workspace .cw-integrated-report .assessment-results-kpis,
+ #clinical-workspace .cw-integrated-report .cw-tiles {grid-template-columns:minmax(0,1fr)!important}
+}
+@media print {
+ #clinical-workspace .cw-integrated-report.assessment-results-report {padding:0!important;border:0!important;background:#fff!important;box-shadow:none!important}
+ #clinical-workspace .cw-integrated-report .assessment-results-hero {background:#fff!important;color:#222!important;border:1px solid #ddd!important}
+ #clinical-workspace .cw-integrated-report .assessment-results-hero h2,
+ #clinical-workspace .cw-integrated-report .assessment-results-hero p,
+ #clinical-workspace .cw-integrated-report .assessment-results-hero .cw-muted {color:#222!important}
+ #clinical-workspace .cw-integrated-report .assessment-results-tabs,
+ #clinical-workspace .cw-integrated-report .cw-back-list {display:none!important}
+ #clinical-workspace .cw-integrated-report .assessment-results-panel[hidden] {display:grid!important}
+}

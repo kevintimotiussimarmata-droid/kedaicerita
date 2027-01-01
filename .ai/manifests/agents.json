@@ -1,0 +1,28 @@
+{
+  "agents": [
+    {
+      "id": "agent-agents",
+      "path": "AGENTS.md",
+      "canonical_boot": ".ai/bootstrap/boot.md",
+      "canonical_rules": ".ai/rules/00-master-rules.md"
+    },
+    {
+      "id": "agent-codex",
+      "path": "CODEX.md",
+      "canonical_boot": ".ai/bootstrap/boot.md",
+      "canonical_rules": ".ai/rules/00-master-rules.md"
+    },
+    {
+      "id": "agent-codex-scoped",
+      "path": ".codex/instructions/ai-psychiatry.md",
+      "canonical_boot": ".ai/bootstrap/boot.md",
+      "canonical_rules": ".ai/rules/00-master-rules.md"
+    },
+    {
+      "id": "agent-copilot",
+      "path": ".github/copilot-instructions.md",
+      "canonical_boot": ".ai/bootstrap/boot.md",
+      "canonical_rules": ".ai/rules/00-master-rules.md"
+    }
+  ]
+}

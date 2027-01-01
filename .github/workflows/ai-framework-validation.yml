@@ -1,0 +1,24 @@
+name: AI framework validation
+on:
+  pull_request:
+    branches: [main]
+    paths: ['.ai/**','skills/**','scripts/**','AGENTS.md','CODEX.md','.codex/**','.github/copilot-instructions.md','.assetsignore','.github/workflows/ai-framework-validation.yml']
+  push:
+    branches: [main]
+    paths: ['.ai/**','skills/**','scripts/**','AGENTS.md','CODEX.md','.codex/**','.github/copilot-instructions.md','.assetsignore','.github/workflows/ai-framework-validation.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  validate-framework:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Validate framework manifests and Worker asset exclusions
+        run: python scripts/validate_ai_runtime.py
+      - name: Test deterministic executive controls
+        run: python -m unittest discover -s tests -p 'test_ai_executive_control.py' -v
+      - name: Verify generated skill and rule references
+        run: python scripts/build_all_the_medicine.py --check
+      - name: Compile Python helpers
+        run: python -m py_compile scripts/executive_control.py scripts/validate_ai_runtime.py scripts/build_all_the_medicine.py

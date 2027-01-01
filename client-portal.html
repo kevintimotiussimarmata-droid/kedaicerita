@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#5b3fa0">
+<meta name="referrer" content="no-referrer">
+<title>Portal Klien — KedaiCerita</title>
+<link rel="icon" href="/assets/logo-asesmen-klinis.png">
+<style>
+:root{font-family:Inter,"Plus Jakarta Sans",system-ui,sans-serif;color:#20243a;background:#f5f6fb;font-synthesis:none}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(circle at 90% 0,#e7e2fa,transparent 34%),#f5f6fb}
+main{width:min(920px,100% - 28px);margin:34px auto 60px}.brand{display:flex;align-items:center;gap:12px;margin:0 0 22px}.brand img{width:46px;height:46px;object-fit:contain}.brand strong{display:block;font-size:17px}.brand span{font-size:12px;color:#6b7280}
+.hero{padding:24px;border-radius:22px;background:linear-gradient(135deg,#292d59,#5b3fa0);color:white;box-shadow:0 14px 35px #312e6530}.eyebrow{font-size:11px;letter-spacing:.14em;font-weight:800;text-transform:uppercase;opacity:.75}.hero h1{margin:7px 0;font-size:clamp(24px,5vw,34px)}.hero p{margin:0;color:#e9e6f8}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:16px}.card{background:#fff;border:1px solid #e4e7f0;border-radius:18px;padding:18px;box-shadow:0 5px 18px #24304a08}.card h2{font-size:16px;margin:0 0 12px}.muted{color:#6b7280;font-size:13px;line-height:1.55}.id{font:600 13px ui-monospace,monospace;background:#f3f2fa;padding:9px 11px;border-radius:10px;overflow-wrap:anywhere}.row{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid #f0f1f5;font-size:13px}.row:last-child{border:0}.row span:last-child{text-align:right;color:#5b3fa0;font-weight:650}.action{display:inline-flex;justify-content:center;align-items:center;margin-top:10px;padding:11px 15px;border:0;border-radius:11px;background:#5b3fa0;color:#fff;font-weight:700;text-decoration:none;cursor:pointer}.action:disabled{opacity:.5}.notice{padding:12px 14px;border-radius:12px;background:#f5f3ff;color:#51418b;font-size:12px;line-height:1.55}.status{margin:14px 0;color:#6b7280;font-size:13px}.message{padding:12px;margin:10px 0;border:1px solid #e7e8ef;border-radius:12px;background:#fafaff}.message-meta{margin:0 0 6px;color:#6b7280;font-size:11px}.message-body{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px;line-height:1.55}textarea{width:100%;min-height:100px;padding:12px;border:1px solid #d8dbe6;border-radius:10px;font:inherit;resize:vertical}button.action{font:inherit}.recovery{margin:0 0 14px}.recovery[hidden]{display:none}.recovery textarea{margin:6px 0 10px}footer{margin-top:18px;text-align:center;color:#7b8190;font-size:11px}
+@media(max-width:640px){main{margin-top:20px}.grid{grid-template-columns:1fr}.hero{padding:20px}}
+</style>
+</head>
+<body>
+<main>
+<header class="brand"><img src="/assets/logo-asesmen-klinis.png" alt=""><div><strong>KedaiCerita</strong><span>Portal pribadi klien</span></div></header>
+<section class="hero"><div class="eyebrow">Ruang pribadi Anda</div><h1 id="welcome">Selamat datang</h1><p>Tempat untuk melihat profil dan akses asesmen yang diberikan konselor.</p></section>
+<p id="inapp-notice" class="notice" role="note" hidden>Tautan ini dibuka di dalam aplikasi lain (misalnya WhatsApp atau Instagram). Peramban aplikasi itu akan terikat pada tautan pribadi ini. Bila ingin memakai Chrome atau Safari, buka tautan yang sama melalui menu “Buka di browser” aplikasi tersebut.</p>
+<p id="portal-status" class="status" role="status" aria-live="polite">Memverifikasi tautan pribadi…</p>
+<section id="portal-recovery" class="card recovery" aria-labelledby="portal-recovery-title" hidden>
+<h2 id="portal-recovery-title">Akses perangkat</h2>
+<p id="portal-recovery-message" class="muted"></p>
+<label for="portal-recovery-link" class="muted">Tautan baru dari konselor</label>
+<textarea id="portal-recovery-link" rows="4" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Tempel tautan Portal Klien terbaru di sini"></textarea>
+<button id="portal-recovery-connect" class="action" type="button">Hubungkan perangkat</button>
+<p id="portal-recovery-status" class="muted" role="status" aria-live="polite"></p>
+</section>
+<div id="portal-content" hidden>
+<div class="grid">
+<section class="card"><h2>Identitas Klien</h2><div id="client-id" class="id"></div><div id="profile-fields"></div></section>
+<section class="card"><h2>Asesmen Saya</h2><p class="muted">Hanya asesmen yang diizinkan konselor yang dapat dibuka melalui portal ini.</p><div id="assessment-list"></div></section>
+<section class="card"><h2>Jadwal Konseling</h2><p class="muted">Informasi jadwal belum tersedia di portal. Silakan hubungi konselor untuk konfirmasi jadwal atau perubahan janji.</p></section>
+<section class="card"><h2>Pesan Aman dengan Konselor</h2><p class="muted">Kirim pertanyaan atau koordinasi non-darurat. Hindari mengirim kata sandi, kode OTP, atau informasi yang tidak diperlukan. Ruang ini bukan layanan gawat darurat.</p><div id="message-list" aria-live="polite"><p class="muted">Memuat pesan…</p></div><form id="message-form"><label for="message-text" class="muted">Pesan (maksimal 2.000 karakter)</label><textarea id="message-text" maxlength="2000" aria-describedby="message-status"></textarea><button id="message-send" class="action" type="submit">Kirim pesan</button><button id="message-reload" class="action" type="button">Muat pesan</button></form><p id="message-status" class="muted" role="status" aria-live="polite"></p></section>
+<section class="card"><h2>Privasi & Keamanan</h2><div class="notice">Portal ini tidak menampilkan catatan privat konselor maupun hasil asesmen yang belum dirilis. Jangan membagikan tautan pribadi kepada orang lain.</div><button id="reload" class="action" type="button">Muat ulang data</button></section>
+</div>
+</div>
+<footer>KedaiCerita · Jika tautan tidak dapat digunakan, hubungi konselor Anda.</footer>
+</main>
+<script src="/client-portal.js?v=20261231-portal-perangkat-v4" defer></script>
+</body></html>

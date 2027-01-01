@@ -1,0 +1,1 @@
+"""KedaiCerita repository validation helpers."""

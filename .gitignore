@@ -1,0 +1,12 @@
+# Android / Gradle
+.gradle/
+**/build/
+local.properties
+*.iml
+.idea/
+.DS_Store
+
+# Local tooling artifacts
+node_modules/
+.wrangler/
+.agent_tmp/
