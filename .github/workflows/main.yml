@@ -79,27 +79,35 @@ jobs:
           grep -q '\[ai\]' wrangler.toml
       - name: Assert synchronized application release version
         run: |
-          grep -q 'version:"1.47.0"' worker.js
+          grep -q 'version:"1.48.0"' worker.js
           ! grep -q 'id="app-version-label"' index.html
           grep -q 'kedaicerita-dashboard.css?v=20261227-responsive-layout-v5' index.html
           grep -q 'hasil-asesmen-responsive.css?v=20261219-fullwidth-flat-v5' index.html
           grep -q 'kedaicerita-dashboard.js?v=20261227-kc-dashboard-v2' index.html
           grep -q 'app-v20261210.js?v=20261231-perbaikan-audit-v4' index.html
           grep -q '/app-v20261210.js?v=20261231-perbaikan-audit-v4' sw-v11.js
-          grep -q 'dashboard-ui.js?v=20261216-telehealth-legacy-route-v1-journal-single-owner-v3' index.html
+          grep -q 'dashboard-ui.js?v=20270102-cognitive-lab-v1' index.html
           grep -q '/dashboard-ui.js?v=20261216-telehealth-legacy-route-v1-journal-single-owner-v3' sw-v11.js
           grep -q '/kedaicerita-dashboard.css?v=20261227-responsive-layout-v5' sw-v11.js
           grep -q '/hasil-asesmen-responsive.css?v=20261219-fullwidth-flat-v5' sw-v11.js
           grep -q '/kedaicerita-dashboard.js?v=20261227-kc-dashboard-v2' sw-v11.js
-          grep -q 'kedaicerita v.1.47.0' app.js
+          grep -q 'kedaicerita v.1.48.0' app.js
+          test -f cognitive-lab.html
+          test -f cognitive-lab.css
+          test -f cognitive-lab.js
+          grep -q 'Cognitive Lab' cognitive-lab.html
+          grep -q 'data-cognitive-lab-entry' dashboard-ui.js
+          grep -q 'cognitive-lab.html' sw-v11.js
+          grep -q '/cognitive-lab.js?v=20270102-cognitive-lab-v1' sw-v11.js
+          node --test tests/cognitive-lab.test.js
           test -f hasil-asesmen-responsive.css
-          grep -q 'kedaicerita v.1.47.0' app-v20261210.js
+          grep -q 'kedaicerita v.1.48.0' app-v20261210.js
           grep -Fq 'const QUESTIONNAIRE_SESSION_POLICY' app.js
           grep -Fq 'const QUESTIONNAIRE_SESSION_POLICY' app-v20261210.js
-          grep -q 'asesmen-klinis-shell-v92-assessment-dashboard-v2-' sw-v11.js
+          grep -q 'asesmen-klinis-shell-v93-cognitive-lab-v1-' sw-v11.js
           node --test tests/hasil-asesmen-responsive.test.mjs
-          grep -q "versionName '1.47.0'" android/app/build.gradle
-          grep -q "versionCode 28" android/app/build.gradle
+          grep -q "versionName '1.48.0'" android/app/build.gradle
+          grep -q "versionCode 29" android/app/build.gradle
           grep -q 'binding = "DRAWING_PHOTOS"' wrangler.toml
           grep -q '6. Sesi Menggambar' psych-tools-workflow.js
           test -f drawing-session-worker.js
@@ -185,6 +193,7 @@ jobs:
           node --check instruments.js
           node --check communication-instruments.js
           node --check cognitive-instruments.js
+          node --check cognitive-lab.js
           node --check session16-personality-instruments.js
           node --check mbti-instrument.js
           node --check personality-client.js

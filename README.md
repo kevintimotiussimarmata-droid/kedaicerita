@@ -1,4 +1,11 @@
 # KedaiCerita — Asesmen Klinis & Dukungan Intervensi (25 Sesi Bertahap)\n\nVersi rilis aplikasi saat ini: **1.47.0** (web/PWA dan aplikasi Android dengan ruang klien native).  
+
+## Cognitive Lab (1.48.0)
+
+Cognitive Lab is a separate performance-task module accessible from **Alat Tes Psikologi**. V1 includes Stroop Color-Word, Go/No-Go, Reaction Time, a short AX-CPT task, and Digit Span Performance. It is intentionally separate from the Sesi 16 cognitive self-report catalogue and does not change its items or scoring.
+
+The tasks run in the browser. Raw trials and descriptive summaries can be exported by the user as JSON; the module does not automatically submit task responses to the Worker, KV, or client records. These application-created tasks are exploratory, not standardized or psychometrically validated, have no population norms or diagnostic cut-offs, and must not be used as the sole basis for clinical decisions. Browser/device timing and input latency limit reaction-time interpretation.
+
 **Status katalog kode:** Sesi 1–25 tercantum dalam repositori; ketersediaan produksi mengikuti proses merge dan deployment; Sesi 16 memuat kelompok eksplorasi kognitif dan kepribadian. Sesi 1–4 mempertahankan formulir yang telah ada. Sesi 5–13 menggunakan formulir eksploratif asli aplikasi (15–16 butir per sesi), belum tervalidasi secara psikometrik, dan bukan instrumen diagnosis. K1 — ODHIV dan K2 — Masyarakat tetap tersedia melalui jalur HIV/Psikososial terpisah dengan pengaman masing-masing. Jurnaling Klien tetap tersedia. **Status runtime:** penerbitan/pemulihan tautan kuesioner umum Sesi 1–25 dan pengiriman formulir kepribadian sedang dijeda oleh gate server (HTTP 410); jangan bagikan tautan lama.
 
 Repositori ini memuat katalog 25 sesi kuesioner, dashboard konselor, autentikasi berbasis **User dan Password**, penyimpanan Cloudflare Worker + KV, skoring deterministik, dan dokumentasi klinis. Katalog sesi tidak berarti intake umum sedang aktif: endpoint penerbitan/pemulihan tautan umum dan pengiriman formulir kepribadian saat ini ditolak server dengan HTTP 410. K1 dan K2 memakai alur HIV/Psikososial yang terpisah.

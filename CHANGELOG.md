@@ -1,3 +1,19 @@
+## 1.48.0 — 2027-01-02
+
+### Added
+- Cognitive Lab as a separate category entry inside Alat Tes Psikologi, with five browser-based performance tasks: Stroop Color-Word, Go/No-Go, Reaction Time, a short AX-CPT task, and Digit Span Performance.
+- Deterministic descriptive scoring, raw-trial JSON export, response accuracy/error summaries, and timing-quality caveats.
+- Cognitive Lab runs locally in the browser and does not automatically send task responses to the Worker, KV, or client records.
+
+### Changed
+- Web/Worker release version: 1.48.0.
+- Android version: versionCode 29, versionName 1.48.0.
+- PWA shell cache and Cognitive Lab asset versions updated.
+
+### Limitations
+- Cognitive Lab V1 tasks are exploratory software tasks, not standardized or psychometrically validated instruments. No population norms, diagnostic thresholds, or clinical diagnoses are provided.
+- Browser timing is affected by device, display refresh rate, browser scheduling, and input method. Do not use results as the sole basis for clinical or other high-stakes decisions.
+
 # Changelog
 
 ## 1.47.0 — 2026-12-30
