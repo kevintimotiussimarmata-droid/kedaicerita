@@ -5,7 +5,7 @@ workers_dev = true
 
 [[kv_namespaces]]
 binding = "ASESMEN_KV"
-id = "f49ddab7660e4a3c894ffddd6901a210"
+id = "b8bfb742080648978f41fa07a1d8058c"
 
 [assets]
 directory = "."
@@ -87,7 +87,7 @@ AI_ASSISTANT_OPENROUTER_MODEL = "openrouter/auto"
 AI_ASSISTANT_OPENROUTER_WEB_SEARCH_MODEL = "openrouter/auto"
 AI_ASSISTANT_AUTO_ORDER = "cloudflare,openrouter,openai,anthropic,groq,gemini,compat"
 AI_ASSISTANT_CLOUDFLARE_MODEL = "@cf/openai/gpt-oss-20b"
-CLOUDFLARE_ACCOUNT_ID = "1a72712c9c52e134d15af29a30a26a20"
+CLOUDFLARE_ACCOUNT_ID = "1c4561d1aac72e57a74f1e8737cb5728"
 
 AI_ASSISTANT_ANTHROPIC_ENABLED = "true"
 AI_ASSISTANT_GROQ_MODEL = "llama-3.3-70b-versatile"
@@ -171,7 +171,7 @@ CLOUDFLARE_ACCOUNT_ID = "preview-disabled"
 
 [[previews.kv_namespaces]]
 binding = "ASESMEN_KV"
-id = "49538a2a9f264bf8a7ec3e00a1325cd7"
+id = "2f5acf72c18d4940acc4eec95da52bf5"
 
 [[previews.durable_objects.bindings]]
 name = "CLIENT_ACCESS_LOCKS"
