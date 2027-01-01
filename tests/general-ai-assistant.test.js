@@ -121,7 +121,7 @@ test("floating assistant docks relative to the clean counselor sidebar without o
   assert.match(ui, /childList: true, subtree: true/);
   assert.match(html, /clinical-workspace-clean\.css\?v=20261216-clean-shell-v1/);
   assert.match(html, /assistant-floating\.css\?v=20261231-hasil-terpadu-v2/);
-  assert.match(html, /assistant-floating\.js\?v=20261231-hasil-terpadu-v2/);
+  assert.match(html, /assistant-floating\.js\?v=20270102-ai-baru-v1/);
 });
 
 test("floating assistant never reads app state or includes client data in its API payload", () => {
@@ -230,7 +230,7 @@ test("floating assistant provider status element exists and rendering guards mis
   assert.match(ui, /<small id="gaa-provider-status"/);
   assert.match(ui, /function renderProviderStatus\(\) \{[\s\S]*?if \(!node\) return;/);
   assert.match(ui, /function setStatus\(message, isError\) \{[\s\S]*?if \(!statusNode\) return;/);
-  assert.match(html, /assistant-floating\.js\?v=20261231-hasil-terpadu-v2/);
+  assert.match(html, /assistant-floating\.js\?v=20270102-ai-baru-v1/);
 });
 test("Copilot normalizes raw LaTeX and math markup into readable plain text", () => {
   const source = ui.match(/function normalizeAssistantDisplayText\(value\) \{[\s\S]*?\n  \}/);
@@ -249,7 +249,7 @@ test("Copilot applies plain-text normalization to assistant, comparison and web-
   assert.match(ui, /normalizeAssistantDisplayText\(source\.title \|\| url\.hostname\)/);
   assert.match(worker, /FORMAT WAJIB UNTUK SEMUA JAWABAN/);
   assert.match(worker, /FORMAT WAJIB: Tulis jawaban sebagai teks biasa/);
-  assert.match(html, /assistant-floating\.js\?v=20261231-hasil-terpadu-v2/);
+  assert.match(html, /assistant-floating\.js\?v=20270102-ai-baru-v1/);
 });
 
 

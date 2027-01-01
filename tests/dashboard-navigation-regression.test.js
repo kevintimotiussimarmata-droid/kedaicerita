@@ -123,7 +123,7 @@ test("dashboard overview refresh is explicitly triggered after counselor authent
 test("dashboard and floating AI Copilot scripts remain loaded by the main app", () => {
   assert.match(html, /dashboard-ui\.js\?v=20/);
   assert.match(html, /dashboard-recovery\.js\?v=20261231-perbaikan-audit-v4/);
-  assert.match(html, /assistant-floating\.js\?v=20261231-hasil-terpadu-v2/);
+  assert.match(html, /assistant-floating\.js\?v=20270102-ai-baru-v1/);
   assert.match(html, /assistant-floating\.css\?v=20261231-hasil-terpadu-v2/);
   assert.ok(dashboard.includes('nav.id = "counselor-bottom-nav"'));
   assert.ok(dashboard.includes('nav.dataset.dashboardNavigationBound = "true"'));
