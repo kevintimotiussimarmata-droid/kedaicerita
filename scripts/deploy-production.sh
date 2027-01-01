@@ -127,7 +127,7 @@ if [ "$smoke_only" -eq 0 ]; then
 
   token="$(printf '%s' "${CLOUDFLARE_API_TOKEN:-}" | tr -d '\r\n' \
     | sed -E 's/^[[:space:]]*Bearer[[:space:]]+//I; s/^[[:space:]]+//; s/[[:space:]]+$//')"
-  [ -n "$token" ] || die "CLOUDFLARE_API_TOKEN is empty. Export it in this shell or store it as a secret named exactly CLOUDFLARE_API_TOKEN; the account id comes from wrangler.toml. Use --dry-run to only build the bundle, or --smoke-only to check the live site."
+  [ -n "$token" ] || die "CLOUDFLARE_API_TOKEN is required and must not be empty. Export it in this shell or store it as a secret named exactly CLOUDFLARE_API_TOKEN; the account id comes from wrangler.toml. Use --dry-run to only build the bundle, or --smoke-only to check the live site."
 
   export CLOUDFLARE_API_TOKEN="$token"
   export CLOUDFLARE_ACCOUNT_ID="$account_id"
