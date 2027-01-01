@@ -60,6 +60,25 @@ test("deletion claim refuses while a client session writer is active",async()=>{
  assert.equal(h.read("client:deleted"),undefined);
 });
 
+test("deletion claim refuses when writer lease expiry is missing or malformed",async()=>{
+ for (const writerExpiresAt of [undefined,"not-a-timestamp",NaN]) {
+  const state={activeWriters:1,finalizing:false};
+  if (writerExpiresAt!==undefined) state.writerExpiresAt=writerExpiresAt;
+  const h=harness({"client-session-write:sesi1":state});
+  const result=await h.claim(1000);
+  assert.equal(result.ok,false);
+  assert.equal(result.reason,"client_write_in_progress");
+  assert.equal(h.read("client:deleted"),undefined);
+ }
+});
+
+test("deletion claim ignores a writer whose valid lease has expired",async()=>{
+ const h=harness({"client-session-write:sesi1":{activeWriters:1,writerExpiresAt:999,finalizing:false}});
+ const result=await h.claim(1000);
+ assert.equal(result.ok,true);
+ assert.equal(h.read("client:deleted").clientId,"CLI-SYNTHETIC");
+});
+
 test("deletion claim refuses while a valid finalization lease is active",async()=>{
  const h=harness({"client-session-write:sesi2":{activeWriters:0,finalizing:true,finalizingUntil:2000}});
  const result=await h.claim(1000);
