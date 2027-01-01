@@ -86,8 +86,8 @@ jobs:
           grep -q 'kedaicerita-dashboard.js?v=20261227-kc-dashboard-v2' index.html
           grep -q 'app-v20261210.js?v=20261231-perbaikan-audit-v4' index.html
           grep -q '/app-v20261210.js?v=20261231-perbaikan-audit-v4' sw-v11.js
-          grep -q 'dashboard-ui.js?v=20270102-cognitive-lab-v1-telehealth-legacy-route-v1' index.html
-          grep -q '/dashboard-ui.js?v=20270102-cognitive-lab-v1-telehealth-legacy-route-v1' sw-v11.js
+          grep -q 'dashboard-ui.js?v=20261216-telehealth-legacy-route-v1-journal-single-owner-v3' index.html
+          grep -q '/dashboard-ui.js?v=20261216-telehealth-legacy-route-v1-journal-single-owner-v3' sw-v11.js
           grep -q '/kedaicerita-dashboard.css?v=20261227-responsive-layout-v5' sw-v11.js
           grep -q '/hasil-asesmen-responsive.css?v=20261219-fullwidth-flat-v5' sw-v11.js
           grep -q '/kedaicerita-dashboard.js?v=20261227-kc-dashboard-v2' sw-v11.js
@@ -98,13 +98,13 @@ jobs:
           grep -q 'Cognitive Lab' cognitive-lab.html
           grep -q 'data-cognitive-lab-entry' dashboard-ui.js
           grep -q 'cognitive-lab.html' sw-v11.js
-          grep -q '/cognitive-lab.js?v=20270102-cognitive-lab-v1-telehealth-legacy-route-v1' sw-v11.js
+          grep -q '/cognitive-lab.js?v=20261216-telehealth-legacy-route-v1-journal-single-owner-v3' sw-v11.js
           node --test tests/cognitive-lab.test.js
           test -f hasil-asesmen-responsive.css
           grep -q 'kedaicerita v.1.48.0' app-v20261210.js
           grep -Fq 'const QUESTIONNAIRE_SESSION_POLICY' app.js
           grep -Fq 'const QUESTIONNAIRE_SESSION_POLICY' app-v20261210.js
-          grep -q 'asesmen-klinis-shell-v93-cognitive-lab-v1-' sw-v11.js
+          grep -q 'asesmen-klinis-shell-v92-assessment-dashboard-v2-' sw-v11.js
           node --test tests/hasil-asesmen-responsive.test.mjs
           grep -q "versionName '1.48.0'" android/app/build.gradle
           grep -q "versionCode 29" android/app/build.gradle

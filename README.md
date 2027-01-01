@@ -1,4 +1,4 @@
-# KedaiCerita — Asesmen Klinis & Dukungan Intervensi (25 Sesi Bertahap)\n\nVersi rilis aplikasi saat ini: **1.47.0** (web/PWA dan aplikasi Android dengan ruang klien native).  
+# KedaiCerita — Asesmen Klinis & Dukungan Intervensi (25 Sesi Bertahap)\n\nVersi rilis aplikasi saat ini: **1.48.0** (web/PWA dan aplikasi Android dengan ruang klien native).  
 
 ## Cognitive Lab (1.48.0)
 
