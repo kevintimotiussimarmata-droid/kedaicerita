@@ -11,6 +11,7 @@ telecounseling-api.js
 clinical-assessment-schema.js
 clinical-assessment-scoring.js
 hiv-psychosocial-worker.js
+k2-research-worker.js
 wrangler.toml
 README.md
 *.map
