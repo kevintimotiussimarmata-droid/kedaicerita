@@ -1,44 +1,54 @@
-# Tata kelola AI — asesmen-klinis-app v1.44
+# Tata kelola AI — KedaiCerita v1.50.0
 
-## Provider adapter
+**Status sinkronisasi runtime: 2 Januari 2027.** Dokumen ini menggantikan catatan konfigurasi lama v1.44. Sumber konfigurasi deklaratif adalah `wrangler.toml`; nilai secret hanya berada pada Cloudflare Worker Secrets dan tidak disimpan di Git.
 
-Router menyediakan adapter terstandar untuk lima provider:
-- Gemini: `GEMINI_API_KEY`, model `GEMINI_MODEL` atau `AI_CLINICAL_GEMINI_MODEL`.
-- Grok: `GROK_API_KEY` atau `XAI_API_KEY`, endpoint xAI.
-- Qwen: binding Cloudflare Workers AI `AI`, model `QWEN_MODEL` atau `AI_CLINICAL_CLOUDFLARE_MODEL`.
-- OpenRouter: `OPENROUTER_API_KEY`, model `OPENROUTER_MODEL`.
-- xAI: `XAI_API_KEY`, model `XAI_MODEL`.
+## Provider AI Assistant umum
 
-Kunci rahasia hanya disimpan sebagai Worker Secrets, tidak pernah dimasukkan ke Git. Adapter menggunakan timeout, status HTTP/error terstruktur, dan menandai keluaran sebagai draf yang memerlukan tinjauan profesional.
+Worker produksi mengonfigurasi urutan `deepseek,glm,relink,cloudflare,openai`:
+- DeepSeek: secret `DEEPSEEK_API_KEY`, model `deepseek-flash`.
+- GLM: secret `GLM_API_KEY`, model `glm-5.3`.
+- RelinkGateway: secret `RELINKGATEWAY_API_KEY`, model `deepseek-v4.1`.
+- Cloudflare Workers AI: binding `AI`, model `@cf/openai/gpt-oss-20b`.
+- OpenAI: secret `OPENAI_API_KEY`, model `gpt-4.1-mini`.
 
-## Jalur data klien
+Jalur ini hanya untuk pertanyaan umum tanpa data klien. Jangan memasukkan identitas, jawaban asesmen, jurnal, foto, catatan konseling, rekam klinis, atau informasi kesehatan.
 
-- Qwen melalui binding Cloudflare Workers AI ditetapkan sebagai provider klinis utama. Namun konfigurasi produksi saat ini masih fail-closed karena flag persetujuan provider dan validasi model Cloudflare belum aktif; jangan mengklaim inferensi klinis produksi sudah berjalan. Jika seluruh flag dan prasyarat dibuka setelah pengujian, Qwen hanya dipanggil setelah autentikasi konselor, consent klien bertanda tangan per sesi, sanitasi PII backend, HMAC audit, dan checkpoint sesi lolos.
-- Allowlist DPA/scope lama bukan gerbang runtime. Penghapusan gerbang tersebut tidak menghapus consent klien. Gemini, Grok, OpenRouter, dan xAI tetap ditolak untuk data klien sampai catatan consent digital bertanda tangan per sesi secara eksplisit mencakup provider tujuan dan catatan itu diverifikasi backend.
-- Jangan melakukan fallback lintas vendor untuk data klien tanpa consent yang mencakup vendor tujuan.
-- Jurnaling 30 hari memakai gerbang consent dan audit yang sama; persetujuan layanan ringkasan jurnal harus masih berlaku. Penarikan consent menghentikan pemrosesan tanpa menghapus jurnal asli.
-- Semua hasil skoring, kategori, interpretasi, analisis, ringkasan jurnal, dan rekomendasi merupakan **DRAF SEMENTARA**. Psikolog/psikiater melakukan verifikasi, penyempurnaan, dan penetapan diagnosis.
-- AI tidak boleh menulis atau mengubah Lembar Kerja Ringkasan maupun Rekam Klien. Kedua area tetap diblokir melalui `AI_AREA_BLOCKED`.
+## Provider klinis dan status runtime
 
-## Kontrol wajib
+Router klinis yang diimplementasikan mengenali ID `gemini`, `grok`, `qwen`, `openrouter`, `xai`, dan `compat`. Konfigurasi runtime Cloudflare yang diselaraskan pada 2 Januari 2027 saat ini menetapkan:
+- `ACTIVE_AI_PROVIDERS=deepseek v4.1`
+- `CLINICAL_AI_PRIMARY_PROVIDER=deepseek v4.1`
+- `CLINICAL_AI_CLINICAL_SCOPE_APPROVED_PROVIDERS=deepseek v4.1`
+- `CLINICAL_AI_MEDIA_SCOPE_APPROVED_PROVIDERS=deepseek v4.1`
 
-- `AI_ENABLED=true` dan `CLINICAL_GATE_ENABLED=true`.
-- HMAC audit menggunakan `CLINICAL_AUDIT_HMAC_KEY_V1` (minimal 32 byte) dan key ID yang sesuai.
-- Consent diverifikasi di backend; payload disanitasi sebelum adapter menerima data.
-- Checkpoint membuktikan sesi kuesioner selesai atau persetujuan sesi afirmatif masih aktif.
-- Preview menggunakan KV, Durable Object, dan R2 terpisah; `PREVIEW_AI_ISOLATED_ENABLED=false`; tidak memakai data atau secret produksi.
-- Versi rilis tetap `APP_VERSION=1.44` dan `ANDROID_VERSION_CODE=25`.
+**Penting:** `deepseek v4.1` bukan provider ID yang dikenali router klinis. Model `deepseek-v4.1` hanya terdaftar sebagai model RelinkGateway untuk AI Assistant umum; itu tidak menyediakan adapter klinis DeepSeek. Karena mismatch ini, permintaan klinis ditolak secara fail-closed dan tidak boleh dianggap sebagai inferensi klinis yang aktif. Flag persetujuan/model Qwen yang ada tidak mengubah provider utama yang dikonfigurasi.
+
+Jangan membuka gerbang klinis atau mengubah allowlist untuk menyamarkan mismatch tersebut. Aktivasi membutuhkan adapter provider yang benar-benar tersedia, ID yang didukung, validasi teknis/model, consent digital spesifik provider dari klien, autentikasi klinisi, sanitasi PII backend, HMAC audit, dan checkpoint sesi. Tidak ada fallback lintas provider tanpa consent.
+
+## Worker secrets — nama saja
+
+Nama secret yang terdeteksi pada Worker produksi:
+- `COUNSELOR_NAME`
+- `COUNSELOR_PASSWORD`
+- `TOKEN_SECRET`
+- `DEEPSEEK_API_KEY`
+- `GLM_API_KEY`
+- `RELINKGATEWAY_API_KEY`
+- `OPENAI_API_KEY`
+
+Nilai secret tidak dapat dibaca kembali melalui API Cloudflare. Jangan memasukkannya ke source code, README, workflow, issue, log, atau percakapan. Login menerima `COUNSELOR_NAME` sebagai nama binding legacy; jangan mengasumsikan `COUNSELOR_USERNAME` telah dikonfigurasi.
+
+## Preview dan binding
+
+Preview menggunakan konfigurasi terisolasi: `APP_ENV=preview`, `IS_PREVIEW=true`, `PREVIEW_AI_ISOLATED_ENABLED=false`, KV namespace terpisah, dan Durable Object namespace preview. Jangan menambahkan secret produksi atau data klien ke preview. Production Worker memakai binding KV `ASESMEN_KV`, assets `ASSETS`, Durable Object `CLIENT_ACCESS_LOCKS`, R2 `DRAWING_PHOTOS`, Workers AI `AI`, dan version metadata `CF_VERSION_METADATA`.
 
 ## Verifikasi
-
-Jalankan dari root repository:
 
 ```sh
 node --check strict-clinical-ai-gate.js
 node --check multi-provider-tri-ai.js
 node --check worker.js
-node --test tests/*.test.js tests/*.test.mjs > /tmp/test-output.log 2>&1
-tail -n 30 /tmp/test-output.log
+node --test tests/*.test.js tests/*.test.mjs
 ```
 
-Jangan deploy bila pemeriksaan sintaks, seluruh unit test, validasi workflow, atau pemeriksaan isolasi preview gagal. Deploy hanya dari `main` setelah branch perubahan di-merge dan seluruh pemeriksaan wajib sukses.
+Jangan menyatakan inferensi klinis aktif hanya karena konfigurasi/secret tersedia. Semua hasil AI klinis yang kelak diizinkan tetap merupakan draf untuk ditinjau profesional, bukan diagnosis otomatis.
