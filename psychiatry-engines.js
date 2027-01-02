@@ -630,7 +630,6 @@
         });
         searchPanel.append(heading, note, form, status, results);
         details.append(searchPanel);
-      }
 
         const worksheet = document.createElement("section");
         worksheet.className = "diagnostic-review-worksheet";
