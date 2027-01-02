@@ -1,0 +1,31 @@
+:root{color-scheme:light;--ink:#1f2937;--muted:#5b6475;--violet:#5b3fa0;--blue:#6495ed;--line:#d9e2f2;--surface:#fff;--soft:#f5f4fb}
+*{box-sizing:border-box}
+body{margin:0;background:linear-gradient(145deg,#f4f7ff,#f7f3fb 55%,#fff);color:var(--ink);font-family:Inter,"Plus Jakarta Sans",system-ui,sans-serif;line-height:1.6}
+.psychiatry-shell{width:min(1080px,calc(100% - 32px));margin:0 auto;padding:24px 0 48px}
+.hero{padding:clamp(22px,5vw,48px);border:1px solid #d9def1;border-radius:26px;background:rgba(255,255,255,.9);box-shadow:0 14px 40px rgba(59,48,111,.08)}
+.back-link{display:inline-block;margin-bottom:28px;color:var(--violet);font-weight:700;text-decoration:none}
+.eyebrow{margin:0 0 8px;color:var(--violet);font-size:.72rem;font-weight:800;letter-spacing:.12em}
+h1{max-width:760px;margin:0;font-size:clamp(2rem,5vw,3.4rem);line-height:1.12;letter-spacing:-.04em}
+.lead,.section-lead{max-width:760px;color:var(--muted);font-size:1.02rem}
+.notice{margin:24px 0 0;padding:14px 16px;border:1px solid #ead9a7;border-radius:14px;background:#fffaf0;color:#694d13;font-size:.9rem}
+.section-nav{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0}
+.section-nav a{padding:10px 14px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--violet);font-size:.88rem;font-weight:700;text-decoration:none}
+.panel{margin-top:18px;padding:clamp(20px,4vw,34px);border:1px solid var(--line);border-radius:24px;background:var(--surface);box-shadow:0 10px 30px rgba(40,50,90,.05);scroll-margin-top:16px}
+h2{margin:0;font-size:clamp(1.5rem,3vw,2rem);line-height:1.2}
+.feature-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:22px}
+.feature-card{padding:18px;border:1px solid #e1e5f1;border-radius:16px;background:#fbfcff}
+.feature-card h3,.workflow h3{margin:0 0 6px;color:#3f3277;font-size:1rem}
+.feature-card p,.workflow p{margin:0;color:var(--muted);font-size:.9rem}
+.small-note{margin:18px 0 0;color:#626b7b;font-size:.83rem}
+.workflow{margin-top:22px;padding:18px;border:1px solid #d9d3ef;border-radius:16px;background:var(--soft)}
+.primary-link{display:inline-flex;margin-top:14px;padding:11px 16px;border-radius:12px;background:var(--violet);color:#fff;font-weight:750;text-decoration:none}
+.reference-list{display:grid;gap:10px;margin-top:18px}
+.reference-list a{display:grid;gap:3px;padding:14px 16px;border:1px solid var(--line);border-radius:14px;color:var(--ink);text-decoration:none}
+.reference-list a:hover,.section-nav a:hover{border-color:var(--blue);background:#f8faff}
+.reference-list strong{color:var(--violet)}
+.reference-list span{color:var(--muted);font-size:.88rem}
+footer{padding:22px 8px;color:var(--muted);font-size:.8rem}
+footer p{margin:5px 0}
+:focus-visible{outline:3px solid #6495ed;outline-offset:3px}
+@media(max-width:680px){.psychiatry-shell{width:min(100% - 20px,1080px);padding-top:10px}.feature-grid{grid-template-columns:1fr}.hero,.panel{border-radius:19px}.section-nav{display:grid;grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
