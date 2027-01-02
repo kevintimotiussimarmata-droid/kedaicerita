@@ -28,9 +28,9 @@ test("the clean counselor workspace is the final dashboard stylesheet and replac
     assert.ok(!sw.includes("/" + retired), "Retired stylesheet must not be precached: " + retired);
   }
   assert.ok(sw.includes("/clinical-workspace-clean.css?v=20261216-clean-shell-v1"));
-  assert.match(sw, /asesmen-klinis-shell-v92-assessment-dashboard-v2-/);
+  assert.match(sw, /asesmen-klinis-shell-v93-psychiatry-hub-v1-/);
   assert.ok(workflow.includes("clinical-workspace-clean.css?v=20261216-clean-shell-v1"));
-  assert.ok(workflow.includes("asesmen-klinis-shell-v92-assessment-dashboard-v2-"));
+  assert.ok(workflow.includes("asesmen-klinis-shell-v93-psychiatry-hub-v1-"));
 });
 
 test("every first-party stylesheet linked by the app shell is precached at its exact version", () => {
@@ -86,7 +86,7 @@ test("KedaiCerita login is isolated, responsive and retains the existing authent
   assert.ok(loginCss.includes("@media (max-width:899px)"));
   assert.ok(workflow.includes("counselor-login-glass.css?v=20261227-kedaicerita-v1"));
   assert.ok(sw.includes("/counselor-login-glass.css?v=20261227-kedaicerita-v1"));
-  assert.match(sw, /asesmen-klinis-shell-v92-assessment-dashboard-v2-/);
+  assert.match(sw, /asesmen-klinis-shell-v93-psychiatry-hub-v1-/);
 });
 
 test("dashboard stylesheet is scoped away from login and protected client views", () => {
