@@ -30,17 +30,17 @@ test("psychiatry hub states clinical, privacy, and copyright boundaries", () => 
 });
 
 test("psychiatry hub uses the versioned stylesheet and remains responsive/accessibility-aware", () => {
-  assert.match(html, /psychiatry-laboratory\.css\?v=20270102-psychiatry-hub-v1/);
+  assert.match(html, /psychiatry-laboratory\.css\?v=20270102-psychiatry-hub-v2/);
   assert.match(css, /@media\(max-width:680px\)/);
   assert.match(css, /:focus-visible/);
   assert.match(css, /prefers-reduced-motion:reduce/);
 });
 
 test("psychiatry hub is linked from the app and included in the PWA shell", () => {
-  assert.match(index, /psych-tools-workflow-htp-v3\.js\?v=20270102-psychiatry-hub-v1/);
+  assert.match(index, /psych-tools-workflow-htp-v3\.js\?v=20270102-psychiatry-hub-v2/);
   assert.match(serviceWorker, /psychiatry-laboratory\.html/);
-  assert.match(serviceWorker, /psychiatry-laboratory\.css\?v=20270102-psychiatry-hub-v1/);
-  assert.match(serviceWorker, /asesmen-klinis-shell-v93-psychiatry-hub-v1-/);
+  assert.match(serviceWorker, /psychiatry-laboratory\.css\?v=20270102-psychiatry-hub-v2/);
+  assert.match(serviceWorker, /asesmen-klinis-shell-v94-psychiatry-knowledge-base-v2-/);
 });
 
 test("six psychiatry engines are rendered with distinct scope and explicit implementation status", () => {
@@ -48,7 +48,7 @@ test("six psychiatry engines are rendered with distinct scope and explicit imple
     assert.match(engines, new RegExp('id: "' + id + '"'));
   }
   assert.match(html, /data-psychiatry-engines/);
-  assert.match(html, /psychiatry-engines\.js\?v=20270102-six-engines-v1/);
+  assert.match(html, /psychiatry-engines\.js\?v=20270102-six-engines-v2/);
   assert.match(engines, /assessmentCatalog/);
   for (const id of ["DERS-16", "LEC-5", "PCL-5", "ACES", "PANAS-20", "WHO-5", "PHQ-9", "GAD-7", "DASS-21", "WHODAS-2-12"]) {
     assert.ok(engines.includes(`"id": "${id}"`), `assessment catalog includes ${id}`);
@@ -71,8 +71,17 @@ test("six psychiatry engines are rendered with distinct scope and explicit imple
   assert.match(engines, /AI tidak boleh menetapkan diagnosis atau kode final/);
 });
 
-test("psychiatry engine links are safe and the PWA cache includes the new module", () => {
+test("clinical knowledge directory includes WHO, Indonesian, literature, and medicine sources", () => {
+  assert.match(engines, /knowledgeSources/);
+  for (const id of ["WHO-ICD-API-V2", "KEMKES-PNPK-SKIZOFRENIA-2025", "WHO-MHGAP-IG-2", "KEMKES-PNPK-JIWA-2015", "WHO-MENTAL-HEALTH", "WHO-MHGAP-3-2023", "WHO-ICD-SUPPORTED-RELEASES", "DAILYMED", "PUBMED", "OPENFDA-DRUG-LABEL"]) {
+    assert.ok(engines.includes(id), "knowledge directory includes " + id);
+  }
+  assert.match(engines, /Cari judul, penerbit, kategori, atau yurisdiksi/);
+  assert.match(engines, /full-text semantic search dan sinkronisasi otomatis belum aktif/);
   assert.match(engines, /noopener noreferrer/);
-  assert.match(serviceWorker, /psychiatry-engines\.js\?v=20270102-six-engines-v1/);
-  assert.match(serviceWorker, /asesmen-klinis-shell-v93-psychiatry-hub-v1-/);
+});
+\ntest("psychiatry engine links are safe and the PWA cache includes the new module", () => {
+  assert.match(engines, /noopener noreferrer/);
+  assert.match(serviceWorker, /psychiatry-engines\.js\?v=20270102-six-engines-v2/);
+  assert.match(serviceWorker, /asesmen-klinis-shell-v94-psychiatry-knowledge-base-v2-/);
 });
