@@ -84,7 +84,7 @@
       if(existing)existing.remove();
       $("result").append(section);
       if(typeof interpretation.buildPersonalityAiPrompt==="function"){
-        // Siapkan prompt opsional tanpa invocare provider AI né trasmettere i dati automaticamente.
+        // Siapkan prompt opsional tanpa menjalankan provider AI atau mengirim data secara otomatis.
         window.KedaiCeritaPendingPersonalityAiPrompt=interpretation.buildPersonalityAiPrompt({
           testName:narrative.testName,nickname:narrative.nickname,codes:codes
         },result.scores||[]);
