@@ -542,6 +542,27 @@
               analysisPanel.append(block);
             });
           }
+          const interpretationApi=window.KedaiCeritaInterpretation;
+          if(interpretationApi){
+            if(typeof interpretationApi.buildDrawingAnalysisUserPrompt==="function"){
+              const prompt=interpretationApi.buildDrawingAnalysisUserPrompt({clientName:item.clientName||"Klien",inquiryAnswers:answers});
+              const promptDetails=element("details","mt-2");
+              promptDetails.append(element("summary","ptw-muted","Konteks PDI untuk peninjauan"));
+              const promptText=element("pre","ptw-muted",prompt);
+              promptText.style.cssText="white-space:pre-wrap;overflow-wrap:anywhere;max-height:260px;overflow:auto;font-family:inherit";
+              promptDetails.append(promptText);analysisPanel.append(promptDetails);
+            }
+            if(interpretationApi.HTP_GRAPHOLOGY_SYSTEM_PROMPT){
+              const guideDetails=element("details","mt-2");
+              guideDetails.append(element("summary","ptw-muted","Kerangka HTP & catatan grafologi eksploratif"));
+              const guideText=element("pre","ptw-muted",interpretationApi.HTP_GRAPHOLOGY_SYSTEM_PROMPT);
+              guideText.style.cssText="white-space:pre-wrap;overflow-wrap:anywhere;max-height:320px;overflow:auto;font-family:inherit";
+              guideDetails.append(guideText);analysisPanel.append(guideDetails);
+            }
+            if(interpretationApi.DRAWING_DISCLAIMER){
+              analysisPanel.append(element("p","ptw-muted",interpretationApi.DRAWING_DISCLAIMER));
+            }
+          }
           analysisPanel.append(element("p","ptw-muted","Seluruh keluaran hanya bahan eksplorasi. Periksa foto dan konteks wawancara secara mandiri; jangan menyalin keluaran otomatis langsung ke SOAP atau menjadikannya diagnosis."));
           content.append(analysisPanel);
           const soap=item.soapDraft||{};
