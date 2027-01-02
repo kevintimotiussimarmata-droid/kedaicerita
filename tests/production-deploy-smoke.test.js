@@ -11,8 +11,8 @@ test("production smoke test waits for the new Worker API release on both custom 
   assert.doesNotMatch(workflow, /expected_build_id/);
   assert.match(workflow, /for attempt in \$\(seq 1 90\)/);
   assert.match(workflow, /sleep 2/);
-  assert.match(workflow, /wait_for_api_release "\$base" "1\.49.0" "apex domain"/);
-  assert.match(workflow, /wait_for_api_release "https:\/\/kedaicerita\.kevintimotiussimarmata\.workers\.dev" "1\.49.0" "www domain"/);
+  assert.match(workflow, /wait_for_api_release "\$base" "1\.50.0" "apex domain"/);
+  assert.match(workflow, /wait_for_api_release "https:\/\/kedaicerita\.kevintimotiussimarmata\.workers\.dev" "1\.50.0" "www domain"/);
   assert.match(workflow, /wait_for_page_assets\(\)/);
   assert.match(workflow, /wait_for_page_assets "\$base\/" 'apex HTML with the current release assets'/);
   assert.match(workflow, /wait_for_page_content "\$base\/sw-v11\.js" '\/clinical-workspace-clean\.css\?v=20261216-clean-shell-v1'/);
@@ -27,6 +27,7 @@ test("production smoke verifies KedaiCerita split-screen login, clean workspace,
   assert.ok(workflow.includes("clinical-workspace-clean.css?v=20261216-clean-shell-v1"));
   assert.ok(workflow.includes('<button id="btn-cancel-pin"'));
   assert.ok(workflow.includes("asesmen-klinis-shell-v92-assessment-dashboard-v2-"));
+  assert.ok(workflow.includes("visual-stimulus-lab.js?v=20270102-visual-experiment-designer-v1"));
   assert.ok(workflow.includes("counselor-login-glass.css?v=20261227-kedaicerita-v1"));
   assert.ok(workflow.includes("Ruang tenang untuk bercerita dan menjaga dirimu."));
   assert.ok(workflow.includes('"$base/cognitive-lab.html"'));

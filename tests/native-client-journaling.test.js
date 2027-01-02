@@ -119,8 +119,8 @@ test("journal identity normalization removes Unicode format characters and colla
 });
 test("Android release and Cloudflare version metadata remain synchronized", () => {
   const gradle = read("android/app/build.gradle");
-  assert.match(gradle, /versionCode 30/);
-  assert.match(gradle, /versionName '1\.49\.0'/);
+  assert.match(gradle, /versionCode 31/);
+  assert.match(gradle, /versionName '1\.50\.0'/);
   assert.equal((read("wrangler.toml").match(/ANDROID_VERSION_CODE = "30"/g) || []).length, 2);
 });
 
