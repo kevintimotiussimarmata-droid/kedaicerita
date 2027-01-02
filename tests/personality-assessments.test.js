@@ -18,6 +18,7 @@ const sw = fs.readFileSync("sw-v11.js", "utf8");
 const workflow = fs.readFileSync("psych-tools-workflow.js", "utf8");
 const mbtiPage = fs.readFileSync("personality.html", "utf8");
 const mbtiClient = fs.readFileSync("personality-client.js", "utf8");
+const narrativeGuide = fs.readFileSync("personality-narrative-guide.js", "utf8");
 
 const modules = ["big5", "hexaco", "via", "attachment", "love-language", "disc"];
 
@@ -60,7 +61,10 @@ test("the generic respondent page binds a signed invitation to the requested mod
   assert.match(pageClient, /api\/personality-submission/);
   assert.match(pageClient, /function showCompletion\(\)/);
   assert.match(pageClient, /showCompletion\(\);/);
-  assert.doesNotMatch(pageClient, /result\.scores|scorePercent|interpretationNote/);
+  assert.match(pageClient, /result\.topDimensions/);
+  assert.match(pageClient, /buildStaticNarrative/);
+  assert.match(pageClient, /buildPersonalityAiPrompt/);
+  assert.match(pageClient, /RELASI_AMAN|RELASI_CEMAS|RELASI_MENGHINDAR/);
   assert.match(html, /Terima kasih telah mengisi kuesioner ini/);
   assert.doesNotMatch(html, /result-scores|result-note|Hasil refleksi/);
   assert.match(pageClient, /signatureDataUrl:canvas\.toDataURL\("image\/png"\)/);
@@ -70,6 +74,19 @@ test("the generic respondent page binds a signed invitation to the requested mod
   assert.ok(pointerDown && pointerMove, "signature pointer handlers must exist");
   assert.doesNotMatch(pointerDown[1], /signed\s*=\s*true/);
   assert.match(pointerMove[1], /signed\s*=\s*true/);
+});
+
+test("hybrid personality narrative guide remains IIFE-compatible and is loaded before personality clients", () => {
+  assert.match(narrativeGuide, /\(function \(global\)/);
+  assert.match(narrativeGuide, /global\.KedaiCeritaInterpretation\.buildStaticNarrative/);
+  assert.match(narrativeGuide, /global\.KedaiCeritaInterpretation\.buildPersonalityAiPrompt/);
+  assert.doesNotMatch(narrativeGuide, /^\s*(?:import|export)\s/m);
+  assert.match(narrativeGuide, /bukan diagnosis psikologis atau medis/);
+  assert.match(html, /instrument-interpretation-guide\.js[\s\S]*personality-narrative-guide\.js[\s\S]*personality-assessments\.js/);
+  assert.match(mbtiPage, /instrument-interpretation-guide\.js[\s\S]*personality-narrative-guide\.js[\s\S]*mbti-instrument\.js/);
+  assert.match(index, /instrument-interpretation-guide\.js[\s\S]*personality-narrative-guide\.js[\s\S]*assessment-dashboard-ui/);
+  assert.match(mbtiClient, /buildStaticNarrative/);
+  assert.match(mbtiClient, /buildPersonalityAiPrompt/);
 });
 
 test("Worker issues, resolves, stores, and retrieves each standalone Menu 6 module separately", () => {
