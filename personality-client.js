@@ -80,6 +80,38 @@ function showResult(data){
   host.append(row);
  });
  form.classList.add("hidden");document.getElementById("result").style.display="block";
+ const interpretation=window.KedaiCeritaInterpretation;
+ if(interpretation&&typeof interpretation.buildStaticNarrative==="function"){
+  const codes=[];
+  const first=String(result.code||"").charAt(0).toUpperCase();
+  const third=String(result.code||"").charAt(2).toUpperCase();
+  if(first==="E"||first==="I")codes.push(first);
+  if(third==="T"||third==="F")codes.push(third);
+  const narrative=interpretation.buildStaticNarrative({
+   testName:"Tes Preferensi Kepribadian — 40 Butir",
+   nickname:profile&&profile.nickname?profile.nickname:undefined,
+   codes:codes
+  });
+  let section=document.getElementById("personality-narrative-result");
+  if(!section){section=document.createElement("section");section.id="personality-narrative-result";section.className="dimension";host.after(section);}
+  section.replaceChildren();
+  const heading=document.createElement("h3");heading.textContent="Draf Narasi Kepribadian";section.append(heading);
+  const summary=document.createElement("p");summary.textContent=narrative.nickname+" — "+narrative.summary;section.append(summary);
+  [["Kekuatan utama",narrative.strengths],["Area yang perlu disadari",narrative.blindSpots]].forEach(function(group){
+   const label=document.createElement("strong");label.textContent=group[0];section.append(label);
+   const list=document.createElement("ul");
+   group[1].forEach(function(item){const li=document.createElement("li");li.textContent=item;list.append(li);});
+   section.append(list);
+  });
+  const relationship=document.createElement("p");relationship.textContent="Di dalam relasi & komunikasi: "+narrative.relationship;section.append(relationship);
+  const disclaimer=document.createElement("p");disclaimer.textContent=narrative.disclaimer;section.append(disclaimer);
+  if(typeof interpretation.buildPersonalityAiPrompt==="function"){
+   // Payload disiapkan untuk integrasi AI opsional; halaman ini tidak mengirim skor ke provider.
+   window.KedaiCeritaPendingPersonalityAiPrompt=interpretation.buildPersonalityAiPrompt({
+    testName:narrative.testName,nickname:narrative.nickname,codes:codes
+   },result.dimensions||[]);
+  }
+ }
 }
 form.addEventListener("submit",async function(event){
  event.preventDefault();
