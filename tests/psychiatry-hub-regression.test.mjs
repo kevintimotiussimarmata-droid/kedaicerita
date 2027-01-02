@@ -63,6 +63,14 @@ test("six psychiatry engines are rendered with distinct scope and explicit imple
   for (const id of ["WHO-ICD-API-V2", "KEMKES-PNPK-SKIZOFRENIA-2025", "WHO-MHGAP-IG-2", "KEMKES-PNPK-JIWA-2015", "DAILYMED", "PUBMED"]) {
     assert.ok(engines.includes(id), `knowledge base includes ${id}`);
   }
+  assert.match(engines, /medicationReferenceDirectory/);
+  assert.match(engines, /Direktori informasi obat Indonesia/);
+  for (const id of ["FORNAS-2025", "BPOM-CEK-PRODUK", "BPOM-PIONAS", "BPOM-EMESO"]) {
+    assert.ok(engines.includes(id), `medication directory includes ${id}`);
+  }
+  assert.match(engines, /KMK HK.01.07\/MENKES\/1199\/2025; berlaku 1 April 2026/);
+  assert.match(engines, /Izin edar bukan bukti bahwa obat sesuai untuk pasien/);
+  assert.match(engines, /tidak ada kalkulator dosis/);
   assert.match(engines, /diagnosticReviewWorksheet/);
   assert.match(engines, /Lembar peninjauan klinis terstruktur/);
   assert.match(engines, /tidak disimpan, tidak dikirim ke server, dan bukan alat diagnosis/);
