@@ -197,6 +197,36 @@
     header.append(element("p", "text-xs text-slate-600", "Pilih atau buat ID Klien terlebih dahulu. Setiap tautan yang tersedia akan terhubung dengan klien aktif."));
     root.append(header);
 
+    // Keep independent performance laboratories inside the rebuilt workflow root.
+    // dashboard-ui.js may insert legacy links before this panel mounts; replaceChildren()
+    // below replaces that legacy host, so these links must be owned by this root.
+    const cognitiveLabEntry = element("a", "ptw-card ptw-primary");
+    cognitiveLabEntry.id = "psych-tools-cognitive-lab-entry";
+    cognitiveLabEntry.href = "cognitive-lab.html";
+    cognitiveLabEntry.dataset.cognitiveLabEntry = "true";
+    cognitiveLabEntry.setAttribute("aria-label", "Buka Cognitive Lab, lima tugas performa kognitif eksploratif");
+    cognitiveLabEntry.style.textDecoration = "none";
+    cognitiveLabEntry.append(
+      element("h3", "", "Cognitive Lab"),
+      element("p", "", "Stroop · Go/No-Go · Reaction Time · CPT · Digit Span"),
+      element("span", "ptw-tag ready", "Laboratorium performa kognitif · Buka modul")
+    );
+    const visualLabEntry = element("a", "ptw-card");
+    visualLabEntry.id = "psych-tools-visual-stimulus-lab-entry";
+    visualLabEntry.href = "visual-stimulus-lab.html";
+    visualLabEntry.dataset.visualStimulusLabEntry = "true";
+    visualLabEntry.setAttribute("aria-label", "Buka Laboratorium Stimulus Visual dalam Bahasa Indonesia");
+    visualLabEntry.style.textDecoration = "none";
+    visualLabEntry.append(
+      element("h3", "", "Visual Stimulus Laboratory"),
+      element("p", "", "Pencarian Visual · Flanker · Rotasi Mental · Memori Visual"),
+      element("span", "ptw-tag ready", "Eksperimen visual · Buka modul")
+    );
+    const labGrid = element("div", "ptw-grid");
+    labGrid.id = "psych-tools-laboratories";
+    labGrid.append(cognitiveLabEntry, visualLabEntry);
+    root.append(labGrid);
+
     const activeBanner = element("div", "ptw-banner");
     activeBanner.id = "psych-tools-active-client-banner";
     activeBanner.setAttribute("role", "status");

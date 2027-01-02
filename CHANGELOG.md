@@ -1,5 +1,10 @@
 ## 1.50.0 — 2027-01-02
 
+### Fixed
+- Pastikan tautan Cognitive Lab dan Visual Stimulus Laboratory tetap berada di panel Alat Tes Psikologi setelah workflow mengganti isi panel; tautan laboratorium sekarang dirender oleh root workflow yang persisten.
+- Perbaiki tugas Reaction Time pilihan: setiap percobaan pilihan kini memiliki sisi jawaban benar yang ditentukan sebelum stimulus tampil, sehingga akurasi pilihan tidak selalu tercatat salah.
+- Perbarui cache PWA untuk aset Cognitive Lab dan tambahkan regression tests untuk visibilitas tautan serta penetapan jawaban benar Reaction Time.
+
 ### Changed
 - Sinkronkan `wrangler.toml` dengan Worker produksi Cloudflare yang diaudit pada 2 Januari 2027: variabel runtime, secret names (tanpa nilai), binding, observability, dan preview isolation.
 - Perbarui README dan panduan tata kelola AI agar nama secret, model AI Assistant, versi aplikasi 1.50.0, dan status provider klinis sesuai runtime.

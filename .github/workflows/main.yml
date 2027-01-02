@@ -100,7 +100,7 @@ jobs:
           grep -q 'Cognitive Lab' cognitive-lab.html
           grep -q 'data-cognitive-lab-entry' dashboard-ui.js
           grep -q 'cognitive-lab.html' sw-v11.js
-          grep -q '/cognitive-lab.js?v=20261216-telehealth-legacy-route-v1-journal-single-owner-v3' sw-v11.js
+          grep -q '/cognitive-lab.js?v=20270102-cognitive-lab-v1' sw-v11.js
           node --test tests/cognitive-lab.test.js
           test -f visual-stimulus-lab.html
           test -f visual-stimulus-lab.css
