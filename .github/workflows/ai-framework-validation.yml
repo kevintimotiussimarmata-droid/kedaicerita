@@ -20,5 +20,7 @@ jobs:
         run: python -m unittest discover -s tests -p 'test_ai_executive_control.py' -v
       - name: Verify generated skill and rule references
         run: python scripts/build_all_the_medicine.py --check
+      - name: Test psychiatry analysis skill governance
+        run: node --test tests/psychiatry-analysis-skill.test.mjs
       - name: Compile Python helpers
         run: python -m py_compile scripts/executive_control.py scripts/validate_ai_runtime.py scripts/build_all_the_medicine.py
