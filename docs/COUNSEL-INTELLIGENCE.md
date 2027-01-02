@@ -10,3 +10,8 @@ Roadmap lanjutan: regulasi emosi, mindfulness, journaling melalui integrasi modu
 ## Emotion Regulation & Mindfulness Laboratory
 
 Tahap lanjutan menyediakan lima panduan edukatif lokal: DBT STOP, grounding sensorik 5–4–3–2–1, perhatian lembut pada napas alami, pelabelan emosi, dan pengamatan sadar singkat. Latihan tidak memakai timer, pemaksaan napas, penyimpanan, AI, atau API. Pemeriksaan 0–10 hanya menilai kenyamanan melanjutkan latihan dan bukan skala klinis/risiko. Pengguna dapat menghentikan latihan kapan pun; dukungan manusia dan prosedur keselamatan tetap diutamakan.
+
+
+## Personal Growth & Journaling Explorer
+
+Ruang refleksi diri umum (bukan jurnal klien) dengan lima area: nilai, kekuatan, kebiasaan, relasi pendukung, dan kesejahteraan sehari-hari. Ringkasan disusun di halaman, tidak dikirim atau disimpan. Jangan masukkan identitas, data klien, hasil asesmen, atau informasi rahasia. Bukan asesmen atau layanan terapi.
