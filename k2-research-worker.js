@@ -76,7 +76,7 @@ export function createK2ResearchApi(deps) {
       const record=Object.assign(defaultClientRecord(clientId),{
         createdAt:now,updatedAt:now,createdByResearch:true,
         registrationSource:"k2_research",registrationStatus:"research_participant",
-        research:{campaignHash,projectName:campaign.name,consent:{accepted:true,version:CONSENT_VERSION,acceptedAt:String(body.consentAcceptedAt||now),campaignCodeHash:campaignHash},demographics:{ageRange:ageRange||null}}
+        research:{campaignHash,projectName:campaign.name,consent:{accepted:true,version:CONSENT_VERSION,acceptedAt:now,campaignCodeHash:campaignHash},demographics:{ageRange:ageRange||null}}
       });
       let created;
       try { created=await callClientAccessLock(clientId,env,{type:"client_record_registration_create",clientId,record}); }
