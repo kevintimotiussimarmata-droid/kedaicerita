@@ -59,6 +59,21 @@ function renderEmotionGuide(){const key=$("ci-emotion-skill").value,skill=emotio
 $("ci-emotion-skill").addEventListener("change",renderEmotionGuide);
 $("ci-distress").addEventListener("input",()=>{$("ci-distress-value").textContent=$("ci-distress").value+" / 10";});
 renderEmotionGuide();
+
+const growthPrompts={
+values:["Hal apa yang terasa penting dan ingin lebih sering kamu hadirkan?","Kapan terakhir kali tindakanmu selaras dengan nilai tersebut?","Apa satu pilihan kecil yang bisa mendekatkanmu ke nilai itu?"],
+strengths:["Keterampilan atau kualitas apa yang membantumu melewati tantangan?","Kapan kamu pernah menggunakan kekuatan itu?","Bagaimana kekuatan itu bisa digunakan dengan cara yang sehat minggu ini?"],
+habits:["Kebiasaan kecil apa yang ingin kamu bangun atau sederhanakan?","Apa pemicu atau hambatan yang biasanya muncul?","Bagaimana membuat langkah awalnya cukup kecil dan realistis?"],
+relationships:["Siapa atau lingkungan seperti apa yang membuatmu merasa dihargai dan aman?","Batas sehat atau komunikasi apa yang ingin kamu rawat?","Apa satu tindakan apresiasi atau komunikasi yang bisa dicoba?"],
+wellbeing:["Apa yang belakangan ini membantu tubuh dan pikiranmu beristirahat?","Tanda awal bahwa kamu membutuhkan jeda biasanya apa?","Dukungan atau rutinitas sederhana apa yang bisa kamu prioritaskan?"]
+};
+function renderGrowthPrompts(){const root=$("ci-growth-prompts");root.replaceChildren();(growthPrompts[$("ci-growth-area").value]||[]).forEach((q,i)=>{const p=document.createElement("p");p.className="growth-prompt";p.textContent=(i+1)+". "+q;root.append(p);});}
+$("ci-growth-area").addEventListener("change",renderGrowthPrompts);
+$("ci-growth-build").addEventListener("click",()=>{const root=$("ci-growth-output");root.replaceChildren();const area=$("ci-growth-area"),heading=document.createElement("h3"),reflection=document.createElement("p"),action=document.createElement("p"),boundary=document.createElement("p");heading.textContent="Ringkasan refleksi pribadi";reflection.textContent="Refleksi: "+($("ci-growth-reflection").value.trim()||"(belum diisi)");action.textContent="Langkah kecil: "+($("ci-growth-action").value.trim()||"(belum ditentukan)");boundary.className="growth-boundary";boundary.textContent="Catatan edukatif pribadi; bukan asesmen, diagnosis, atau rekam klien.";root.className="growth-output";root.append(heading,reflection,action,boundary);});
+$("ci-growth-clear").addEventListener("click",()=>{$("ci-growth-reflection").value="";$("ci-growth-action").value="";$("ci-growth-output").replaceChildren();});
+renderGrowthPrompts();
+window.CounselGrowthTools=Object.freeze({areas:Object.freeze(Object.keys(growthPrompts)),getPrompts:key=>growthPrompts[key]?[...growthPrompts[key]]:[]});
+
 window.CounselEmotionTools=Object.freeze({skills:Object.freeze(Object.keys(emotionSkills)),getGuide:key=>{const item=emotionSkills[key];return item?{title:item.title,steps:[...item.steps],note:item.note}:null;}});
 render();worksheet();window.CounselIntelligence=Object.freeze({frameworks:F.map(f=>({id:f[0],name:f[1],founder:f[2],focus:f[3],bestFor:f[4],limitations:f[6]}))});
 })();
