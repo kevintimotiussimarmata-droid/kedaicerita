@@ -83,7 +83,7 @@ jobs:
             sleep 4
           done
           if [ "$ok" -ne 1 ]; then
-            echo "::error::Production Worker API did not report version 1.48.0 after deployment."
+            echo "::error::Production Worker API did not report version 1.49.0 after deployment."
             exit 1
           fi
           for asset in /hasil-asesmen-responsive.css?v=20261218-score-ui-v1 /telecounseling.html /telehealth-client.html /telehealth-client.js?v=1 /telehealth-client.css?v=1 /telehealth-dashboard.js?v=7 /telehealth-dashboard.css?v=3; do
