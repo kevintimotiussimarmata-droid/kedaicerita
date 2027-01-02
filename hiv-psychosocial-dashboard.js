@@ -179,7 +179,7 @@
     clientLabel.appendChild(clientInput);
     const tabs=el("div","flex flex-wrap gap-2 items-end");
     ["K1","K2","K3"].forEach(instrument=>{
-      const b=el("button",instrument===activeInstrument?primaryButton:smallButton,instrument==="K1"?"Kuesioner 1 • ODHIV":instrument==="K2"?"Kuesioner 2 • Masyarakat":"Kuesioner 3 • Seksual & Psikososial");
+      const b=el("button",instrument===activeInstrument?primaryButton:smallButton,instrument==="K1"?"Kuesioner 1 • ODHIV":instrument==="K2"?"Kuesioner 2 • Asesmen Terpadu":"Kuesioner 3 • Seksual & Psikososial");
       b.type="button";b.dataset.instrument=instrument;b.setAttribute("aria-pressed",instrument==="K1"?"true":"false");
       b.addEventListener("click",()=>{activeInstrument=instrument;tabs.querySelectorAll("button").forEach(btn=>{const selected=btn.dataset.instrument===instrument;btn.className=selected?primaryButton:smallButton;btn.setAttribute("aria-pressed",String(selected));});loadResults();});
       tabs.appendChild(b);
@@ -236,7 +236,7 @@
       stats.appendChild(cell);
     });
     section.appendChild(stats);
-    section.append(el("p","text-[11px] text-slate-500","Jawaban terisi: "+String(score.answeredCount??0)+" dari "+String(score.totalItems??(record.instrument==="K1"?21:record.instrument==="K2"?24:18))+". Skor parsial tidak disetarakan dengan hasil lengkap."));
+    section.append(el("p","text-[11px] text-slate-500","Jawaban terisi: "+String(score.answeredCount??0)+" dari "+String(score.totalItems??(record.instrument==="K1"?21:record.instrument==="K2"?42:18))+". Skor parsial tidak disetarakan dengan hasil lengkap."));
     if(record.instrument==="K1"){
       const flags=Array.isArray(score.flags)?score.flags:[];
       if(flags.length){
@@ -323,7 +323,7 @@
     const title=el("div","flex flex-wrap justify-between items-center gap-2");
     const titleText=el("div");
     titleText.append(el("h4","text-sm font-extrabold text-slate-900","Laporan Asesmen • Tinjauan Pemeriksa"));
-    titleText.append(el("p","mt-1 text-[11px] text-slate-500",record.instrument==="K1"?"Asesmen klinis dan psikososial ODHIV.":record.instrument==="K2"?"Profil literasi HIV, stigma sosial, dan sikap masyarakat.":"Profil kesehatan seksual, pencegahan HIV/IMS, dan kebutuhan dukungan psikososial."));
+    titleText.append(el("p","mt-1 text-[11px] text-slate-500",record.instrument==="K1"?"Asesmen klinis dan psikososial ODHIV.":record.instrument==="K2"?"Asesmen terpadu literasi HIV, kesehatan seksual, dan kebutuhan dukungan psikososial.":"Profil kesehatan seksual, pencegahan HIV/IMS, dan kebutuhan dukungan psikososial."));
     const badge=el("span","rounded-full px-3 py-1 text-[10px] font-extrabold "+(["approved","archived"].includes(reportStatus)?"bg-emerald-50 text-emerald-800":"bg-amber-50 text-amber-800"),reportWorkflowLabel(reportStatus));
     title.append(titleText,badge);wrapper.appendChild(title);
     const meta=el("div","rounded-xl border border-slate-200 bg-slate-50 p-3 text-[11px] leading-relaxed text-slate-600");
