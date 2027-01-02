@@ -32,7 +32,7 @@ test("K1 and integrated K2 omit previous and save-exit controls and show submit 
 });
 
 test("questionnaire PWA cache is rotated and precaches the corrected client assets", () => {
-  assert.match(serviceWorker, /asesmen-klinis-shell-v93-psychiatry-hub-v1-/);
+  assert.match(serviceWorker, /asesmen-klinis-shell-v94-counsel-emotion-v1-/);
   assert.match(serviceWorker, /app-v20261210\.js\?v=20261231-perbaikan-audit-v4/);
   assert.match(serviceWorker, /hiv-psychosocial-client\.js\?v=20270102-k2-education-v2/);
   assert.match(serviceWorker, /hiv-psychosocial-education\.js\?v=20270102-k2-education-v1/);
