@@ -158,7 +158,7 @@ note "Verifying production"
 echo "OK   /api/version -> $(wait_for_api_version "$app_version")"
 
 assets=(
-  'psych-tools-workflow-htp-v3.js?v=20261229-client-list-timeout-v1'
+  'psych-tools-workflow-htp-v3.js?v=20270102-cognitive-lab-entry-v2'
   'app-v20261210.js?v=20261231-perbaikan-audit-v4'
   'instruments.js?v=20261231-kategori-klinis-v1'
   'client-records-v20261210.js?v=20261231-kategori-klinis-v1'
