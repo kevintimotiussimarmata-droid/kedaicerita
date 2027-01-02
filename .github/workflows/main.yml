@@ -285,12 +285,12 @@ jobs:
               !serviceWorker.includes('/qrcodejs.js?v=20261211-k2-qr-v1') ||
               !hivDashboard.includes("new window.QRCode") ||
               !hivDashboard.includes("hiv-k2-qr-modal") ||
-              !hivDashboard.includes("Buat tautan K3") ||
+              hivDashboard.includes("Buat tautan K3") ||
               !hivDashboard.includes("showK2QrModal") ||
               !hivDashboard.includes("SESI AKTIF") ||
               !hivDashboard.includes("Buat tautan K1") ||
               !hivDashboard.includes("Buat tautan K2") ||
-              !hivDashboard.includes("Buat tautan K3") ||
+              hivDashboard.includes("Buat tautan K3") ||
               !hivDashboard.includes("Nama Klien") ||
               !hivDashboard.includes("Umur Klien") ||
               !hivDashboard.includes("hiv-k1-human-coverage") ||
