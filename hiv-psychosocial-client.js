@@ -207,10 +207,11 @@
     if(!$("accept-consent").checked){setStatus("consent-status","Persetujuan perlu dicentang sebelum melanjutkan.","error");return;}
     const acceptedAt=new Date().toISOString();
     if(researchCode){
+      if(!$("research-adult-confirm")||!$("research-adult-confirm").checked){setStatus("consent-status","Konfirmasi bahwa Anda berusia 18 tahun atau lebih diperlukan untuk penelitian ini.","error");return;}
       const button=$("begin-btn");button.disabled=true;button.textContent="Menyiapkan ID Klien…";
       setStatus("consent-status","Menyimpan persetujuan dan menyiapkan sesi K2 yang aman…");
       try{
-        const response=await api("/api/k2-research/participant",{method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},body:JSON.stringify({campaignCode:researchCode,consentAccepted:true,consentVersion:"k2-research-consent-2027-01-v1",consentAcceptedAt:acceptedAt,ageRange:$("research-age-range")?$("research-age-range").value:""})});
+        const response=await api("/api/k2-research/participant",{method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},body:JSON.stringify({campaignCode:researchCode,consentAccepted:true,consentVersion:"k2-research-consent-2027-01-v1",consentAcceptedAt:acceptedAt,adultConfirmed:true,ageRange:$("research-age-range")?$("research-age-range").value:""})});
         const target=new URL(response.assessmentUrl,window.location.href);
         target.searchParams.set("researchConsent","1");
         target.searchParams.set("researchConsentAt",response.consentAcceptedAt||acceptedAt);
@@ -275,6 +276,7 @@
     $("instrument-pill").textContent="Asesmen • "+(instrument==="K1"?"21 item":instrument==="K2"?"42 butir":"18 butir");
     $("consent-description").textContent=researchCode?"Anda akan berpartisipasi dalam penelitian "+definition.title+". Setelah persetujuan ini, sistem membuat ID Klien acak yang tidak memuat nama atau identitas pribadi. Jawaban bersifat pseudonim (bukan anonim sepenuhnya) dan dapat ditinjau oleh pengelola penelitian yang berwenang. Partisipasi sukarela; Anda dapat berhenti sebelum mengirim jawaban. K2 memuat pertanyaan sensitif terkait pengetahuan HIV/ARV/ODHIV/LGBTQ+, kesehatan seksual, pencegahan HIV/IMS, dan kebutuhan dukungan. Kuesioner internal ini belum tervalidasi sebagai alat diagnosis atau norma populasi; skor bukan diagnosis. Jangan masukkan nama, nomor telepon, atau informasi pengenal.":"Anda akan mengisi "+definition.title+". Jawaban tidak anonim: seluruh jawaban akan disimpan bersama ID Klien pada tautan ini dan dapat ditinjau konselor yang berwenang. Kuesioner ini merupakan alat pengumpulan informasi internal yang belum tervalidasi sebagai alat diagnosis atau norma populasi; skor bukan diagnosis dan harus ditinjau manusia. "+(instrument==="K1"?"K1 memuat informasi sensitif tentang status/kondisi HIV, perawatan, pengalaman seksual, emosi, dan pikiran menyakiti diri. Respons q19e positif memerlukan tindak lanjut langsung oleh petugas; notifikasi aplikasi bukan pengganti pertolongan manusia. Jika Anda tidak nyaman menjawab, hentikan dan hubungi konselor.":"K2 memuat pengetahuan dan sikap HIV/ARV/ODHIV/LGBTQ+ serta data sensitif kesehatan seksual, pencegahan HIV/IMS, dan kebutuhan dukungan. Jawaban terhubung dengan ID Klien, bukan anonim; Anda dapat memilih Tidak ingin menjawab.")+" Jawaban tersimpan sebagai draf saat Anda melanjutkan ke pertanyaan berikutnya. Seluruh butir perlu lengkap sebelum jawaban dapat dikirim.";
     if($("research-profile"))$("research-profile").hidden=!researchCode;
+    if($("research-adult-check"))$("research-adult-check").hidden=!researchCode;
   }
   async function init() {
     if(researchCode){
