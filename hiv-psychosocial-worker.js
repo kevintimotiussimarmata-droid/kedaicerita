@@ -345,7 +345,7 @@ export function createHivPsychosocialApi(deps) {
     const name=String(profile.name||"Dhery Finanda").trim().slice(0,120)||"Dhery Finanda";
     const profession=String(profile.profession||"Peer Counselor").trim().slice(0,80)||"Peer Counselor";
     const whatsapp=String(profile.whatsapp||"6281717131292").replace(/[^0-9]/g,"").slice(0,15);
-    const photoDataUrl=typeof profile.photoDataUrl==="string"&&profile.photoDataUrl.length<=700000&&/^data:image\\/jpeg;base64,[A-Za-z0-9+/]+={0,2}$/.test(profile.photoDataUrl)?profile.photoDataUrl:"";
+    const photoDataUrl=typeof profile.photoDataUrl==="string"&&profile.photoDataUrl.length<=700000&&profile.photoDataUrl.startsWith("data:image/jpeg;base64,")&&/^[A-Za-z0-9+/]+={0,2}$/.test(profile.photoDataUrl.slice("data:image/jpeg;base64,".length))?profile.photoDataUrl:"";
     const response=jsonResponse({ok:true,profile:{name,profession,whatsapp,photoDataUrl}});
     response.headers.set("Cache-Control","no-store, private");
     return response;
