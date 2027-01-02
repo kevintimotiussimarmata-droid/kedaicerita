@@ -250,7 +250,8 @@
       };
       lowDimensions.forEach(item=>recommendations.push(item.label+": "+guidance[item.id]));
       if(!recommendations.length)recommendations.push("Pertahankan pemahaman dan sikap yang mendukung; bagikan informasi HIV akurat dan dorong lingkungan sosial inklusif.");
-      if(s.flags.some(flag=>flag.id==="consent_followup"))recommendations.push("Tawarkan dukungan trauma-informed terkait pengalaman tanpa persetujuan. Jangan meminta detail yang tidak diperlukan; periksa keselamatan dan pilihan klien secara langsung serta rahasia.");\n      recommendations.push("Evaluasi perubahan pemahaman setelah psikoedukasi. Rekomendasi bersifat edukatif, bukan diagnosis individual.");
+      if(s.flags.some(flag=>flag.id==="consent_followup"))recommendations.push("Tawarkan dukungan trauma-informed terkait pengalaman tanpa persetujuan. Jangan meminta detail yang tidak diperlukan; periksa keselamatan dan pilihan klien secara langsung serta rahasia.");
+      recommendations.push("Evaluasi perubahan pemahaman setelah psikoedukasi. Rekomendasi bersifat edukatif, bukan diagnosis individual.");
       section.rencanaTindakLanjut=recommendations.map((item,index)=>(index+1)+". "+item).join("\n\n");
       section.observasiSOAP=[
         "S — SUBJEKTIF\nRespons pengetahuan/sikap 24 butir dan 18 butir deskriptif kesehatan seksual/psikososial. Jawaban terisi "+s.answeredCount+"/42.",
