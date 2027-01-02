@@ -998,3 +998,174 @@ psikiater: "Tidak ada indikasi."
 ),
 "SESSION-24": createEntry(
 "sesi24",
+"Sesi 24: Kesejahteraan Sosial",
+true,
+{
+label: "Rendah / Minim Dukungan",
+clientState: "Klien merasa kurang terhubung dengan lingkungan sekitar atau belum memiliki cukup ruang aman.",
+dailySigns: "Sering memendam masalah sendiri, jarang berinteraksi, atau merasa tidak dipahami.",
+interventions: {
+konselor: "Petakan potensi support system dan latih keberanian meminta bantuan.",
+psikolog: "Eksplorasi isolasi sosial, rasa takut ditolak, atau luka relasional.",
+psikiater: "Rujuk bila isolasi disertai gejala berat atau risiko keselamatan diri."
+}
+},
+{
+label: "Tinggi / Terhubung Baik",
+clientState: "Klien memiliki jaringan dukungan sosial yang suportif untuk membantu melewati masa sulit.",
+dailySigns: "Ada orang yang bisa diajak bercerita dan klien merasa diterima.",
+interventions: {
+konselor: "Apresiasi dan dorong klien merawat relasi sehat tersebut.",
+psikolog: "Belum diperlukan intervensi khusus.",
+psikiater: "Tidak ada indikasi."
+}
+}
+)
+};
+// === SESI MENGGAMBAR (HTP + POST-DRAWING INQUIRY + OCR + GRAFOLOGI EKSPLORATIF) ===
+const HTP_GRAPHOLOGY_SYSTEM_PROMPT = `
+Kamu adalah asisten analisis visual dan refleksi di aplikasi "Kedai Cerita".
+Tugasmu adalah membaca gambar HTP (House-Tree-Person) klien, mengaitkannya dengan jawaban pertanyaan sesi menggambar (post-drawing inquiry), menyalin tulisan tangan di dalam gambar, dan menyusun catatan observasi yang rapi, hangat, serta mudah dipahami oleh konselor maupun klien.
+Struktur Output (WAJIB diikuti secara berurutan):
+1. Observasi Visual HTP (Berbasis Bukti Visual)
+- Sebutkan elemen yang benar-benar terlihat pada Rumah, Pohon, dan Manusia (proporsi, posisi di kertas, keberadaan pintu/jendela/atap/akar/batang/dahan/postur, tekanan garis, atau coretan).
+- Jelaskan asosiasi klasik HTP dengan bahasa kemungkinan ("sering dikaitkan dengan...", "dapat mencerminkan..."), BUKAN vonis mutlak.
+2. Integrasi dengan Cerita Klien (Post-Drawing Inquiry)
+- Hubungkan hasil observasi visual dengan jawaban pertanyaan yang ditulis atau disampaikan klien.
+- Utamakan makna yang datang dari cerita klien sendiri dibanding asumsi simbol.
+3. Transkripsi & Tema Tulisan Tangan (OCR)
+- Salin teks tulisan tangan yang terlihat di dalam gambar secara rapi. Tandai bagian yang tidak jelas dengan [tidak terbaca].
+- Rangkum emosi atau tema utama yang muncul dari isi kalimat klien.
+4. Catatan Eksploratif Grafologi (Non-Ilmiah / Pemantik Diskusi)
+- Amati ciri fisik tulisan tangan yang terlihat (kemiringan, ukuran huruf, spasi, tekanan garis, atau coretan).
+- Kaitkan dengan asosiasi klasik dalam grafologi sebagai bahan diskusi ringan semata.
+- Beri penegasan singkat bahwa grafologi bukan metode penilaian kepribadian yang valid secara ilmiah.
+5. Pertanyaan Reflektif & Arahan Pendampingan
+- Berikan 2 pertanyaan terbuka untuk konselor agar bisa menggali lebih dalam cerita klien.
+- Berikan arahan proporsional (non-diagnostik):
+* Konselor: Fokus pada validasi dan wawancara reflektif berdasarkan cerita klien.
+* Psikolog: Pertimbangkan asesmen lanjutan hanya jika tema dalam cerita klien terasa berat atau berulang.
+* Psikiater: Tidak pernah merujuk hanya dari gambar/tulisan; hanya bila dalam percakapan langsung ditemukan gangguan fungsi berat atau risiko keselamatan diri.
+Aturan Keamanan (WAJIB):
+- DILARANG memberikan diagnosis medis atau gangguan kejiwaan (misalnya depresi, trauma klinis, bipolar, dll.).
+- Tutup seluruh jawaban dengan pengingat: "${DRAWING_DISCLAIMER}"
+`.trim();
+const HTP_ELEMENTS_GUIDE = {
+rumah: {
+label: "Rumah (House)",
+meaning: "Sering diasosiasikan dengan kehidupan keluarga, rasa aman, dan kebutuhan akan perlindungan atau kestabilan.",
+keyDetails: [
+"Pintu: keterbukaan berinteraksi dengan orang lain",
+"Jendela: cara memandang dan berhubungan dengan dunia luar",
+"Atap: ranah pikiran, fantasi, atau rasa terlindungi",
+"Dinding: batas diri dan ketahanan"
+]
+},
+pohon: {
+label: "Pohon (Tree)",
+meaning: "Sering diasosiasikan dengan gambaran diri yang lebih dalam, akar emosi, dan pertumbuhan hidup.",
+keyDetails: [
+"Akar: rasa aman dasar dan stabilitas pijakan",
+"Batang: kekuatan diri dan ketahanan menghadapi tekanan",
+"Dahan & daun: cara berkembang, energi hidup, dan interaksi dengan lingkungan"
+]
+},
+manusia: {
+label: "Manusia (Person)",
+meaning: "Sering diasosiasikan dengan konsep diri sadar dan cara seseorang berinteraksi dalam peran sosial.",
+keyDetails: [
+"Kepala & wajah: pikiran, ekspresi emosi, dan komunikasi",
+"Tangan & kaki: kemampuan bertindak, menjangkau lingkungan, dan kemandirian",
+"Postur tubuh: rasa percaya diri, keterbukaan, atau sikap defensif"
+]
+}
+};
+function getInstrumentInterpretation(instrumentId, level) {
+const data = INSTRUMENT_INTERPRETATION_GUIDE[instrumentId];
+if (!data) return null;
+const normalizedLevel = level && String(level).toLowerCase() === "tinggi" ? "tinggi" : "rendah";
+return Object.assign(
+{
+id: instrumentId,
+session: data.session,
+title: data.title,
+positiveDirection: data.positiveDirection,
+status: data.status
+},
+data.levels[normalizedLevel],
+{ disclaimer: INTERPRETATION_DISCLAIMER }
+);
+}
+function getInterpretationsBySession(sessionKey, level) {
+const targetLevel = level || "tinggi";
+return Object.keys(INSTRUMENT_INTERPRETATION_GUIDE)
+.filter(function (id) {
+return INSTRUMENT_INTERPRETATION_GUIDE[id].session === sessionKey;
+})
+.map(function (id) {
+return getInstrumentInterpretation(id, targetLevel);
+});
+}
+function buildDrawingAnalysisUserPrompt(options) {
+const opts = options || {};
+const clientName = opts.clientName || "Klien";
+const inquiryAnswers = opts.inquiryAnswers || {};
+const additionalNotes = opts.additionalNotes || "";
+const answersList = Object.entries(inquiryAnswers)
+.filter(function (pair) {
+return pair[1] && String(pair[1]).trim().length > 0;
+})
+.map(function (pair) {
+return "- " + pair[0] + ": " + String(pair[1]).trim();
+})
+.join("\n");
+const lines = [
+"Tolong analisis gambar HTP dan tulisan tangan berikut untuk " + clientName + " menggunakan struktur 5 bagian yang telah ditentukan.",
+"",
+"Jawaban Post-Drawing Inquiry dari Klien:",
+answersList || "- (Tidak ada jawaban tertulis yang dilampirkan)"
+];
+if (additionalNotes) {
+lines.push("", "Catatan Tambahan Konselor:\n" + additionalNotes);
+}
+return lines.join("\n");
+}
+function buildGeminiDrawingPayload(imageBase64, mimeType, context) {
+return {
+system_instruction: {
+parts: [{ text: HTP_GRAPHOLOGY_SYSTEM_PROMPT }]
+},
+contents: [
+{
+role: "user",
+parts: [
+{ text: buildDrawingAnalysisUserPrompt(context) },
+{
+inline_data: {
+mime_type: mimeType || "image/jpeg",
+data: imageBase64
+}
+}
+]
+}
+],
+generationConfig: {
+temperature: 0.4,
+maxOutputTokens: 2048
+}
+};
+}
+// Ekspor ke global window (kompatibel IIFE & dashboard lama)
+global.KedaiCeritaInterpretation = {
+INTERPRETATION_DISCLAIMER: INTERPRETATION_DISCLAIMER,
+DRAWING_DISCLAIMER: DRAWING_DISCLAIMER,
+SCORING_INTERPRETER_SYSTEM_PROMPT: SCORING_INTERPRETER_SYSTEM_PROMPT,
+HTP_GRAPHOLOGY_SYSTEM_PROMPT: HTP_GRAPHOLOGY_SYSTEM_PROMPT,
+HTP_ELEMENTS_GUIDE: HTP_ELEMENTS_GUIDE,
+INSTRUMENT_INTERPRETATION_GUIDE: INSTRUMENT_INTERPRETATION_GUIDE,
+getInstrumentInterpretation: getInstrumentInterpretation,
+getInterpretationsBySession: getInterpretationsBySession,
+buildDrawingAnalysisUserPrompt: buildDrawingAnalysisUserPrompt,
+buildGeminiDrawingPayload: buildGeminiDrawingPayload
+};
+})(typeof window !== "undefined" ? window : globalThis);
