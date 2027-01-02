@@ -41,9 +41,9 @@ function harness(){
 
 test("K2 research campaign creates one reusable QR URL and requires ethics confirmation",async()=>{
   const h=harness();
-  const denied=await h.api.createCampaign(h.req("https://k2.test/api/k2-research/campaign",{name:"Studi Komunitas",ethicsApprovalConfirmed:false},true),h.env);
+  const denied=await h.api.createCampaign(h.req("https://k2.test/api/k2-research/campaign",{name:"Studi Komunitas",researcherName:"Peneliti",contact:"peneliti@example.org",purpose:"Meneliti pengalaman dan kebutuhan dukungan responden dewasa.",ethicsApprovalConfirmed:false},true),h.env);
   assert.equal(denied.status,422);
-  const created=await h.api.createCampaign(h.req("https://k2.test/api/k2-research/campaign",{name:"Studi Komunitas",ethicsApprovalConfirmed:true,ttlDays:30},true),h.env);
+  const created=await h.api.createCampaign(h.req("https://k2.test/api/k2-research/campaign",{name:"Studi Komunitas",researcherName:"Peneliti",contact:"peneliti@example.org",purpose:"Meneliti pengalaman dan kebutuhan dukungan responden dewasa.",ethicsApprovalConfirmed:true,ttlDays:30},true),h.env);
   assert.equal(created.status,201);
   const body=await created.json();
   assert.equal(body.ok,true);
@@ -53,7 +53,7 @@ test("K2 research campaign creates one reusable QR URL and requires ethics confi
 
 test("one K2 research QR provisions distinct pseudonymous client and session IDs per consenting adult",async()=>{
   const h=harness();
-  const campaign=await h.api.createCampaign(h.req("https://k2.test/api/k2-research/campaign",{name:"Studi",ethicsApprovalConfirmed:true},true),h.env);
+  const campaign=await h.api.createCampaign(h.req("https://k2.test/api/k2-research/campaign",{name:"Studi",researcherName:"Peneliti",contact:"peneliti@example.org",purpose:"Meneliti pengalaman dan kebutuhan dukungan responden dewasa.",ethicsApprovalConfirmed:true},true),h.env);
   const {code}=await campaign.json();
   const payload={campaignCode:code,consentAccepted:true,consentVersion:"k2-research-consent-2027-01-v1",consentAcceptedAt:"2027-01-02T00:00:00.000Z",adultConfirmed:true,ageRange:"25-34"};
   const first=await h.api.createParticipant(h.req("https://k2.test/api/k2-research/participant",payload),h.env);
