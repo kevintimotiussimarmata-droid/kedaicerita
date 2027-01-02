@@ -8,6 +8,7 @@ const workflow = await readFile(new URL("../psych-tools-workflow-htp-v3.js", imp
 const index = await readFile(new URL("../index.html", import.meta.url), "utf8");
 const serviceWorker = await readFile(new URL("../sw-v11.js", import.meta.url), "utf8");
 const engines = await readFile(new URL("../psychiatry-engines.js", import.meta.url), "utf8");
+const worker = await readFile(new URL("../worker.js", import.meta.url), "utf8");
 const instruments = await readFile(new URL("../instruments.js", import.meta.url), "utf8");
 
 test("psychiatry hub exposes separate Kedai and Klinik sections with working navigation", () => {
@@ -49,7 +50,7 @@ test("six psychiatry engines are rendered with distinct scope and explicit imple
     assert.match(engines, new RegExp('id: "' + id + '"'));
   }
   assert.match(html, /data-psychiatry-engines/);
-  assert.match(html, /psychiatry-engines\.js\?v=20270102-six-engines-v3/);
+  assert.match(html, /psychiatry-engines\.js\?v=20270102-six-engines-v4/);
   assert.match(engines, /assessmentCatalog/);
   for (const id of ["DERS-16", "LEC-5", "PCL-5", "ACES", "PANAS-20", "WHO-5", "PHQ-9", "GAD-7", "DASS-21", "WHODAS-2-12"]) {
     assert.ok(engines.includes(`"id": "${id}"`), `assessment catalog includes ${id}`);
@@ -87,6 +88,13 @@ test("six psychiatry engines are rendered with distinct scope and explicit imple
   assert.match(engines, /KMK HK.01.07\/MENKES\/1199\/2025; berlaku 1 April 2026/);
   assert.match(engines, /Izin edar bukan bukti bahwa obat sesuai untuk pasien/);
   assert.match(engines, /tidak ada kalkulator dosis/);
+  assert.match(worker, /createWhoIcdApi/);
+  assert.match(worker, /\/api\/psychiatry\/icd\/search/);
+  assert.match(engines, /whoIcdSearch/);
+  assert.match(engines, /WHO ICD API v2/);
+  assert.match(engines, /release 2026-01/);
+  assert.match(engines, /linearization MMS/);
+  assert.match(engines, /Login profesional diperlukan/);
   assert.match(engines, /diagnosticReviewWorksheet/);
   assert.match(engines, /Lembar peninjauan klinis terstruktur/);
   assert.match(engines, /tidak disimpan, tidak dikirim ke server, dan bukan alat diagnosis/);
@@ -125,7 +133,7 @@ test("clinical knowledge directory includes WHO, Indonesian, literature, and med
 
 test("psychiatry engine links are safe and the PWA cache includes the new module", () => {
   assert.match(engines, /noopener noreferrer/);
-  assert.match(serviceWorker, /psychiatry-engines\.js\?v=20270102-six-engines-v3/);
+  assert.match(serviceWorker, /psychiatry-engines\.js\?v=20270102-six-engines-v4/);
   assert.match(serviceWorker, /asesmen-klinis-shell-v93-psychiatry-hub-v1-/);
 });
 
