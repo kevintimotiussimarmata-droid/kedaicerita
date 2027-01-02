@@ -330,6 +330,26 @@ export function createHivPsychosocialApi(deps) {
       ...(instrument==="K1"?{expiresInHours}: {expiresInDays:7})
     });
   }
+  async function publicContact(request,url,env) {
+    const clientId=String(url.searchParams.get("clientId")||"").trim();
+    const instrument=String(url.searchParams.get("instrument")||"").trim();
+    const code=String(url.searchParams.get("code")||"").trim();
+    if(!validClientId(clientId)||!["K1","K2"].includes(instrument))return jsonResponse({ok:false,message:"Tautan asesmen tidak valid."},400);
+    const invitation=await readInvitation(code,clientId,instrument,env);
+    if(!invitation)return jsonResponse({ok:false,message:"Tautan asesmen tidak valid atau kedaluwarsa."},404);
+    let profile={name:"Dhery Finanda",photoDataUrl:"",profession:"Peer Counselor",whatsapp:"6281717131292"};
+    try {
+      const raw=await env.ASESMEN_KV.get("counselor:profile");
+      if(raw)profile=Object.assign(profile,JSON.parse(raw));
+    } catch (_) { return jsonResponse({ok:false,message:"Profil konselor belum dapat dimuat."},503); }
+    const name=String(profile.name||"Dhery Finanda").trim().slice(0,120)||"Dhery Finanda";
+    const profession=String(profile.profession||"Peer Counselor").trim().slice(0,80)||"Peer Counselor";
+    const whatsapp=String(profile.whatsapp||"6281717131292").replace(/[^0-9]/g,"").slice(0,15);
+    const photoDataUrl=typeof profile.photoDataUrl==="string"&&profile.photoDataUrl.length<=700000&&profile.photoDataUrl.startsWith("data:image/jpeg;base64,")?profile.photoDataUrl:"";
+    const response=jsonResponse({ok:true,profile:{name,profession,whatsapp,photoDataUrl}});
+    response.headers.set("Cache-Control","no-store, private");
+    return response;
+  }
   async function claim(request,env) {
     const parsed=await readJson(request,8192);
     if(parsed.error)return jsonResponse({ok:false,message:parsed.error},400);
@@ -602,5 +622,5 @@ export function createHivPsychosocialApi(deps) {
     return true;
   }
 
-  return {createLink,claim,get,save,results,review,deleteClientRecords};
+  return {createLink,claim,get,save,results,review,deleteClientRecords,publicContact};
 }
