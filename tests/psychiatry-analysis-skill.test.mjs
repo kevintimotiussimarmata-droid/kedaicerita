@@ -63,3 +63,14 @@ test("agent-only psychiatry guidance remains excluded from public Worker assets"
   assert.ok(assetsIgnore.includes(".ai/"));
   assert.match(domain, /explicitly excluded from Worker static assets/i);
 });
+
+test("psychiatry skill is part of the All-the-medicine dynamic inventory", () => {
+  const entry = skillsManifest.plugin_skills.find(item => item.name === "psychiatry-clinical-analysis");
+  assert.ok(entry, "psychiatry skill must be loaded by the All-the-medicine inventory");
+  assert.equal(entry.path, skillPath);
+  assert.equal(entry.loadCondition, "on-psychiatry-analysis");
+  const compiled = fs.readFileSync("skills/all-the-medicine/references/all-skills-compiled.md", "utf8");
+  const index = JSON.parse(fs.readFileSync("skills/all-the-medicine/references/skill-index.json", "utf8"));
+  assert.match(compiled, /BEGIN SKILL: psychiatry-clinical-analysis/);
+  assert.ok(index.skills.some(item => item.name === "psychiatry-clinical-analysis"));
+});
