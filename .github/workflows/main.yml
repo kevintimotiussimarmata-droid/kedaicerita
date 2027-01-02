@@ -121,6 +121,15 @@ jobs:
           node --test tests/hasil-asesmen-responsive.test.mjs
           node --check psychiatry-engines.js
           node --test tests/psychiatry-hub-regression.test.mjs
+          test -f tapas-computational-lab.html
+          test -f tapas-computational-lab.css
+          test -f tapas-computational-lab.js
+          grep -q 'Computational Psychiatry Lab' tapas-computational-lab.html
+          grep -q 'id: "computational-psychiatry"' psychiatry-engines.js
+          grep -q 'tapas-computational-lab.html' sw-v11.js
+          grep -q 'tapas-computational-lab.js?v=20270102-tapas-cpi-v1' sw-v11.js
+          node --check tapas-computational-lab.js
+          node --test tests/tapas-computational-lab.test.mjs
           test -f counsel-intelligence.html
           test -f counsel-intelligence.css
           test -f counsel-intelligence.js
@@ -1608,5 +1617,11 @@ jobs:
           grep -Fq 'function buildSections' <<< "$hiv_core_js"
           grep -Fq 'section.observasiSOAP' <<< "$hiv_core_js"
           grep -Fq 'bukan diagnosis' <<< "$hiv_core_js"
+          cpi_html="$(curl --fail --silent --show-error --location --retry 10 --retry-all-errors --retry-delay 2 "$base/tapas-computational-lab.html")"
+          grep -Fq 'Computational Psychiatry Lab' <<< "$cpi_html"
+          cpi_js="$(curl --fail --silent --show-error --location --retry 10 --retry-all-errors --retry-delay 2 "$base/tapas-computational-lab.js?v=20270102-tapas-cpi-v1")"
+          grep -Fq 'educational-surrogate-not-tapas-hgf' <<< "$cpi_js"
+          cpi_css="$(curl --fail --silent --show-error --location --retry 10 --retry-all-errors --retry-delay 2 "$base/tapas-computational-lab.css?v=20270102-tapas-cpi-v1")"
+          grep -Fq '.lab-shell' <<< "$cpi_css"
           echo "Production smoke test passed: Worker API v1.50.0 and app shell v1.50.0, 25 catalog session definitions with counselor-only link issuance (HTTP 401), unified GitHub Actions, explicit Copilot privacy acknowledgement, client results card containment, six dashboard menus, separate K1/K2 results, seven-part editable HIV reports, tailored recommendations, SOAP notes, print/PDF action, clinical session results, responsive navigation, and core UI assets are served from kedaicerita.kevintimotiussimarmata.workers.dev."
 # kedaicerita responsive workspace regression guards.

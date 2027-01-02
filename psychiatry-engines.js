@@ -321,6 +321,23 @@
     }
   ];
 
+  // TAPAS-inspired computational psychiatry learning lab; educational surrogate only.
+  modules.push({
+    id: "computational-psychiatry",
+    number: "07",
+    title: "Computational Psychiatry Intelligence",
+    audience: "Pemodelan perilaku probabilistik",
+    summary: "Laboratorium lokal untuk mengeksplorasi pembaruan keyakinan, prediction error, surprise, dan perubahan pola hasil menggunakan data sintetis.",
+    items: [
+      "Simulasi pola hasil stabil, reversal, dan volatilitas menggunakan observasi biner sintetis.",
+      "Perhitungan probabilitas prediksi, prediction error, surprise, Brier score, dan proxy volatilitas yang transparan.",
+      "Perbandingan profil pembaruan keyakinan dan ekspor JSON lokal atas tindakan pengguna.",
+      "Bukan implementasi TAPAS/HGF, bukan asesmen pasien, dan tidak menghasilkan diagnosis atau prediksi klinis."
+    ],
+    link: { href: "tapas-computational-lab.html", label: "Buka Computational Psychiatry Lab" },
+    status: "Demonstrator edukatif lokal sudah tersedia; model HGF resmi, model inversion, dan penggunaan klinis tidak diimplementasikan."
+  });
+
   function render() {
     const root = document.querySelector("[data-psychiatry-engines]");
     if (!root || root.dataset.ready === "true") return;

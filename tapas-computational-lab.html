@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f5f3ff">
+  <title>Computational Psychiatry Lab — KedaiCerita</title>
+  <link rel="stylesheet" href="tapas-computational-lab.css?v=20270102-tapas-cpi-v1">
+  <script defer src="tapas-computational-lab.js?v=20270102-tapas-cpi-v1"></script>
+</head>
+<body>
+  <main class="lab-shell" data-tapas-lab>
+    <a class="back-link" href="psychiatry-laboratory.html#kedai-psikiatri">← Kembali ke Kedai Psikiatri</a>
+    <header class="hero">
+      <p class="eyebrow">KEDAICERITA · COMPUTATIONAL PSYCHIATRY</p>
+      <h1>Computational Psychiatry Lab</h1>
+      <p>Laboratorium pembelajaran untuk melihat bagaimana model probabilistik sederhana memperbarui keyakinan setelah menerima hasil yang tidak pasti.</p>
+      <p class="notice"><strong>Batas penggunaan:</strong> demonstrasi edukatif berbasis data sintetis atau urutan 0/1 yang dimasukkan secara manual. Ini bukan implementasi resmi TAPAS/HGF, bukan asesmen psikologis, bukan model pasien, dan tidak menghasilkan diagnosis atau prediksi klinis.</p>
+    </header>
+
+    <section class="panel" aria-labelledby="model-heading">
+      <div class="section-heading">
+        <div><p class="eyebrow">01 · SIMULASI</p><h2 id="model-heading">Eksperimen pembaruan keyakinan</h2></div>
+      </div>
+      <p class="muted">Pilih skenario sintetis untuk mengamati perubahan probabilitas prediksi dan estimasi volatilitas saat pola hasil berubah.</p>
+      <div class="controls">
+        <label for="scenario">Skenario data sintetis
+          <select id="scenario">
+            <option value="stable">Pola relatif stabil</option>
+            <option value="reversal">Perubahan pola (reversal)</option>
+            <option value="volatile">Pola berubah-ubah</option>
+          </select>
+        </label>
+        <button type="button" class="primary" data-run>Jalankan simulasi</button>
+      </div>
+      <div class="controls sequence-controls">
+        <label for="observations">Atau masukkan urutan hasil biner (0/1, pisahkan dengan koma; 1–200 nilai)
+          <textarea id="observations" rows="3" maxlength="799" placeholder="Contoh: 1,1,0,1,0,0,1"></textarea>
+        </label>
+        <button type="button" class="secondary" data-run-custom>Analisis urutan</button>
+      </div>
+      <p class="status" role="status" aria-live="polite" data-status>Belum ada simulasi.</p>
+    </section>
+
+    <section class="panel" aria-labelledby="results-heading">
+      <p class="eyebrow">02 · HASIL MODEL</p>
+      <h2 id="results-heading">Ringkasan deskriptif</h2>
+      <div class="metrics" data-metrics><p class="empty">Jalankan simulasi untuk melihat hasil.</p></div>
+      <div class="chart-wrap">
+        <h3>Lintasan prediksi dan volatilitas</h3>
+        <svg data-chart viewBox="0 0 720 230" role="img" aria-label="Grafik probabilitas prediksi dan estimasi volatilitas dari simulasi" preserveAspectRatio="none">
+          <text x="16" y="28" fill="currentColor" font-size="13">Grafik akan muncul setelah simulasi.</text>
+        </svg>
+        <div class="legend"><span><i class="belief-dot"></i>Probabilitas prediksi</span><span><i class="volatility-dot"></i>Proxy volatilitas</span></div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Trial</th><th>Observasi</th><th>Prediksi sebelum hasil</th><th>Prediction error</th><th>Surprise</th><th>Proxy volatilitas</th></tr></thead>
+          <tbody data-trials><tr><td colspan="6">Belum ada data.</td></tr></tbody>
+        </table>
+      </div>
+      <div class="actions">
+        <button type="button" class="secondary" data-export disabled>Ekspor JSON lokal</button>
+        <button type="button" class="secondary" data-clear>Hapus hasil dari layar</button>
+      </div>
+    </section>
+
+    <section class="panel" aria-labelledby="method-heading">
+      <p class="eyebrow">03 · METODOLOGI & BATAS</p>
+      <h2 id="method-heading">Apa yang dihitung?</h2>
+      <ul class="method-list">
+        <li><strong>Probabilitas prediksi:</strong> estimasi peluang hasil 1 sebelum observasi berikutnya.</li>
+        <li><strong>Prediction error:</strong> selisih observasi dengan probabilitas prediksi.</li>
+        <li><strong>Surprise:</strong> informasi negatif-log dari probabilitas hasil yang diamati.</li>
+        <li><strong>Proxy volatilitas:</strong> ringkasan bergerak besar-kecilnya prediction error, bukan estimasi parameter HGF.</li>
+      </ul>
+      <p class="notice subtle">Implementasi ini adalah demonstrator pembaruan keyakinan adaptif yang terinspirasi konsep computational psychiatry. Persamaan dan inferensinya tidak identik dengan Hierarchical Gaussian Filter (HGF) TAPAS atau PyHGF. Jangan gunakan untuk mengukur sifat, gejala, risiko, diagnosis, prognosis, atau respons terapi seseorang.</p>
+      <p class="muted">Privasi: pemrosesan berlangsung lokal di browser. Tidak ada API, AI, Worker, KV, rekam klien, cookie khusus, atau penyimpanan otomatis. Ekspor hanya terjadi setelah tombol ditekan.</p>
+    </section>
+    <footer>Rujukan metodologis: TAPAS / Translational Neuromodeling Unit; PyHGF documentation. Kode halaman ini ditulis independen dan tidak menyalin implementasi TAPAS.</footer>
+  </main>
+</body>
+</html>
