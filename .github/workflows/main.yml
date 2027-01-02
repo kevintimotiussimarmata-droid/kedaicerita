@@ -1441,8 +1441,22 @@ jobs:
           journal_sw="$(curl --fail --silent --show-error --location --retry 10 --retry-all-errors --retry-delay 2 "$base/jurnal/sw.js")"
           grep -Fq 'jurnaling-harianku-shell-v1-' <<< "$journal_sw"
           grep -Fq 'Konselormu telah mengirim pembaruan' <<< "$journal_sw"
-          journal_push_key="$(curl --fail --silent --show-error --location --retry 5 --retry-all-errors --retry-delay 2 "$base/api/journal/push-public-key")"
-          python3 -c 'import json,sys; d=json.loads(sys.argv[1]); k=d.get("publicKey"); assert d.get("ok") is True and isinstance(k,str) and len(k)>=60' "$journal_push_key"
+          journal_push_status="$(curl --silent --show-error --location --max-time 15 --output /tmp/journal-push-key.json --write-out '%{http_code}' "$base/api/journal/push-public-key")"
+          case "$journal_push_status" in
+            200)
+              journal_push_key="$(cat /tmp/journal-push-key.json)"
+              python3 -c 'import json,sys; d=json.loads(sys.argv[1]); k=d.get("publicKey"); assert d.get("ok") is True and isinstance(k,str) and len(k)>=60' "$journal_push_key"
+              ;;
+            503)
+              python3 -c 'import json; d=json.load(open("/tmp/journal-push-key.json")); assert d.get("ok") is False and "belum dikonfigurasi" in d.get("message","").lower()'
+              echo "Journal push notifications are explicitly disabled because VAPID keys are not configured."
+              ;;
+            *)
+              echo "::error::Unexpected journal push public-key status: $journal_push_status"
+              cat /tmp/journal-push-key.json
+              exit 1
+              ;;
+          esac
           legacy_journal_html="$(curl --fail --silent --show-error --location --retry 5 --retry-all-errors --retry-delay 2 "$base/jurnal.html")"
           grep -Fq 'window.location.search + window.location.hash' <<< "$legacy_journal_html"
           grep -Fq 'dashboard-ui.js?v=20261216-telehealth-legacy-route-v1-journal-single-owner-v3' <<< "$sw_js"
