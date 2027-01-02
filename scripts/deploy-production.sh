@@ -177,7 +177,7 @@ wait_for_markers "${base}/visual-stimulus-lab.html" "Visual Stimulus Laboratory 
 wait_for_markers "${base}/visual-stimulus-lab.js" "Visual Stimulus Laboratory runtime" 'function designer()' >/dev/null
 wait_for_markers "${base}/psychiatry-laboratory.html" "Psychiatry hub page" \
   "Kedai Psikiatri" "Klinik Psikiatri" "psychiatry-laboratory.css?v=20270102-psychiatry-hub-v2" "psychiatry-engines.js?v=20270102-six-engines-v4" >/dev/null
-knowledge_engines_js="$(wait_for_markers "${base}/psychiatry-engines.js?v=20270102-six-engines-v4" "Psychiatry knowledge directory" "WHO-MHGAP-3-2023" "knowledgeSources")"
+knowledge_engines_js="$(wait_for_markers "${base}/psychiatry-engines.js?v=20270102-six-engines-v4" "Psychiatry engines" "WHO-MHGAP-3-2023" "knowledgeSources" "whoIcdSearch")"
 echo "OK   Kedai Psikiatri and Klinik Psikiatri hub is served"
 echo "OK   psychiatry knowledge directory and WHO source metadata are served"
 echo "OK   Cognitive Lab and Visual Stimulus Laboratory pages and runtimes are served"
