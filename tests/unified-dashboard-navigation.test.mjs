@@ -16,15 +16,30 @@ const routes = [
 ];
 
 test("existing primary dashboard workspaces remain registered", () => {
-  for (const id of ["overview", "psych-tests", "client-journaling", "documentation", "worksheets", "adult-record", "telehealth-session", "billing"]) {
+  for (const id of ["overview", "psych-tests", "client-journaling", "documentation", "worksheets", "adult-record", "telehealth-session"]) {
     assert.match(dashboard, new RegExp('id:"' + id + '"'));
   }
+  assert.match(dashboard, /id="dashboard-tab-billing"/);
+  assert.match(dashboard, /id="dashboard-section-billing"/);
 });
 
-test("all previously separate learning and psychiatry modules have first-level dashboard routes", () => {
-  for (const [id, href] of routes) {
-    assert.ok(dashboard.includes('id:"' + id + '"'), "missing dashboard route: " + id);
-    assert.ok(dashboard.includes('externalHref:"' + href + '"'), "incorrect or missing route target: " + href);
+test("dashboard preserves seven primary tabs and exposes every added module in the overview hub", () => {
+  const sectionStart = dashboard.indexOf("const sections = [");
+  const sectionEnd = dashboard.indexOf("sections.forEach", sectionStart);
+  const primarySections = dashboard.slice(sectionStart, sectionEnd);
+  assert.equal((primarySections.match(/icon:'<svg/g) || []).length, 7, "the established seven primary menu tabs must remain intact");
+  assert.match(dashboard, /id="dashboard-module-hub"/);
+  const moduleLinks = [
+    "psychiatry-laboratory.html#kedai-psikiatri",
+    "psychiatry-laboratory.html#klinik-psikiatri",
+    "psychiatry-laboratory.html#psychiatry-engines",
+    "counsel-intelligence.html",
+    "cognitive-lab.html",
+    "visual-stimulus-lab.html",
+    "tapas-computational-lab.html"
+  ];
+  for (const href of moduleLinks) {
+    assert.ok(dashboard.includes('data-dashboard-module-link href="' + href + '"'), "missing dashboard module link: " + href);
   }
 });
 
