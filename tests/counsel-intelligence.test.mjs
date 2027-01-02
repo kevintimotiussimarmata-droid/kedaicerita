@@ -43,7 +43,7 @@ test("emotion exercises stay local and PWA cache is versioned",()=>{
   assert.equal(/fetch\s*\(/.test(js),false);
   assert.ok(html.includes("counsel-intelligence.css?v=20270102-counsel-v2"));
   assert.ok(html.includes("counsel-intelligence.js?v=20270102-counsel-v2"));
-  assert.ok(sw.includes("asesmen-klinis-shell-v93-psychiatry-hub-v1-"));
+  assert.ok(sw.includes("asesmen-klinis-shell-v94-counsel-emotion-v1-"));
   assert.ok(sw.includes("counsel-intelligence.css?v=20270102-counsel-v2"));
   assert.ok(sw.includes("counsel-intelligence.js?v=20270102-counsel-v2"));
 });
