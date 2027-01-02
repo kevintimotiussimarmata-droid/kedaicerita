@@ -88,6 +88,32 @@
     close.focus();
   }
 
+  function showK2ResearchQrModal(name,url,expiresAt) {
+    closeK2QrModal();
+    const backdrop=el("div","fixed inset-0 z-[10000] flex items-center justify-center bg-slate-950/55 p-4");
+    backdrop.id="hiv-k2-qr-modal";backdrop.setAttribute("role","presentation");
+    const dialog=el("section","relative w-full max-w-sm rounded-3xl border border-violet-100 bg-white p-5 shadow-2xl");
+    dialog.setAttribute("role","dialog");dialog.setAttribute("aria-modal","true");
+    const header=el("div","mb-4 flex items-center justify-between gap-3");
+    header.append(el("h3","text-lg font-extrabold text-violet-950","QR Penelitian K2"));
+    const close=el("button","rounded-xl p-2 text-xl font-bold text-slate-500","×");close.type="button";close.addEventListener("click",closeK2QrModal);header.append(close);dialog.append(header);
+    const qr=el("div","mx-auto flex min-h-[220px] w-full max-w-[260px] items-center justify-center rounded-2xl border border-violet-100 bg-white p-3");
+    if(window.QRCode){try{new window.QRCode(qr,{text:url,width:220,height:220,correctLevel:window.QRCode.CorrectLevel?window.QRCode.CorrectLevel.M:1});}catch(_){qr.append(el("p","text-xs text-rose-700","QR gagal dirender; tautan tetap dapat disalin."));}}
+    else qr.append(el("p","text-xs text-rose-700","Generator QR belum dimuat; tautan tetap dapat disalin."));
+    dialog.append(qr);
+    dialog.append(el("p","mt-3 text-center text-sm font-bold text-slate-900",name));
+    dialog.append(el("p","mt-1 text-center text-xs text-slate-500","Satu QR dapat digunakan banyak responden. Setiap responden membuat ID Klien dan sesi K2 sendiri setelah memberikan persetujuan."));
+    dialog.append(el("p","mt-2 text-center text-[11px] text-slate-500","Berlaku sampai "+new Date(expiresAt).toLocaleString("id-ID")));
+    const field=el("textarea","mt-3 w-full rounded-xl border border-slate-200 bg-slate-50 p-2 text-[11px] text-slate-700");field.value=url;field.readOnly=true;dialog.append(field);
+    const actions=el("div","mt-3 grid grid-cols-2 gap-2");
+    const copy=el("button",smallButton,"Salin tautan");copy.type="button";copy.addEventListener("click",async()=>{try{await copyText(url);copy.textContent="Tersalin";}catch(error){copy.textContent=error.message;}});
+    const share=el("button",primaryButton,"Bagikan");share.type="button";share.addEventListener("click",async()=>{if(navigator.share){try{await navigator.share({title:"Penelitian K2 — "+name,url});}catch(error){if(error&&error.name!=="AbortError")share.textContent="Gagal";}}else{try{await copyText(url);share.textContent="Tautan disalin";}catch(_){share.textContent="Tidak tersedia";}}});
+    actions.append(copy,share);dialog.append(actions);
+    const done=el("button","mt-3 w-full rounded-xl bg-violet-700 px-4 py-3 text-sm font-bold text-white","Selesai");done.type="button";done.addEventListener("click",closeK2QrModal);dialog.append(done);
+    backdrop.addEventListener("click",event=>{if(event.target===backdrop)closeK2QrModal();});
+    backdrop.append(dialog);document.body.append(backdrop);document.addEventListener("keydown",onK2QrEscape);close.focus();
+  }
+
   function mountTools(root) {
     if(!root||root.querySelector("#hiv-psychosocial-link-tools"))return;
     const shell=el("section",cardClass+" space-y-4");
@@ -105,6 +131,29 @@
     const coverageText=el("span","","Saya mengonfirmasi petugas terlatih dan prosedur tindak lanjut langsung K1 tersedia untuk tautan ini.");
     coverageLabel.append(coverage,coverageText);safetyBox.append(coverageLabel);
     shell.append(safetyBox);
+    const researchPanel=el("div","rounded-xl border border-violet-200 bg-violet-50/60 p-3 space-y-2");
+    researchPanel.append(el("p","text-xs font-extrabold text-violet-950","PENELITIAN K2 • QR MULTI-RESPONDEN"));
+    researchPanel.append(el("p","text-[11px] leading-relaxed text-slate-700","Buat satu QR untuk dibagikan kepada banyak calon responden. Setiap responden mengisi persetujuan terlebih dahulu, lalu sistem membuat Client ID dan Session ID K2 yang berbeda. Hanya kumpulkan data demografi yang disetujui dalam protokol penelitian."));
+    const projectName=el("input","w-full rounded-xl border border-violet-200 bg-white px-3 py-2.5 text-xs");projectName.type="text";projectName.maxLength=120;projectName.placeholder="Nama proyek penelitian";projectName.setAttribute("aria-label","Nama proyek penelitian K2");
+    const campaignActions=el("div","flex flex-wrap gap-2");
+    const createResearch=el("button",primaryButton,"Buat QR Penelitian K2");createResearch.type="button";
+    const researchStatus=el("p","text-[11px] text-slate-600","QR penelitian berlaku 30 hari secara default.");
+    researchStatus.setAttribute("role","status");researchStatus.setAttribute("aria-live","polite");
+    campaignActions.append(createResearch);researchPanel.append(projectName,campaignActions,researchStatus);shell.append(researchPanel);
+    createResearch.addEventListener("click",async()=>{
+      const name=projectName.value.trim();
+      if(!name){researchStatus.textContent="Isi nama proyek penelitian terlebih dahulu.";researchStatus.className="text-[11px] text-rose-700";projectName.focus();return;}
+      createResearch.disabled=true;createResearch.textContent="Membuat QR…";researchStatus.textContent="Menyiapkan QR penelitian K2…";
+      try{
+        const data=await api("/api/k2-research/campaign",{method:"POST",headers:authHeaders(true),body:JSON.stringify({name,ttlDays:30})});
+        if(!data.url||!data.code)throw new Error("Respons QR penelitian tidak lengkap.");
+        await copyText(data.url).catch(()=>{});
+        researchStatus.textContent="QR penelitian berhasil dibuat. Setiap responden akan memperoleh ID Klien yang berbeda.";
+        researchStatus.className="text-[11px] text-emerald-700";
+        showK2ResearchQrModal(data.name,data.url,data.expiresAt);
+      }catch(error){researchStatus.textContent=error.message||"QR penelitian belum berhasil dibuat.";researchStatus.className="text-[11px] text-rose-700";}
+      finally{createResearch.disabled=false;createResearch.textContent="Buat QR Penelitian K2";}
+    });
     const actions=el("div","flex flex-wrap gap-2");
     const createK1=el("button",primaryButton,"Buat tautan K1");
     const createK2=el("button",smallButton,"Buat tautan K2");
