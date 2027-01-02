@@ -20,3 +20,8 @@ Ruang refleksi diri umum (bukan jurnal klien) dengan lima area: nilai, kekuatan,
 ## Relationship & Communication Workspace
 
 Lembar persiapan percakapan umum dengan empat fokus: perbaikan percakapan, batas sehat, mendengarkan, dan apresiasi. Pengguna dapat menyusun pembuka dan pesan berbasis pengamatan, perasaan, kebutuhan, dan permintaan. Semua isian hanya berada di memori halaman, tidak dikirim atau disimpan. Jangan masukkan data identitas atau rahasia pihak lain. Bukan terapi pasangan, penilaian hubungan, atau pengganti dukungan keselamatan. Dalam situasi kekerasan, ancaman, kontrol koersif, atau risiko keselamatan, prioritaskan keselamatan dan dukungan profesional/layanan setempat.
+
+
+## Case Formulation & Intervention Planner
+
+Ruang edukasi untuk menyusun hipotesis umum hanya dari skenario sintetis/abstrak yang tidak terkait orang nyata. Pengguna harus mengonfirmasi batas ini sebelum menyusun ringkasan. Struktur memuat masalah/tujuan, faktor predisposisi, pemicu, pemelihara, pelindung, kekuatan, tujuan kolaboratif, kerangka edukatif, dan indikator proses. Semua keluaran memakai textContent, hanya berada di memori halaman, tidak memakai API/AI/browser storage, dan dapat dibersihkan. Tidak ada penilaian risiko, diagnosis, keputusan klinis, atau resep intervensi otomatis. Profesional berwenang wajib memeriksa bukti pendukung/penyangkal, konteks budaya dan sistemik, keselamatan, persetujuan, dan alternatif penjelasan. Dilarang memasukkan data klien atau informasi rahasia.
