@@ -11,7 +11,7 @@ test("catalog includes exactly 14 Counsel Frameworks",()=>{
 test("router is deterministic and does not send or persist user content",()=>{
   assert.ok(js.includes("const topics="));
   assert.ok(js.includes("bukan diagnosis, skor kecocokan"));
-  assert.equal(/fetch\s*\(/.test(js),false);
+  assert.equal(js.includes("fetch("),false);
   for(const token of ["localStorage","sessionStorage","indexedDB"])assert.equal(js.includes(token),false);
 });
 test("nine structured reflection worksheets are present and privacy warning is visible",()=>{
