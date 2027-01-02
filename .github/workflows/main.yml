@@ -181,6 +181,10 @@ jobs:
       - name: Check JavaScript syntax
         run: |
           bash -n .github/scripts/verify-cloudflare-token.sh
+          node --input-type=module --check < k2-research-worker.js
+          node --check hiv-psychosocial-client.js
+          node --check hiv-psychosocial-dashboard.js
+          node --test tests/k2-research-participants.test.js
           node --check questionnaire-ui.js
           node --check app.js
           node --check assistant-floating.js

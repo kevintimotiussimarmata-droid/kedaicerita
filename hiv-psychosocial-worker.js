@@ -389,6 +389,13 @@ export function createHivPsychosocialApi(deps) {
     const consent=body.consent;
     const expectedConsentVersion=instrument==="K1"?K1_CONSENT_VERSION:instrument==="K2"?K2_CONSENT_VERSION:K3_CONSENT_VERSION;
     if(!consent||consent.accepted!==true||consent.version!==expectedConsentVersion)return jsonResponse({ok:false,message:"Persetujuan partisipasi untuk instrumen ini wajib tercatat."},422);
+    if(inv.researchCampaignHash){
+      let participantRecord;
+      try{participantRecord=JSON.parse(await env.ASESMEN_KV.get("client:"+clientId)||"null");}catch(_){return jsonResponse({ok:false,message:"Catatan persetujuan penelitian tidak dapat diverifikasi."},503);}
+      const researchConsent=participantRecord&&participantRecord.research&&participantRecord.research.consent;
+      if(instrument!=="K2"||!researchConsent||researchConsent.accepted!==true||researchConsent.version!=="k2-research-consent-2027-01-v1"||consent.acceptedAt!==researchConsent.acceptedAt)
+        return jsonResponse({ok:false,code:"K2_RESEARCH_CONSENT_MISMATCH",message:"Persetujuan penelitian tidak cocok dengan catatan persetujuan yang tersimpan. Mulai kembali melalui QR penelitian."},422);
+    }
     if(typeof body.completed!=="boolean")return jsonResponse({ok:false,message:"Status pengiriman tidak valid."},400);
     const validation=validateAnswers(instrument,body.answers);
     if(!validation.ok)return jsonResponse({ok:false,message:validation.message},400);

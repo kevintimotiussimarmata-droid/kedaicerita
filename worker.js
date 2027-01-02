@@ -4,6 +4,7 @@ import { assistantProviderStatus, callGeneralAssistantProvider, getGeneralAssist
 import { QUESTIONNAIRE_SCHEMA, getClinicalAssessmentRequiredItemIds, getClinicalAssessmentSessionsForAge } from "./clinical-assessment-schema.js";
 import { scoreClinicalAssessment } from "./clinical-assessment-scoring.js";
 import { createHivPsychosocialApi } from "./hiv-psychosocial-worker.js";
+import { createK2ResearchApi } from "./k2-research-worker.js";
 import { createBillingApi } from "./billing-worker.js";
 import { createProfessionalAccountsApi, verifyProfessionalCredentials } from "./professional-accounts-worker.js";
 import { createDrawingSessionApi, dispatchDrawingPhotoCleanup } from "./drawing-session-worker.js";
@@ -19,6 +20,11 @@ const whoIcdApi = createWhoIcdApi();
 const billingApi = createBillingApi({ jsonResponse, readJson, authenticateCounselor, validClientId, sha256Hex });
 const professionalAccountsApi = createProfessionalAccountsApi({ jsonResponse, readJson, authenticateCounselor, sha256Hex });
 const drawingSessionApi = createDrawingSessionApi({ jsonResponse, readJson, authenticateCounselor, validClientId, sha256Hex, notifyCounselorOfEvent, appendClinicalAudit, callClientAccessLock });
+
+const k2ResearchApi = createK2ResearchApi({
+  jsonResponse, readJson, authenticateCounselor, defaultClientRecord,
+  callClientAccessLock, sha256Hex, clinicalAssessmentOpaqueToken
+});
 
 const hivPsychosocialApi = createHivPsychosocialApi({
   jsonResponse, readJson, validClientId, sha256Hex, authenticateCounselor,
@@ -1050,6 +1056,8 @@ function appVersionInfo(env) {
 export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
+    if (url.pathname === "/api/k2-research/campaign" && request.method === "POST") return k2ResearchApi.createCampaign(request,env);
+    if (url.pathname === "/api/k2-research/participant" && request.method === "POST") return k2ResearchApi.createParticipant(request,env);
     const billingResponse = await billingApi.handle(request, url, env);
     if (billingResponse) return billingResponse;
     const professionalAccountsResponse = await professionalAccountsApi.handle(request, url, env);
@@ -9174,7 +9182,7 @@ export class ClientAccessLock {
           const record=body.record;
           if (!/^CLI-[A-F0-9]{24}$/.test(clientId) || !record || typeof record!=="object" ||
               Array.isArray(record) || String(record.clientId||"")!==clientId ||
-              record.createdByCounselor!==true) return {ok:false,reason:"invalid_payload"};
+              (record.createdByCounselor!==true && record.createdByResearch!==true)) return {ok:false,reason:"invalid_payload"};
           const kv=this.env.ASESMEN_KV;
           if (!kv) return {ok:false,reason:"storage_unavailable"};
           const key="client:"+clientId;
