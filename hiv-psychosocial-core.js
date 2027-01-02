@@ -107,7 +107,7 @@
 
   const DEFINITIONS = {
     K1:{code:"K1",title:"Asesmen Klinis & Psikososial ODHIV",shortTitle:"ODHIV • 21 item",description:"Profil klinis, kepatuhan ARV, proteksi seksual, stigma diri, distres psikologis, dan dukungan sosial.",questions:K1},
-    K2:{code:"K2",title:"Pengetahuan HIV, Literasi ARV, Stigma Sosial, & Sikap terhadap Komunitas LGBTQ+",shortTitle:"Masyarakat • 24 butir",description:"Pengetahuan dasar HIV, literasi pengobatan ARV, stigma sosial terhadap ODHIV, dan sikap terhadap komunitas LGBTQ+.",questions:K2},
+    K2:{code:"K2",title:"Asesmen Terpadu HIV, Kesehatan Seksual & Psikososial",shortTitle:"HIV & Psikososial • 42 butir",description:"24 butir pengetahuan/sikap HIV dan 18 butir deskriptif kesehatan seksual/psikososial; skoring kedua bagian terpisah.",questions:[...K2,...K3]},
     K3:{code:"K3",title:"HIV, Kesehatan Seksual & Psikososial",shortTitle:"HIV & Psikososial • 18 butir",description:"Orientasi dan pengalaman seksual, kesiapan dan aktivitas seksual, perlindungan, PrEP, Doxy-PEP, IMS, stigma, serta kebutuhan dukungan.",questions:K3}
   };
 
@@ -174,7 +174,7 @@
     });
     const totalReady=dimensions.every(d=>d.score!==null);
     const totalScore=totalReady?dimensions.reduce((s,d)=>s+d.score,0):null;
-    return {instrument:"K2",title:DEFINITIONS.K2.title,answeredCount:answered,totalItems:24,complete:answered===24&&totalReady,dimensions,total:{score:totalScore,max:96,display:totalScore===null?"Belum lengkap":totalScore+" / 96",category:totalScore===null?"Belum lengkap":totalScore>=73?"Tinggi (Literasi Baik & Stigma Rendah)":totalScore>=49?"Sedang":"Rendah (Stigma Tinggi)"},flags:[],safetyStatus:"tidak_ada_item_keselamatan_khusus"};
+    const descriptive=K3.filter(q=>hasValue(a[q.id])).length;\n    dimensions.push({id:"sexual-health",label:"Kesehatan seksual & psikososial (deskriptif)",score:null,max:null,display:descriptive+"/18 butir terisi",category:"Deskriptif; bukan diagnosis atau klasifikasi risiko."});\n    const flags=a.k3_05==="Tidak, terjadi paksaan/tanpa persetujuan"?[{id:"consent_followup",severity:"HIGH",title:"Pengalaman seksual tanpa persetujuan dilaporkan",message:"Tawarkan dukungan trauma-informed tanpa meminta detail yang tidak diperlukan."}]:[];\n    return {instrument:"K2",title:DEFINITIONS.K2.title,answeredCount:answered,totalItems:42,complete:answered===42&&totalReady&&descriptive===18,dimensions,total:{score:totalScore,max:96,display:totalScore===null?"Belum lengkap":totalScore+" / 96",category:totalScore===null?"Belum lengkap":totalScore>=73?"Tinggi (Literasi Baik & Stigma Rendah)":totalScore>=49?"Sedang":"Rendah (Stigma Tinggi)"},flags,safetyStatus:"tidak_ada_item_keselamatan_khusus"};
   }
   function score(instrument,answers) {
     if(!DEFINITIONS[instrument])throw new Error("Instrumen HIV/psikososial tidak dikenal.");
