@@ -154,7 +154,7 @@
         "DSM-5-TR hanya melalui akses berlisensi atau izin tertulis; jangan menyalin kriteria ke aplikasi atau prompt."
       ],
       link: { href: "https://icd.who.int/icdapi", label: "Buka WHO ICD API" },
-      status: "Referensi resmi tersedia; koneksi API dan kredensial belum diaktifkan."
+      status: "WHO ICD API v2 menjadi rujukan; lembar peninjauan lokal tersedia. Koneksi API dan pencarian kode belum diaktifkan."
     },
     {
       id: "medication",
@@ -259,6 +259,49 @@
         link.rel = "noopener noreferrer";
       }
       details.append(summaryToggle, list, status, link);
+      if (module.id === "diagnostic") {
+        const worksheet = document.createElement("section");
+        worksheet.className = "diagnostic-review-worksheet";
+        worksheet.dataset.diagnosticReviewWorksheet = "local-only";
+        const heading = document.createElement("h4");
+        heading.textContent = "Lembar peninjauan klinis terstruktur";
+        const warning = document.createElement("p");
+        warning.className = "diagnostic-review-warning";
+        warning.textContent = "Template bantu dokumentasi untuk profesional berwenang. Jangan masukkan nama, nomor identitas, atau informasi yang dapat mengenali pasien. Isi hanya di perangkat ini: tidak disimpan, tidak dikirim ke server, dan bukan alat diagnosis.";
+        const prompts = [
+          ["presenting-concern", "Keluhan utama dan tujuan peninjauan", "Catat laporan yang relevan dengan kata-kata netral."],
+          ["timeline", "Awitan, durasi, perjalanan, dan konteks", "Pisahkan kronologi yang dilaporkan dari hal yang diamati."],
+          ["symptoms", "Gejala dan dampak fungsi", "Catat frekuensi, intensitas yang dilaporkan, konteks, dan fungsi sehari-hari."],
+          ["history", "Riwayat relevan dan faktor kontekstual", "Pertimbangkan riwayat medis, tidur, obat, zat, perkembangan, dan faktor sosial."],
+          ["safety", "Keselamatan dan kebutuhan eskalasi", "Tinjau risiko akut sesuai protokol fasilitas; jangan menunda eskalasi demi melengkapi template."],
+          ["alternatives", "Bukti yang mendukung dan yang bertentangan", "Jangan hanya mencatat bukti yang menguatkan satu hipotesis."],
+          ["missing", "Informasi yang belum tersedia", "Tuliskan sumber kolateral atau pemeriksaan yang perlu diverifikasi."],
+          ["review", "Pertimbangan dan rencana profesional", "Kesimpulan, kode, dan rencana hanya ditetapkan profesional berwenang setelah verifikasi."]
+        ];
+        const fields = document.createElement("div");
+        fields.className = "diagnostic-review-fields";
+        prompts.forEach(([id, titleText, hintText]) => {
+          const label = document.createElement("label");
+          label.className = "diagnostic-review-field";
+          label.textContent = titleText;
+          const hint = document.createElement("small");
+          hint.textContent = hintText;
+          const input = document.createElement("textarea");
+          input.name = id;
+          input.rows = 3;
+          input.maxLength = 3000;
+          input.placeholder = "Catatan profesional tanpa identitas pribadi…";
+          input.autocomplete = "off";
+          input.spellcheck = true;
+          label.append(hint, input);
+          fields.append(label);
+        });
+        const footer = document.createElement("p");
+        footer.className = "diagnostic-review-footer";
+        footer.textContent = "Catatan pada lembar ini hilang saat halaman ditutup atau dimuat ulang. Pindahkan hanya catatan yang sudah disanitasi ke sistem rekam resmi sesuai kebijakan fasilitas.";
+        worksheet.append(heading, warning, fields, footer);
+        details.append(worksheet);
+      }
       if (module.id === "knowledge") {
         const library = document.createElement("section");
         library.className = "knowledge-library";
