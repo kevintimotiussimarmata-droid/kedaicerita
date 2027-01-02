@@ -261,7 +261,7 @@
         "DSM-5-TR hanya melalui akses berlisensi atau izin tertulis; jangan menyalin kriteria ke aplikasi atau prompt."
       ],
       link: { href: "https://icd.who.int/icdapi", label: "Buka WHO ICD API" },
-      status: "WHO ICD API v2 menjadi rujukan; lembar peninjauan lokal tersedia. Koneksi API dan pencarian kode belum diaktifkan."
+      status: "Pencarian WHO ICD-11 API v2 tersedia untuk profesional setelah Worker Secrets WHO dikonfigurasi; hasil referensi bukan diagnosis dan tidak menetapkan kode final."
     },
     {
       id: "medication",
