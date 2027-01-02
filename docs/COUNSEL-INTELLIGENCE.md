@@ -15,3 +15,8 @@ Tahap lanjutan menyediakan lima panduan edukatif lokal: DBT STOP, grounding sens
 ## Personal Growth & Journaling Explorer
 
 Ruang refleksi diri umum (bukan jurnal klien) dengan lima area: nilai, kekuatan, kebiasaan, relasi pendukung, dan kesejahteraan sehari-hari. Ringkasan disusun di halaman, tidak dikirim atau disimpan. Jangan masukkan identitas, data klien, hasil asesmen, atau informasi rahasia. Bukan asesmen atau layanan terapi.
+
+
+## Relationship & Communication Workspace
+
+Lembar persiapan percakapan umum dengan empat fokus: perbaikan percakapan, batas sehat, mendengarkan, dan apresiasi. Pengguna dapat menyusun pembuka dan pesan berbasis pengamatan, perasaan, kebutuhan, dan permintaan. Semua isian hanya berada di memori halaman, tidak dikirim atau disimpan. Jangan masukkan data identitas atau rahasia pihak lain. Bukan terapi pasangan, penilaian hubungan, atau pengganti dukungan keselamatan. Dalam situasi kekerasan, ancaman, kontrol koersif, atau risiko keselamatan, prioritaskan keselamatan dan dukungan profesional/layanan setempat.
