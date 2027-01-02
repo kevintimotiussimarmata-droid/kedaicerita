@@ -169,6 +169,14 @@ assets=(
 wait_for_markers "${base}/" "release assets on the home page" "${assets[@]}" >/dev/null
 echo "OK   home page serves all ${#assets[@]} release assets"
 
+wait_for_markers "${base}/cognitive-lab.html" "Cognitive Lab page" \
+  'Cognitive Lab' 'cognitive-lab.css?v=20270102-cognitive-lab-v1' 'cognitive-lab.js?v=20270102-cognitive-lab-v1' >/dev/null
+wait_for_markers "${base}/cognitive-lab.js" "Cognitive Lab runtime" 'function buildReactionPlan' >/dev/null
+wait_for_markers "${base}/visual-stimulus-lab.html" "Visual Stimulus Laboratory page" \
+  'Visual Stimulus Laboratory' 'visual-stimulus-lab.css?v=20270102-visual-experiment-designer-v1' 'visual-stimulus-lab.js?v=20270102-visual-experiment-designer-v1' >/dev/null
+wait_for_markers "${base}/visual-stimulus-lab.js" "Visual Stimulus Laboratory runtime" 'function designer()' >/dev/null
+echo "OK   Cognitive Lab and Visual Stimulus Laboratory pages and runtimes are served"
+
 portal_html="$(wait_for_markers "${base}/client-portal?client=CLI-SMOKE01&access=smoke" "client portal page" \
   'client-portal.js?v=' 'id="message-text" maxlength="2000" aria-describedby="message-status"')"
 grep -Eq 'id="message-text"[^>]*required' <<<"$portal_html" \
