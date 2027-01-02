@@ -117,7 +117,7 @@ jobs:
           grep -q 'kedaicerita v.1.50.0' app-v20261210.js
           grep -Fq 'const QUESTIONNAIRE_SESSION_POLICY' app.js
           grep -Fq 'const QUESTIONNAIRE_SESSION_POLICY' app-v20261210.js
-          grep -q 'asesmen-klinis-shell-v93-psychiatry-hub-v1-' sw-v11.js
+          grep -q 'asesmen-klinis-shell-v94-counsel-emotion-v1-' sw-v11.js
           node --test tests/hasil-asesmen-responsive.test.mjs
           node --check psychiatry-engines.js
           node --test tests/psychiatry-hub-regression.test.mjs
@@ -130,6 +130,8 @@ jobs:
           node --check counsel-intelligence.js
           node --check counsel-intelligence-entry.js
           node --test tests/counsel-intelligence.test.mjs
+          grep -q 'counsel-intelligence.css?v=20270102-counsel-v2' counsel-intelligence.html
+          grep -q 'counsel-intelligence.js?v=20270102-counsel-v2' counsel-intelligence.html
           grep -q "versionName '1.50.0'" android/app/build.gradle
           grep -q "versionCode 31" android/app/build.gradle
           grep -q 'ANDROID_VERSION_CODE = "31"' wrangler.toml
