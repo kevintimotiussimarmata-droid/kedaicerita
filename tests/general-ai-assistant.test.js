@@ -62,11 +62,11 @@ test("general assistant rate limit fails closed when Durable Objects are unavail
 });
 
 test("production Copilot runs only credential-backed providers in failover order", () => {
-  for (const provider of ["DEEPSEEK", "GLM", "CLOUDFLARE", "OPENAI"]) {
+  for (const provider of ["DEEPSEEK", "GLM", "RELINK", "CLOUDFLARE", "OPENAI"]) {
     assert.match(wrangler, new RegExp("AI_ASSISTANT_" + provider + '_ENABLED = "true"'));
   }
-  assert.doesNotMatch(wrangler, /AI_ASSISTANT_(ANTHROPIC|GEMINI|GROQ|OPENROUTER|COMPAT|RELINK)_ENABLED/);
-  assert.match(wrangler, /AI_ASSISTANT_AUTO_ORDER = "deepseek,glm,cloudflare,openai"/);
+  assert.doesNotMatch(wrangler, /AI_ASSISTANT_(ANTHROPIC|GEMINI|GROQ|OPENROUTER|COMPAT)_ENABLED/);
+  assert.match(wrangler, /AI_ASSISTANT_AUTO_ORDER = "deepseek,glm,relink,cloudflare,openai"/);
   assert.match(wrangler, /AI_ASSISTANT_CLOUDFLARE_MODEL = "@cf\/openai\/gpt-oss-20b"/);
   assert.match(adapter, /openrouter: \{/);
   assert.doesNotMatch(wrangler, /DPA_APPROVED_PROVIDERS/);

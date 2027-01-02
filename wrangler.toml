@@ -65,7 +65,7 @@ AI_CLINICAL_CLOUDFLARE_MODEL_VALIDATED = "true"
 CLINICAL_AI_PRIMARY_PROVIDER = "qwen"
 AI_CLINICAL_CLOUDFLARE_MODEL = "@cf/qwen/qwen3.8-27b"
 AI_ASSISTANT_OPENAI_ENABLED = "true"
-AI_ASSISTANT_AUTO_ORDER = "deepseek,glm,cloudflare,openai"
+AI_ASSISTANT_AUTO_ORDER = "deepseek,glm,relink,cloudflare,openai"
 AI_ASSISTANT_CLOUDFLARE_MODEL = "@cf/openai/gpt-oss-20b"
 
 AI_ASSISTANT_CLOUDFLARE_ENABLED = "true"
@@ -74,7 +74,8 @@ AI_ASSISTANT_DEEPSEEK_ENABLED = "true"
 AI_ASSISTANT_DEEPSEEK_MODEL = "deepseek-flash"
 AI_ASSISTANT_GLM_ENABLED = "true"
 AI_ASSISTANT_GLM_MODEL = "glm-5.3"
-# Isi nama model dari dashboard RelinkGateway; selama kosong provider ini tidak aktif.
+AI_ASSISTANT_RELINK_ENABLED = "true"
+AI_ASSISTANT_RELINK_MODEL = "deepseek-v4.1"
 [triggers]
 crons = ["0 * * * *"]
 
@@ -123,7 +124,7 @@ AI_CLINICAL_CLOUDFLARE_MODEL_VALIDATED = "false"
 AI_CLINICAL_CLOUDFLARE_MODEL = "@cf/qwen/qwen3.8-27b"
 AI_CLINICAL_OPENAI_MODEL = "gpt-4.1-mini"
 AI_ASSISTANT_OPENAI_ENABLED = "false"
-AI_ASSISTANT_AUTO_ORDER = "deepseek,glm,cloudflare,openai"
+AI_ASSISTANT_AUTO_ORDER = "deepseek,glm,relink,cloudflare,openai"
 
 [[previews.kv_namespaces]]
 binding = "ASESMEN_KV"

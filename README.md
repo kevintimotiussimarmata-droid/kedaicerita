@@ -129,7 +129,7 @@ Urutan mode otomatis dimulai dari penyedia baru; penyedia lama menjadi cadangan.
 |---|---|---|---|
 | DeepSeek | `DEEPSEEK_API_KEY` | `deepseek-flash` | Aktif |
 | GLM (Z.ai) | `GLM_API_KEY` | `glm-5.3` | Aktif |
-| RelinkGateway | `RELINKGATEWAY_API_KEY` | `AI_ASSISTANT_RELINK_MODEL` | Tidak aktif sampai nama model diisi |
+| RelinkGateway | `RELINKGATEWAY_API_KEY` | `AI_ASSISTANT_RELINK_MODEL` | Aktif, model `deepseek-v4.1` |
 
 Ketiganya hanya untuk pertanyaan umum. Jalur AI klinis belum memakai penyedia ini.
 
