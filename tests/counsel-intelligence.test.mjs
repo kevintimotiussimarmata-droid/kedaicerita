@@ -65,3 +65,19 @@ test("Personal Growth Explorer remains local and cached assets use v3 URLs",()=>
   assert.ok(sw.includes("counsel-intelligence.css?v=20270102-counsel-v3"));
   assert.ok(sw.includes("counsel-intelligence.js?v=20270102-counsel-v3"));
 });
+
+test("Relationship Workspace offers four safe communication focuses",()=>{
+  assert.ok(html.includes("Relationship & Communication Workspace"));
+  for(const id of ["ci-rel-focus","ci-rel-context","ci-rel-observation","ci-rel-feeling","ci-rel-need","ci-rel-request","ci-rel-output"])assert.ok(html.includes('id="'+id+'"'),id);
+  for(const focus of ["repair","boundary","listen","appreciation"])assert.ok(js.includes(focus+':{title:'),focus);
+  assert.ok(js.includes("window.CounselRelationshipTools"));
+  assert.ok(html.includes("kekerasan, ancaman, kontrol koersif"));
+});
+test("Relationship Workspace is local-only and assets are cached at v4",()=>{
+  assert.equal(js.includes("fetch("),false);
+  assert.equal(["localStorage","sessionStorage","indexedDB"].some(token=>js.includes(token)),false);
+  assert.ok(html.includes("counsel-intelligence.css?v=20270102-counsel-v4"));
+  assert.ok(html.includes("counsel-intelligence.js?v=20270102-counsel-v4"));
+  assert.ok(sw.includes("counsel-intelligence.css?v=20270102-counsel-v4"));
+  assert.ok(sw.includes("counsel-intelligence.js?v=20270102-counsel-v4"));
+});
