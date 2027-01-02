@@ -286,7 +286,7 @@ export function createHivPsychosocialApi(deps) {
     const parsed=await readJson(request,8192);
     if(parsed.error)return jsonResponse({ok:false,message:parsed.error},400);
     const clientId=String(parsed.body?.clientId||"").trim(),instrument=String(parsed.body?.instrument||"").trim();
-    if(!validClientId(clientId)||!["K1","K2","K3"].includes(instrument))return jsonResponse({ok:false,message:"ID klien atau jenis kuesioner tidak valid."},400);
+    if(!validClientId(clientId)||!["K1","K2"].includes(instrument))return jsonResponse({ok:false,message:"ID klien atau jenis kuesioner untuk tautan baru tidak valid."},400);
     if(instrument==="K1"&&(
       parsed.body?.safetyProtocolAccepted!==true||
       parsed.body?.safetyProtocolVersion!=="k1-human-follow-up-2026-12-v1"
