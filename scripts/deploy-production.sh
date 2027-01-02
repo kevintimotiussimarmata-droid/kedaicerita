@@ -158,7 +158,7 @@ note "Verifying production"
 echo "OK   /api/version -> $(wait_for_api_version "$app_version")"
 
 assets=(
-  'psych-tools-workflow-htp-v3.js?v=20270102-cognitive-lab-entry-v2'
+  'psych-tools-workflow-htp-v3.js?v=20270102-psychiatry-hub-v1'
   'app-v20261210.js?v=20261231-perbaikan-audit-v4'
   'instruments.js?v=20261231-kategori-klinis-v1'
   'client-records-v20261210.js?v=20261231-kategori-klinis-v1'
@@ -175,6 +175,9 @@ wait_for_markers "${base}/cognitive-lab.js" "Cognitive Lab runtime" 'function bu
 wait_for_markers "${base}/visual-stimulus-lab.html" "Visual Stimulus Laboratory page" \
   'Visual Stimulus Laboratory' 'visual-stimulus-lab.css?v=20270102-visual-experiment-designer-v1' 'visual-stimulus-lab.js?v=20270102-visual-experiment-designer-v1' >/dev/null
 wait_for_markers "${base}/visual-stimulus-lab.js" "Visual Stimulus Laboratory runtime" 'function designer()' >/dev/null
+wait_for_markers "${base}/psychiatry-laboratory.html" "Psychiatry hub page" \
+  "Kedai Psikiatri" "Klinik Psikiatri" "psychiatry-laboratory.css?v=20270102-psychiatry-hub-v1" >/dev/null
+echo "OK   Kedai Psikiatri and Klinik Psikiatri hub is served"
 echo "OK   Cognitive Lab and Visual Stimulus Laboratory pages and runtimes are served"
 
 portal_html="$(wait_for_markers "${base}/client-portal?client=CLI-SMOKE01&access=smoke" "client portal page" \
