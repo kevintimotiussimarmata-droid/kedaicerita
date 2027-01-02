@@ -63,6 +63,13 @@ test("six psychiatry engines are rendered with distinct scope and explicit imple
   for (const id of ["WHO-ICD-API-V2", "WHO-ICD-SUPPORTED-CLASSIFICATIONS", "KEMKES-PNPK-SKIZOFRENIA-2025", "WHO-MHGAP-IG-2", "WHO-MHGAP-IG-3", "OPENFDA-DRUG-LABEL", "KEMKES-PNPK-JIWA-2015", "DAILYMED", "PUBMED"]) {
     assert.ok(engines.includes(id), `knowledge base includes ${id}`);
   }
+  assert.match(engines, /patientManagementWorkflow/);
+  assert.match(engines, /Alur kerja rekam dan tindak lanjut/);
+  assert.match(engines, /index.html#dashboard-summary-view/);
+  assert.match(engines, /index.html#client-summary-menu/);
+  assert.match(engines, /index.html#assessment-score-section/);
+  assert.match(engines, /tidak membuat basis data pasien baru/);
+  assert.match(engines, /setelah autentikasi/);
   assert.match(engines, /medicationReferenceDirectory/);
   assert.match(engines, /Direktori informasi obat Indonesia/);
   for (const id of ["FORNAS-2025", "BPOM-CEK-PRODUK", "BPOM-PIONAS", "BPOM-EMESO"]) {
