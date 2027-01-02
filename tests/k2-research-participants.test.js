@@ -89,6 +89,14 @@ test("one K2 research QR provisions distinct pseudonymous client and session IDs
   assert.equal(JSON.parse(h.storage.get("client:"+b.clientId)).research.consent.version,"k2-research-consent-2027-01-v1");
 });
 
+test("Worker enforces K2 research retention TTL on participant and assessment records",()=>{
+  const worker=fs.readFileSync("worker.js","utf8");
+  assert.match(worker,/record\.createdByResearch===true/);
+  assert.match(worker,/research\.retentionExpiresAt/);
+  assert.match(worker,/await kv\.put\(key,JSON\.stringify\(record\),retentionOptions\)/);
+  assert.match(worker,/client_record_hiv_assessment_record_save/);
+});
+
 test("K2 research participant creation fails closed without consent or adult confirmation",async()=>{
   const h=harness();
   const campaign=await h.api.createCampaign(h.req("https://k2.test/api/k2-research/campaign",{name:"Studi",researcherName:"Peneliti",contact:"peneliti@example.org",purpose:"Meneliti pengalaman dan kebutuhan dukungan responden dewasa.",ethicsApprovalConfirmed:true},true),h.env);
