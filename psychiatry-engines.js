@@ -86,6 +86,36 @@
       note: "Pedoman nasional khusus skizofrenia. Periksa dokumen lengkap, tanggal berlaku, dan konteks fasilitas sebelum digunakan."
     },
     {
+      id: "WHO-MHGAP-IG-3",
+      title: "mhGAP guideline — third edition",
+      category: "Pedoman klinis",
+      publisher: "World Health Organization",
+      jurisdiction: "Internasional",
+      version: "Third edition (2023)",
+      url: "https://www.who.int/publications/i/item/9789240084278",
+      note: "Edisi ketiga WHO untuk kondisi mental, neurologis, dan penggunaan zat. Gunakan edisi yang berlaku dan adaptasi nasional."
+    },
+    {
+      id: "WHO-ICD-SUPPORTED-CLASSIFICATIONS",
+      title: "WHO ICD — supported classifications, versions, and languages",
+      category: "Klasifikasi",
+      publisher: "World Health Organization",
+      jurisdiction: "Internasional",
+      version: "Daftar release dan bahasa yang dipublikasikan WHO",
+      url: "https://icd.who.int/docs/icd-api/SupportedClassifications/",
+      note: "Periksa ketersediaan release, linearization, dan bahasa secara langsung; jangan mengasumsikan terjemahan Bahasa Indonesia tersedia."
+    },
+    {
+      id: "OPENFDA-DRUG-LABEL",
+      title: "openFDA — drug labeling API",
+      category: "Informasi obat",
+      publisher: "U.S. Food and Drug Administration",
+      jurisdiction: "Amerika Serikat",
+      version: "Data label SPL yang dipublikasikan",
+      url: "https://open.fda.gov/apis/drug/label/",
+      note: "Data label terstruktur AS; FDA menyatakan data tidak diverifikasi dan tidak boleh menjadi satu-satunya dasar keputusan perawatan."
+    },
+    {
       id: "WHO-MHGAP-IG-2",
       title: "mhGAP Intervention Guide — Version 2.0",
       category: "Pedoman klinis",
@@ -194,7 +224,7 @@
         "DSM-5-TR hanya melalui akses berlisensi atau izin tertulis; jangan menyalin kriteria ke aplikasi atau prompt."
       ],
       link: { href: "https://icd.who.int/icdapi", label: "Buka WHO ICD API" },
-      status: "Referensi resmi tersedia; koneksi API dan kredensial belum diaktifkan."
+      status: "WHO ICD API v2 menjadi rujukan; lembar peninjauan lokal tersedia. Koneksi API dan pencarian kode belum diaktifkan."
     },
     {
       id: "medication",
@@ -208,7 +238,7 @@
         "Tidak memberi resep, dosis personal, atau instruksi memulai, menghentikan, maupun mengubah obat."
       ],
       link: { href: "https://dailymed.nlm.nih.gov/dailymed/", label: "Buka DailyMed (label obat resmi AS)" },
-      status: "Kerangka modul dan sumber rujukan; database obat serta interaction checker belum aktif."
+      status: "Direktori sumber obat Indonesia dapat dicari; database terintegrasi dan interaction checker belum aktif."
     },
     {
       id: "knowledge",
@@ -299,6 +329,144 @@
         link.rel = "noopener noreferrer";
       }
       details.append(summaryToggle, list, status, link);
+      if (module.id === "medication") {
+        const directory = document.createElement("section");
+        directory.className = "medication-reference-directory";
+        directory.dataset.medicationReferenceDirectory = "true";
+        const heading = document.createElement("h4");
+        heading.textContent = "Direktori informasi obat Indonesia";
+        const note = document.createElement("p");
+        note.textContent = "Tautan ke sumber regulator dan formularium. Periksa versi dan tanggal berlaku langsung pada penerbit. Direktori ini tidak memberikan rekomendasi obat, dosis, atau keputusan terapi.";
+        const searchLabel = document.createElement("label");
+        searchLabel.className = "medication-reference-search-label";
+        searchLabel.textContent = "Cari sumber, penerbit, atau topik";
+        const search = document.createElement("input");
+        search.type = "search";
+        search.className = "medication-reference-search";
+        search.placeholder = "Contoh: Fornas, BPOM, efek samping";
+        search.setAttribute("aria-label", "Cari referensi informasi obat");
+        const resources = [
+          {
+            id: "FORNAS-2025",
+            title: "Formularium Nasional — daftar obat",
+            publisher: "Kementerian Kesehatan RI",
+            version: "KMK HK.01.07/MENKES/1199/2025; berlaku 1 April 2026",
+            url: "https://e-fornas.kemkes.go.id/guest/daftar-obat",
+            note: "Acuan daftar obat untuk program JKN; periksa fasilitas, restriksi, tingkat layanan, dan ketentuan terbaru."
+          },
+          {
+            id: "BPOM-CEK-PRODUK",
+            title: "Cek Produk BPOM — obat terdaftar",
+            publisher: "Badan Pengawas Obat dan Makanan RI",
+            version: "Database produk teregistrasi",
+            url: "https://cekbpom.pom.go.id/",
+            note: "Memeriksa status registrasi produk. Izin edar bukan bukti bahwa obat sesuai untuk pasien atau indikasi tertentu."
+          },
+          {
+            id: "BPOM-PIONAS",
+            title: "Pusat Informasi Obat Nasional (PIONAS)",
+            publisher: "Badan Pengawas Obat dan Makanan RI",
+            version: "Informasi obat nasional",
+            url: "https://pionas.pom.go.id/",
+            note: "Gunakan sebagai salah satu sumber informasi obat; verifikasi informasi spesifik dengan label resmi dan pedoman yang berlaku."
+          },
+          {
+            id: "BPOM-EMESO",
+            title: "e-MESO — pelaporan efek samping obat",
+            publisher: "Badan Pengawas Obat dan Makanan RI",
+            version: "Sistem farmakovigilans nasional",
+            url: "https://e-meso.pom.go.id/ADR",
+            note: "Kanal pelaporan kejadian tidak diinginkan/efek samping. Penilaian kausalitas dan tindak lanjut mengikuti proses farmakovigilans resmi."
+          }
+        ];
+        const results = document.createElement("div");
+        results.className = "medication-reference-results";
+        results.setAttribute("aria-live", "polite");
+        const renderResources = (query) => {
+          const normalized = String(query || "").trim().toLocaleLowerCase("id-ID");
+          const matches = resources.filter((resource) =>
+            [resource.id, resource.title, resource.publisher, resource.version, resource.note]
+              .some((value) => value.toLocaleLowerCase("id-ID").includes(normalized))
+          );
+          results.replaceChildren();
+          if (!matches.length) {
+            const empty = document.createElement("p");
+            empty.textContent = "Tidak ada sumber yang cocok dengan pencarian.";
+            results.append(empty);
+            return;
+          }
+          matches.forEach((resource) => {
+            const item = document.createElement("article");
+            item.className = "medication-reference-item";
+            const title = document.createElement("h5");
+            title.textContent = resource.title;
+            const meta = document.createElement("p");
+            meta.textContent = resource.id + " · " + resource.publisher;
+            const version = document.createElement("p");
+            version.textContent = resource.version;
+            const limitation = document.createElement("small");
+            limitation.textContent = resource.note;
+            const link = document.createElement("a");
+            link.href = resource.url;
+            link.target = "_blank";
+            link.rel = "noopener noreferrer";
+            link.textContent = "Buka sumber resmi";
+            item.append(title, meta, version, limitation, link);
+            results.append(item);
+          });
+        };
+        search.addEventListener("input", () => renderResources(search.value));
+        renderResources("");
+        searchLabel.append(search);
+        directory.append(heading, note, searchLabel, results);
+        const safety = document.createElement("p");
+        safety.className = "medication-reference-safety";
+        safety.textContent = "Batas keselamatan: tidak ada kalkulator dosis, rekomendasi memulai/menghentikan obat, atau pemeriksa interaksi otomatis. Perubahan terapi harus diputuskan dokter/psikiater berwenang dengan meninjau kondisi pasien, label, kontraindikasi, interaksi, dan formularium fasilitas.";
+        details.append(directory, safety);
+      }
+      if (module.id === "diagnostic") {
+        const worksheet = document.createElement("section");
+        worksheet.className = "diagnostic-review-worksheet";
+        worksheet.dataset.diagnosticReviewWorksheet = "local-only";
+        const heading = document.createElement("h4");
+        heading.textContent = "Lembar peninjauan klinis terstruktur";
+        const warning = document.createElement("p");
+        warning.className = "diagnostic-review-warning";
+        warning.textContent = "Template bantu dokumentasi untuk profesional berwenang. Jangan masukkan nama, nomor identitas, atau informasi yang dapat mengenali pasien. Isi hanya di perangkat ini: tidak disimpan, tidak dikirim ke server, dan bukan alat diagnosis.";
+        const prompts = [
+          ["presenting-concern", "Keluhan utama dan tujuan peninjauan", "Catat laporan yang relevan dengan kata-kata netral."],
+          ["timeline", "Awitan, durasi, perjalanan, dan konteks", "Pisahkan kronologi yang dilaporkan dari hal yang diamati."],
+          ["symptoms", "Gejala dan dampak fungsi", "Catat frekuensi, intensitas yang dilaporkan, konteks, dan fungsi sehari-hari."],
+          ["history", "Riwayat relevan dan faktor kontekstual", "Pertimbangkan riwayat medis, tidur, obat, zat, perkembangan, dan faktor sosial."],
+          ["safety", "Keselamatan dan kebutuhan eskalasi", "Tinjau risiko akut sesuai protokol fasilitas; jangan menunda eskalasi demi melengkapi template."],
+          ["alternatives", "Bukti yang mendukung dan yang bertentangan", "Jangan hanya mencatat bukti yang menguatkan satu hipotesis."],
+          ["missing", "Informasi yang belum tersedia", "Tuliskan sumber kolateral atau pemeriksaan yang perlu diverifikasi."],
+          ["review", "Pertimbangan dan rencana profesional", "Kesimpulan, kode, dan rencana hanya ditetapkan profesional berwenang setelah verifikasi."]
+        ];
+        const fields = document.createElement("div");
+        fields.className = "diagnostic-review-fields";
+        prompts.forEach(([id, titleText, hintText]) => {
+          const label = document.createElement("label");
+          label.className = "diagnostic-review-field";
+          label.textContent = titleText;
+          const hint = document.createElement("small");
+          hint.textContent = hintText;
+          const input = document.createElement("textarea");
+          input.name = id;
+          input.rows = 3;
+          input.maxLength = 3000;
+          input.placeholder = "Catatan profesional tanpa identitas pribadi…";
+          input.autocomplete = "off";
+          input.spellcheck = true;
+          label.append(hint, input);
+          fields.append(label);
+        });
+        const footer = document.createElement("p");
+        footer.className = "diagnostic-review-footer";
+        footer.textContent = "Catatan pada lembar ini hilang saat halaman ditutup atau dimuat ulang. Pindahkan hanya catatan yang sudah disanitasi ke sistem rekam resmi sesuai kebijakan fasilitas.";
+        worksheet.append(heading, warning, fields, footer);
+        details.append(worksheet);
+      }
       if (module.id === "knowledge") {
         const library = document.createElement("section");
         library.className = "knowledge-library";
