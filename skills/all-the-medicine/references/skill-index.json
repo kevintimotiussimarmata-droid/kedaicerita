@@ -1,7 +1,7 @@
 {
   "generated_by": "scripts/build_all_the_medicine.py",
   "self_excluded": "all-the-medicine",
-  "count": 30,
+  "count": 31,
   "skills": [
     {
       "id": "plugin-skill-00",
@@ -152,6 +152,11 @@
       "id": "plugin-skill-30",
       "name": "direct-communication",
       "path": "skills/all-the-medicine/references/skills/direct-communication/direct-communication.md"
+    },
+    {
+      "id": "plugin-skill-31",
+      "name": "psychiatry-clinical-analysis",
+      "path": ".ai/skills/psychiatry-clinical-analysis/SKILL.md"
     }
   ]
 }
