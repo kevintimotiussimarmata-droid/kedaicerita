@@ -14,7 +14,7 @@
   const status=$("link-status");
   const canvas=$("signature-pad");
   const ctx=canvas.getContext("2d");
-  let signed=false,drawing=false,last=null;
+  let signed=false,drawing=false,last=null,completionData=null;
   function say(node,message,tone){node.textContent=message;node.dataset.tone=tone||"";}
   function create(tag,cls,text){const n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=text;return n;}
   function renderQuestions(){
@@ -52,7 +52,8 @@
   canvas.addEventListener("pointerup",stopDrawing);canvas.addEventListener("pointercancel",stopDrawing);canvas.addEventListener("pointerleave",stopDrawing);
   $("clear-signature").addEventListener("click",function(){ctx.clearRect(0,0,canvas.width,canvas.height);signed=false;say($("signature-status"),"Tanda tangan belum dibubuhkan.");updateProgress();});
   $("consent").addEventListener("change",updateProgress);
-  function showCompletion(data){
+  function showCompletion(){
+    const data=completionData;
     const result=data&&data.result&&typeof data.result==="object"?data.result:{};
     const interpretation=window.KedaiCeritaInterpretation;
     if(interpretation&&typeof interpretation.buildStaticNarrative==="function"){
@@ -116,7 +117,8 @@
       const data=await response.json().catch(function(){return {};});
       if(!response.ok||!data.ok)throw new Error(data.message||"Jawaban belum berhasil disimpan.");
       say($("submit-status"),"Jawaban berhasil disimpan.","success");
-      showCompletion(data);
+      completionData=data;
+      showCompletion();
     }catch(error){say($("submit-status"),error.message||"Pengiriman gagal. Coba kembali.");$("submit-button").disabled=false;$("submit-button").textContent="Kirim Jawaban";}
   });
   start();
