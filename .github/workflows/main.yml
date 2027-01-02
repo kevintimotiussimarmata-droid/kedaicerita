@@ -120,6 +120,8 @@ jobs:
           grep -q 'asesmen-klinis-shell-v93-psychiatry-hub-v1-' sw-v11.js
           node --test tests/hasil-asesmen-responsive.test.mjs
           node --check psychiatry-engines.js
+          node --check psychiatry-icd-api.js
+          node --test tests/psychiatry-icd-api.test.mjs
           node --test tests/psychiatry-hub-regression.test.mjs
           grep -q "versionName '1.50.0'" android/app/build.gradle
           grep -q "versionCode 31" android/app/build.gradle
@@ -1104,8 +1106,13 @@ jobs:
           grep -Fq 'id="kedai-psikiatri"' <<< "$psychiatry_page"
           grep -Fq 'id="klinik-psikiatri"' <<< "$psychiatry_page"
           curl --fail --silent --show-error --location --retry 5 --retry-all-errors --retry-delay 2 "$base/psychiatry-laboratory.css?v=20270102-psychiatry-hub-v2" >/dev/null
-          grep -Fq 'psychiatry-engines.js?v=20270102-six-engines-v3' <<< "$psychiatry_page"
-          knowledge_engines_js="$(curl --fail --silent --show-error --location --retry 5 --retry-all-errors --retry-delay 2 "$base/psychiatry-engines.js?v=20270102-six-engines-v3")"
+          grep -Fq 'psychiatry-engines.js?v=20270102-six-engines-v4' <<< "$psychiatry_page"
+          who_icd_engine_js="$(curl --fail --silent --show-error --location --retry 5 --retry-all-errors --retry-delay 2 "$base/psychiatry-engines.js?v=20270102-six-engines-v4")"
+          grep -Fq 'whoIcdSearch' <<< "$who_icd_engine_js"
+          icd_auth_status="$(curl --silent --show-error --location --max-time 15 -o /tmp/psychiatry-icd-auth.json -w '%{http_code}' "$base/api/psychiatry/icd/search?q=depression")"
+          test "$icd_auth_status" = "401"
+          grep -Fq 'psychiatry-engines.js?v=20270102-six-engines-v4' <<< "$psychiatry_page"
+          knowledge_engines_js="$(curl --fail --silent --show-error --location --retry 5 --retry-all-errors --retry-delay 2 "$base/psychiatry-engines.js?v=20270102-six-engines-v4")"
           grep -Fq 'WHO-MHGAP-3-2023' <<< "$knowledge_engines_js"
           grep -Fq 'knowledgeSources' <<< "$knowledge_engines_js"
           grep -Fq 'clinical-workspace-clean.css?v=20261216-clean-shell-v1' <<< "$html"
