@@ -22,7 +22,7 @@ test("nine structured reflection worksheets are present and privacy warning is v
 test("entry is wired to app and PWA shell",()=>{
   assert.ok(index.includes("counsel-intelligence-entry.js?v=20270102-counsel-v1"));
   assert.ok(entry.includes("counsel-intelligence.html"));
-  for(const asset of ["counsel-intelligence.html","counsel-intelligence.css?v=20270102-counsel-v4","counsel-intelligence.js?v=20270102-counsel-v4"])assert.ok(sw.includes(asset),asset);
+  for(const asset of ["counsel-intelligence.html","counsel-intelligence.css?v=20270102-counsel-v5","counsel-intelligence.js?v=20270102-counsel-v5"])assert.ok(sw.includes(asset),asset);
 });
 test("responsive and accessible layout",()=>{
   assert.ok(css.includes("@media(max-width:460px)"));
@@ -41,11 +41,11 @@ test("emotion regulation and mindfulness lab exposes five guided skills",()=>{
 });
 test("emotion exercises stay local and PWA cache is versioned",()=>{
   assert.equal(js.includes("fetch("),false);
-  assert.ok(html.includes("counsel-intelligence.css?v=20270102-counsel-v4"));
-  assert.ok(html.includes("counsel-intelligence.js?v=20270102-counsel-v4"));
-  assert.ok(sw.includes("asesmen-klinis-shell-v95-counsel-relationship-v1-"));
-  assert.ok(sw.includes("counsel-intelligence.css?v=20270102-counsel-v4"));
-  assert.ok(sw.includes("counsel-intelligence.js?v=20270102-counsel-v4"));
+  assert.ok(html.includes("counsel-intelligence.css?v=20270102-counsel-v5"));
+  assert.ok(html.includes("counsel-intelligence.js?v=20270102-counsel-v5"));
+  assert.ok(sw.includes("asesmen-klinis-shell-v96-counsel-formulation-v1-"));
+  assert.ok(sw.includes("counsel-intelligence.css?v=20270102-counsel-v5"));
+  assert.ok(sw.includes("counsel-intelligence.js?v=20270102-counsel-v5"));
 });
 
 test("Personal Growth Explorer provides five non-client reflection areas",()=>{
@@ -60,10 +60,10 @@ test("Personal Growth Explorer provides five non-client reflection areas",()=>{
 test("Personal Growth Explorer remains local and cached assets use v3 URLs",()=>{
   assert.equal(js.includes("fetch("),false);
   assert.equal(["localStorage","sessionStorage","indexedDB"].some(token=>js.includes(token)),false);
-  assert.ok(html.includes("counsel-intelligence.css?v=20270102-counsel-v4"));
-  assert.ok(html.includes("counsel-intelligence.js?v=20270102-counsel-v4"));
-  assert.ok(sw.includes("counsel-intelligence.css?v=20270102-counsel-v4"));
-  assert.ok(sw.includes("counsel-intelligence.js?v=20270102-counsel-v4"));
+  assert.ok(html.includes("counsel-intelligence.css?v=20270102-counsel-v5"));
+  assert.ok(html.includes("counsel-intelligence.js?v=20270102-counsel-v5"));
+  assert.ok(sw.includes("counsel-intelligence.css?v=20270102-counsel-v5"));
+  assert.ok(sw.includes("counsel-intelligence.js?v=20270102-counsel-v5"));
 });
 
 test("Relationship Workspace offers four safe communication focuses",()=>{
@@ -76,8 +76,28 @@ test("Relationship Workspace offers four safe communication focuses",()=>{
 test("Relationship Workspace is local-only and assets are cached at v4",()=>{
   assert.equal(js.includes("fetch("),false);
   assert.equal(["localStorage","sessionStorage","indexedDB"].some(token=>js.includes(token)),false);
-  assert.ok(html.includes("counsel-intelligence.css?v=20270102-counsel-v4"));
-  assert.ok(html.includes("counsel-intelligence.js?v=20270102-counsel-v4"));
-  assert.ok(sw.includes("counsel-intelligence.css?v=20270102-counsel-v4"));
-  assert.ok(sw.includes("counsel-intelligence.js?v=20270102-counsel-v4"));
+  assert.ok(html.includes("counsel-intelligence.css?v=20270102-counsel-v5"));
+  assert.ok(html.includes("counsel-intelligence.js?v=20270102-counsel-v5"));
+  assert.ok(sw.includes("counsel-intelligence.css?v=20270102-counsel-v5"));
+  assert.ok(sw.includes("counsel-intelligence.js?v=20270102-counsel-v5"));
+});
+
+
+test("Case Formulation Planner requires synthetic-only confirmation and covers the 5Ps plus strengths and review",()=>{
+  assert.ok(html.includes("Case Formulation & Intervention Planner"));
+  assert.ok(html.includes('id="ci-fm-confirm"'));
+  for(const id of ["ci-fm-presenting","ci-fm-predisposing","ci-fm-precipitating","ci-fm-perpetuating","ci-fm-protective","ci-fm-strengths","ci-fm-goal","ci-fm-framework","ci-fm-indicator","ci-fm-build","ci-fm-clear","ci-fm-output"])assert.ok(html.includes('id="'+id+'"'),id);
+  for(const key of ["presenting","predisposing","precipitating","perpetuating","protective","strengths","goal","indicator"])assert.ok(js.includes('"'+key+'"'),key);
+  assert.ok(js.includes("window.CounselFormulationTools"));
+  assert.ok(js.includes("bukan fakta atau diagnosis"));
+  assert.ok(html.includes("Jangan masukkan data klien"));
+});
+test("Case Formulation Planner remains ephemeral, local-only, and uses versioned v5 assets",()=>{
+  assert.equal(js.includes("fetch("),false);
+  assert.equal(["localStorage","sessionStorage","indexedDB"].some(token=>js.includes(token)),false);
+  assert.ok(html.includes("counsel-intelligence.css?v=20270102-counsel-v5"));
+  assert.ok(html.includes("counsel-intelligence.js?v=20270102-counsel-v5"));
+  assert.ok(sw.includes("counsel-intelligence.css?v=20270102-counsel-v5"));
+  assert.ok(sw.includes("counsel-intelligence.js?v=20270102-counsel-v5"));
+  assert.ok(sw.includes("asesmen-klinis-shell-v96-counsel-formulation-v1-"));
 });
