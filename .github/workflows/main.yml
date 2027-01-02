@@ -53,12 +53,18 @@ jobs:
           grep -q 'CLINICAL_GATE_ENABLED = "true"' wrangler.toml
           grep -q 'APP_ENV = "production"' wrangler.toml
           grep -q 'APP_ENV = "preview"' wrangler.toml
-          grep -q 'ACTIVE_AI_PROVIDERS = "qwen"' wrangler.toml
-          grep -q 'CLINICAL_AI_CLINICAL_SCOPE_APPROVED_PROVIDERS = "qwen"' wrangler.toml
-          grep -q 'CLINICAL_AI_MEDIA_SCOPE_APPROVED_PROVIDERS = "qwen"' wrangler.toml
+          grep -q 'ACTIVE_AI_PROVIDERS = "deepseek v4.1"' wrangler.toml
+          grep -q 'CLINICAL_AI_CLINICAL_SCOPE_APPROVED_PROVIDERS = "deepseek v4.1"' wrangler.toml
+          grep -q 'CLINICAL_AI_MEDIA_SCOPE_APPROVED_PROVIDERS = "deepseek v4.1"' wrangler.toml
           grep -q 'ACTIVE_AI_PROVIDERS = ""' wrangler.toml
           grep -q 'CLINICAL_AI_ALLOW_SENSITIVE_MEDIA = "false"' wrangler.toml
+          grep -q 'PREVIEW_AI_ISOLATED_ENABLED = "true"' wrangler.toml
           grep -q 'PREVIEW_AI_ISOLATED_ENABLED = "false"' wrangler.toml
+          grep -q 'CLINICAL_AI_PRIMARY_PROVIDER = "deepseek v4.1"' wrangler.toml
+          grep -q 'if (!\["gemini", "grok", "qwen", "openrouter", "xai", "compat"\].includes(requestedProvider))' worker.js
+          grep -q 'COUNSELOR_NAME' README.md
+          grep -q 'OPENAI_API_KEY' README.md
+          grep -q 'deepseek v4.1' AI_GOVERNANCE_SETUP.md
           ! grep -q 'AI_CLINICAL_EXTERNAL_PROVIDERS_ENABLED' wrangler.toml
           grep -q 'AI_CLINICAL_CLOUDFLARE_LICENSE_APPROVED = "true"' wrangler.toml
           grep -q 'AI_CLINICAL_CLOUDFLARE_LICENSE_APPROVED = "false"' wrangler.toml
