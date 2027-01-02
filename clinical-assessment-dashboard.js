@@ -122,6 +122,33 @@
     appendText(scoreSection,"h4","text-sm font-bold text-slate-900","1. Ringkasan Skor & Hasil Instrumen");
     appendText(scoreSection,"p","text-xs leading-relaxed text-slate-600","Skor dihitung secara deterministik hanya bila seluruh butir domain lengkap dan valid. Kategori merupakan sinyal skrining, bukan diagnosis atau kesimpulan klinis.");
     (score.sessions || []).forEach(session => renderDomainTable(scoreSection,session));
+    // Optional unified interpretation: render only when the scoring payload supplies
+    // an exact instrument ID and an explicit low/high category. Never infer a band.
+    const interpretationApi = window.KedaiCeritaInterpretation;
+    if (interpretationApi && typeof interpretationApi.getInstrumentInterpretation === "function") {
+      const interpretationItems = [];
+      (score.sessions || []).forEach(session => {
+        (session.domains || []).forEach(domain => {
+          const instrumentId = domain.instrumentId || domain.instrument_id || domain.domainId || domain.id;
+          const level = String(domain.level || domain.interpretationLevel || "").toLowerCase();
+          if (!instrumentId || (level !== "tinggi" && level !== "rendah")) return;
+          const interpretation = interpretationApi.getInstrumentInterpretation(instrumentId, level);
+          if (interpretation) interpretationItems.push(interpretation);
+        });
+      });
+      if (interpretationItems.length) {
+        const guide = makeCard("rounded-xl border border-slate-200 bg-white p-3 space-y-2");
+        appendText(guide,"h4","text-xs font-bold text-slate-900","Penjelasan skor non-diagnostik");
+        interpretationItems.forEach(item => {
+          appendText(guide,"strong","text-xs text-slate-800",item.title + " · " + item.label);
+          appendText(guide,"p","text-xs leading-relaxed text-slate-600",item.clientState);
+          appendText(guide,"p","text-xs leading-relaxed text-slate-600","Tanda keseharian: " + item.dailySigns);
+          appendText(guide,"p","text-xs leading-relaxed text-slate-600","Arahan pendampingan: " + [item.interventions && item.interventions.konselor,item.interventions && item.interventions.psikolog,item.interventions && item.interventions.psikiater].filter(Boolean).join(" "));
+        });
+        appendText(guide,"p","text-[11px] leading-relaxed text-slate-500",interpretationItems[0].disclaimer || interpretationApi.INTERPRETATION_DISCLAIMER || "Interpretasi ini bersifat non-diagnostik.");
+        scoreSection.appendChild(guide);
+      }
+    }
     if ((score.alerts || []).length) {
       const follow = makeCard("rounded-xl border border-amber-200 bg-amber-50 p-3");
       appendText(follow,"h4","text-xs font-bold text-amber-900","Sinyal tindak lanjut skrining");
