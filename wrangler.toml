@@ -47,9 +47,9 @@ APP_ENV = "production"
 PREVIEW_AI_ISOLATED_ENABLED = "false"
 AI_ENABLED = "true"
 CLINICAL_GATE_ENABLED = "true"
-# Semua adapter AI aktif atas keputusan pemilik. Penyedia tanpa secret API otomatis dilewati.
+# Hanya provider klinis Qwen/Workers AI yang diizinkan; provider eksternal tanpa kredensial tidak diregistrasikan.
 ACTIVE_AI_PROVIDERS = "qwen"
-# Keputusan pemilik: allowlist DPA tidak lagi menjadi gerbang. Consent klien tetap wajib.
+# Provider klinis yang diizinkan tetap memerlukan consent klien dan validasi backend.
 CLINICAL_AI_CLINICAL_SCOPE_APPROVED_PROVIDERS = "qwen"
 CLINICAL_AI_MEDIA_SCOPE_APPROVED_PROVIDERS = "qwen"
 CLINICAL_AI_ALLOW_SENSITIVE_MEDIA = "true"
