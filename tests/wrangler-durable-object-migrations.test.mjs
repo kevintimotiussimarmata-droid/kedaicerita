@@ -49,6 +49,6 @@ test("unused empty compatibility bindings do not consume Worker variable slots",
     `production text variables (${names.length}) leave room for ten Worker secrets within Cloudflare Free's 64-variable limit`);
   assert.ok(!names.includes("OPENAI_COMPAT_BASE_URL"));
   assert.ok(!names.includes("OPENAI_COMPAT_VISION_MODEL"));
-  assert.ok(names.includes("OPENAI_COMPAT_MODEL"),
-    "The clinical compatibility model selector remains available");
+  assert.ok(!names.includes("OPENAI_COMPAT_MODEL"),
+    "Unused compatibility model selector must not consume a production variable slot without a configured API key");
 });
