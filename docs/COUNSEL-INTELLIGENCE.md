@@ -5,3 +5,8 @@ MVP: katalog 14 framework, pemilih pendekatan edukatif deterministik berbasis te
 Framework: CBT, REBT, ACT, SFBT, MI, PPT, MBSR, MBCT, Narrative Therapy, IFS, Worden's Grief, DBT Skills, Gottman Method, dan PCT.
 
 Roadmap lanjutan: regulasi emosi, mindfulness, journaling melalui integrasi modul yang ada, pengembangan diri, relasi, grief support, formulasi kasus untuk tinjauan profesional, perencana intervensi, monitoring, dokumentasi, kesinambungan sesi, referensi, dan tinjauan profesional. Status fitur rencana ditandai di UI.
+
+
+## Emotion Regulation & Mindfulness Laboratory
+
+Tahap lanjutan menyediakan lima panduan edukatif lokal: DBT STOP, grounding sensorik 5–4–3–2–1, perhatian lembut pada napas alami, pelabelan emosi, dan pengamatan sadar singkat. Latihan tidak memakai timer, pemaksaan napas, penyimpanan, AI, atau API. Pemeriksaan 0–10 hanya menilai kenyamanan melanjutkan latihan dan bukan skala klinis/risiko. Pengguna dapat menghentikan latihan kapan pun; dukungan manusia dan prosedur keselamatan tetap diutamakan.

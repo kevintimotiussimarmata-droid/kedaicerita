@@ -3,8 +3,47 @@ import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 const read = p => readFile(new URL("../"+p, import.meta.url), "utf8");
 const [html,css,js,entry,index,sw] = await Promise.all(["counsel-intelligence.html","counsel-intelligence.css","counsel-intelligence.js","counsel-intelligence-entry.js","index.html","sw-v11.js"].map(read));
-test("catalog includes all 14 Counsel Frameworks",()=>{assert.equal((js.match(/^\["[a-z]+","/gm)||[]).length,14);for(const n of ["CBT","REBT","ACT","SFBT","MI","PPT","MBSR","MBCT","Narrative Therapy","IFS","Worden's Grief","DBT Skills","Gottman Method","PCT"])assert.ok(js.includes('"'+n+'"'),n);});
-test("router is deterministic and has no network or browser persistence",()=>{assert.match(js,/const topics=/);assert.match(js,/bukan diagnosis, skor kecocokan/);assert.doesNotMatch(js,/fetch\s*\(|localStorage|sessionStorage|indexedDB/);});
-test("worksheets cover nine structured approaches and avoid client records",()=>{for(const id of ["cbt","rebt","act","sfbt","mi","dbt","ppt","narrative","mbsr"])assert.ok(js.includes(id+":["),id);assert.match(html,/tidak dikirim dan tidak disimpan/);assert.match(html,/Jangan masukkan nama, kontak, identitas/);});
-test("entry is wired to the app and PWA shell",()=>{assert.match(index,/counsel-intelligence-entry\.js\?v=20270102-counsel-v1/);assert.match(entry,/counsel-intelligence\.html/);for(const f of ["counsel-intelligence.html","counsel-intelligence.css\?v=20270102-counsel-v1","counsel-intelligence.js\?v=20270102-counsel-v1"])assert.ok(sw.includes(f),f);});
-test("responsive and accessible layout",()=>{assert.match(css,/@media\(max-width:460px\)/);assert.match(css,/:focus-visible/);assert.match(css,/prefers-reduced-motion:reduce/);assert.match(html,/aria-live/);});
+
+test("catalog includes exactly 14 Counsel Frameworks",()=>{
+  assert.equal((js.match(/^\["[a-z]+","/gm)||[]).length,14);
+  for(const n of ["CBT","REBT","ACT","SFBT","MI","PPT","MBSR","MBCT","Narrative Therapy","IFS","Worden's Grief","DBT Skills","Gottman Method","PCT"])assert.ok(js.includes('"'+n+'"'),n);
+});
+test("router is deterministic and does not send or persist user content",()=>{
+  assert.ok(js.includes("const topics="));
+  assert.ok(js.includes("bukan diagnosis, skor kecocokan"));
+  assert.equal(/fetch\s*\(/.test(js),false);
+  for(const token of ["localStorage","sessionStorage","indexedDB"])assert.equal(js.includes(token),false);
+});
+test("nine structured reflection worksheets are present and privacy warning is visible",()=>{
+  for(const id of ["cbt","rebt","act","sfbt","mi","dbt","ppt","narrative","mbsr"])assert.ok(js.includes(id+":["),id);
+  assert.ok(html.includes("tidak dikirim dan tidak disimpan"));
+  assert.ok(html.includes("Jangan masukkan nama, kontak, identitas"));
+});
+test("entry is wired to app and PWA shell",()=>{
+  assert.ok(index.includes("counsel-intelligence-entry.js?v=20270102-counsel-v1"));
+  assert.ok(entry.includes("counsel-intelligence.html"));
+  for(const asset of ["counsel-intelligence.html","counsel-intelligence.css?v=20270102-counsel-v2","counsel-intelligence.js?v=20270102-counsel-v2"])assert.ok(sw.includes(asset),asset);
+});
+test("responsive and accessible layout",()=>{
+  assert.ok(css.includes("@media(max-width:460px)"));
+  assert.ok(css.includes(":focus-visible"));
+  assert.ok(css.includes("prefers-reduced-motion:reduce"));
+  assert.ok(html.includes("aria-live"));
+});
+test("emotion regulation and mindfulness lab exposes five guided skills",()=>{
+  assert.ok(html.includes("Emotion Regulation & Mindfulness Laboratory"));
+  assert.ok(html.includes('id="ci-emotion-skill"'));
+  assert.ok(html.includes('id="ci-distress"'));
+  for(const id of ["stop","grounding","breathing","label","mindful"])assert.ok(js.includes(id+":{title:"),id);
+  assert.ok(js.includes("tanpa menarik atau menahan napas"));
+  assert.ok(js.includes("Hentikan bila latihan memperkuat ingatan atau sensasi yang mengganggu"));
+  assert.ok(js.includes("window.CounselEmotionTools"));
+});
+test("emotion exercises stay local and PWA cache is versioned",()=>{
+  assert.equal(/fetch\s*\(/.test(js),false);
+  assert.ok(html.includes("counsel-intelligence.css?v=20270102-counsel-v2"));
+  assert.ok(html.includes("counsel-intelligence.js?v=20270102-counsel-v2"));
+  assert.ok(sw.includes("asesmen-klinis-shell-v94-counsel-emotion-v1-"));
+  assert.ok(sw.includes("counsel-intelligence.css?v=20270102-counsel-v2"));
+  assert.ok(sw.includes("counsel-intelligence.js?v=20270102-counsel-v2"));
+});

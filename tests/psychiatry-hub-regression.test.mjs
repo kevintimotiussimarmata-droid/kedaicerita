@@ -42,7 +42,7 @@ test("psychiatry hub is linked from the app and included in the PWA shell", () =
   assert.match(index, /psych-tools-workflow-htp-v3\.js\?v=20270102-psychiatry-hub-v2/);
   assert.match(serviceWorker, /psychiatry-laboratory\.html/);
   assert.match(serviceWorker, /psychiatry-laboratory\.css\?v=20270102-psychiatry-hub-v2/);
-  assert.match(serviceWorker, /asesmen-klinis-shell-v93-psychiatry-hub-v1-/);
+  assert.match(serviceWorker, /asesmen-klinis-shell-v94-counsel-emotion-v1-/);
 });
 
 test("six psychiatry engines are rendered with distinct scope and explicit implementation status", () => {
@@ -134,7 +134,7 @@ test("clinical knowledge directory includes WHO, Indonesian, literature, and med
 test("psychiatry engine links are safe and the PWA cache includes the new module", () => {
   assert.match(engines, /noopener noreferrer/);
   assert.match(serviceWorker, /psychiatry-engines\.js\?v=20270102-six-engines-v4/);
-  assert.match(serviceWorker, /asesmen-klinis-shell-v93-psychiatry-hub-v1-/);
+  assert.match(serviceWorker, /asesmen-klinis-shell-v94-counsel-emotion-v1-/);
 });
 
 test("searchable clinical knowledge directory renders each source ID only once", () => {
