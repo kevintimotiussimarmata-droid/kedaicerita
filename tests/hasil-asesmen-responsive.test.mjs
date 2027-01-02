@@ -22,7 +22,7 @@ test("the redesigned dashboard is loaded by the production page and PWA shell", 
   assert.ok(html.includes('assessment-dashboard-ui-v20261230.js?v=20261230-assessment-dashboard-v3'));
   assert.ok(serviceWorker.includes('/assessment-dashboard-ui-v20261230.js?v=20261230-assessment-dashboard-v3'));
   assert.ok(serviceWorker.includes('/assessment-dashboard-ui-v20261230.css?v=20261230-assessment-dashboard-v3'));
-  assert.ok(serviceWorker.includes('asesmen-klinis-shell-v96-counsel-formulation-v1-'));
+  assert.ok(serviceWorker.includes('asesmen-klinis-shell-v97-k2-research-v1-'));
   assert.ok(dashboardJs.includes('function mount()'));
   assert.ok(dashboardJs.includes('window.renderClinicianReport = wrapped'));
   assert.ok(dashboardJs.includes('Dashboard Hasil Asesmen'));
