@@ -14,13 +14,19 @@ test("psychiatry hub is verified as its own page instead of being required in th
 });
 
 test("production smoke verifies the complete instrument registry is represented in the psychiatry catalog", () => {
-  assert.match(workflow, /psychiatry-engines\.js\?v=20270102-six-engines-v3/);
+  assert.match(workflow, /psychiatry-engines\.js\?v=20270102-six-engines-v4/);
   assert.match(workflow, /POLA-ASUH/);
   assert.match(workflow, /KONDISI-TERKINI-25/);
 });
 
+test("production smoke requires authenticated WHO ICD lookup", () => {
+  assert.match(workflow, /api\\/psychiatry\\/icd\\/search/);
+  assert.match(workflow, /icd_auth_status/);
+  assert.match(workflow, /whoIcdSearch/);
+});
+
 test("production smoke verifies the versioned psychiatry knowledge directory", () => {
-  assert.match(workflow, /psychiatry-engines\.js\?v=20270102-six-engines-v3/);
+  assert.match(workflow, /psychiatry-engines\.js\?v=20270102-six-engines-v4/);
   assert.match(workflow, /WHO-MHGAP-3-2023/);
   assert.match(workflow, /knowledgeSources/);
 });
