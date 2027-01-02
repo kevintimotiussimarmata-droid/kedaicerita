@@ -203,7 +203,7 @@
     const cognitiveLabEntry = element("a", "ptw-card ptw-primary");
     cognitiveLabEntry.id = "psych-tools-cognitive-lab-entry";
     cognitiveLabEntry.href = "cognitive-lab.html";
-    cognitiveLabEntry.dataset.cognitiveLabEntry = "true";
+    cognitiveLabEntry.setAttribute("data-cognitive-lab-entry", "true");
     cognitiveLabEntry.setAttribute("aria-label", "Buka Cognitive Lab, lima tugas performa kognitif eksploratif");
     cognitiveLabEntry.style.textDecoration = "none";
     cognitiveLabEntry.append(
@@ -214,7 +214,7 @@
     const visualLabEntry = element("a", "ptw-card");
     visualLabEntry.id = "psych-tools-visual-stimulus-lab-entry";
     visualLabEntry.href = "visual-stimulus-lab.html";
-    visualLabEntry.dataset.visualStimulusLabEntry = "true";
+    visualLabEntry.setAttribute("data-visual-stimulus-lab-entry", "true");
     visualLabEntry.setAttribute("aria-label", "Buka Laboratorium Stimulus Visual dalam Bahasa Indonesia");
     visualLabEntry.style.textDecoration = "none";
     visualLabEntry.append(
