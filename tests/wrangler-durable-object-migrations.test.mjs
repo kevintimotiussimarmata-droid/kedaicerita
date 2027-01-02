@@ -25,3 +25,17 @@ test("drawing photo uploads in Worker previews use a separate empty R2 bucket", 
   assert.doesNotMatch(previewBinding, /bucket_name = "kedaicerita-sesi-menggambar"/,
     "Preview must never bind the production client-photo bucket");
 });
+
+test("production Worker bindings stay within the Cloudflare Free plan variable limit", async () => {
+  const config = await readFile(new URL("../wrangler.toml", import.meta.url), "utf8");
+  const varsStart = config.indexOf("[vars]");
+  const varsEnd = config.indexOf("\n[triggers]", varsStart);
+  assert.ok(varsStart >= 0 && varsEnd > varsStart, "production [vars] section must be present");
+  const productionVars = config.slice(varsStart, varsEnd);
+  const names = [...productionVars.matchAll(/^([A-Z][A-Z0-9_]*)\s*=/gm)].map((match) => match[1]);
+  assert.ok(names.length <= 56,
+    `production text variables (${names.length}) plus the eight provisioned Worker secrets must not exceed Cloudflare Free's 64-variable limit`);
+  assert.ok(!names.includes("AI_ASSISTANT_COMPAT_MODEL"),
+    "unused empty compatibility model binding must not consume a production variable slot");
+  assert.ok(names.includes("APP_VERSION"), "release version binding must remain available");
+});
