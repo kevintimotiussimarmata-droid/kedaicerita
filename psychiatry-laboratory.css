@@ -65,3 +65,15 @@ footer p{margin:5px 0}
 .diagnostic-review-field textarea{width:100%;min-height:78px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);font:inherit;resize:vertical}
 .diagnostic-review-field textarea:focus-visible{outline:3px solid rgba(91,63,160,.22);outline-offset:2px;border-color:#5b3fa0}
 .diagnostic-review-footer{margin-top:10px;color:var(--muted);font-size:.78rem}
+
+.medication-reference-directory{margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
+.medication-reference-directory h4{margin:0 0 8px;color:#30245f;font-size:.95rem}
+.medication-reference-directory>p{color:var(--muted);font-size:.82rem}
+.medication-reference-search-label{display:grid;gap:6px;margin:12px 0;color:var(--ink);font-size:.82rem;font-weight:700}
+.medication-reference-search{width:100%;min-height:42px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);font:inherit}
+.medication-reference-results{display:grid;gap:9px;margin-top:10px}
+.medication-reference-item{padding:12px;border:1px solid var(--line);border-radius:12px;background:#fbfcff}
+.medication-reference-item h5{margin:0 0 4px;color:#30245f;font-size:.9rem}
+.medication-reference-item p,.medication-reference-item small{display:block;margin:4px 0;color:var(--muted);font-size:.78rem}
+.medication-reference-item a{display:inline-flex;margin-top:7px;color:var(--violet);font-size:.82rem;font-weight:750}
+.medication-reference-safety{margin-top:10px;padding:10px 12px;border-left:3px solid #b7791f;border-radius:7px;background:#fff8e8;color:#624513;font-size:.8rem}
