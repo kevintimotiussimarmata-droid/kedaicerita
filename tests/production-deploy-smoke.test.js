@@ -29,6 +29,10 @@ test("production smoke verifies KedaiCerita split-screen login, clean workspace,
   assert.ok(workflow.includes("asesmen-klinis-shell-v92-assessment-dashboard-v2-"));
   assert.ok(workflow.includes("counselor-login-glass.css?v=20261227-kedaicerita-v1"));
   assert.ok(workflow.includes("Ruang tenang untuk bercerita dan menjaga dirimu."));
+  assert.ok(workflow.includes('"$base/cognitive-lab.html"'));
+  assert.ok(workflow.includes('cognitive-lab.js?v=20270102-cognitive-lab-v1'));
+  assert.ok(workflow.includes('cognitive-lab.css?v=20270102-cognitive-lab-v1'));
+  assert.ok(workflow.includes('data-cognitive-lab-entry'));
 });
 
 test("production smoke verifies optional HIV archive and integrated PDF assets", () => {
