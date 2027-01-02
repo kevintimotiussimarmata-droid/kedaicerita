@@ -1038,6 +1038,16 @@
       "scope": "plugin",
       "loadCondition": "on_demand",
       "version": "0.7.0"
+    },
+    {
+      "id": "plugin-skill-31",
+      "name": "psychiatry-clinical-analysis",
+      "path": ".ai/skills/psychiatry-clinical-analysis/SKILL.md",
+      "purpose": "Evidence-based psychiatric analysis implementation guidance using approved DSM/ICD and clinical references",
+      "priority": 98,
+      "scope": "plugin",
+      "loadCondition": "on-psychiatry-analysis",
+      "version": "0.7.0"
     }
   ]
 }
