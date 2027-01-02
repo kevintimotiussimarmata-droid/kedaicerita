@@ -121,6 +121,15 @@ jobs:
           node --test tests/hasil-asesmen-responsive.test.mjs
           node --check psychiatry-engines.js
           node --test tests/psychiatry-hub-regression.test.mjs
+          test -f counsel-intelligence.html
+          test -f counsel-intelligence.css
+          test -f counsel-intelligence.js
+          test -f counsel-intelligence-entry.js
+          grep -q 'counsel-intelligence-entry.js?v=20270102-counsel-v1' index.html
+          grep -q 'counsel-intelligence.html' sw-v11.js
+          node --check counsel-intelligence.js
+          node --check counsel-intelligence-entry.js
+          node --test tests/counsel-intelligence.test.mjs
           grep -q "versionName '1.50.0'" android/app/build.gradle
           grep -q "versionCode 31" android/app/build.gradle
           grep -q 'ANDROID_VERSION_CODE = "31"' wrangler.toml

@@ -1,5 +1,9 @@
 # KedaiCerita — Asesmen Klinis & Dukungan Intervensi (25 Sesi Bertahap)\n\nVersi rilis aplikasi saat ini: **1.50.0** (web/PWA dan aplikasi Android dengan ruang klien native).  
 
+## Counsel Intelligence (MVP)
+
+Modul baru mengintegrasikan katalog 14 framework psikologis, pemilih pendekatan edukatif berbasis tema/tujuan, dan lembar refleksi lokal. MVP tidak mengirim atau menyimpan isian, tidak memanggil AI, dan tidak menetapkan diagnosis. Formulasi kasus, rencana intervensi, monitoring, serta dokumentasi masih berstatus roadmap.
+
 ## Cognitive Lab (1.48.0)
 
 Cognitive Lab is a separate performance-task module accessible from **Alat Tes Psikologi**. V1 includes Stroop Color-Word, Go/No-Go, Reaction Time, a short AX-CPT task, and Digit Span Performance. It is intentionally separate from the Sesi 16 cognitive self-report catalogue and does not change its items or scoring.
