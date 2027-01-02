@@ -7,13 +7,18 @@ const deployWorkflow = fs.readFileSync(".github/workflows/deploy-cloudflare.yml"
 
 
 test("psychiatry hub is verified as its own page instead of being required in the main app shell", () => {
-  assert.match(workflow, /page_assets=\('psych-tools-workflow-htp-v3\.js\?v=20270102-psychiatry-hub-v1'/);
+  assert.match(workflow, /page_assets=\('psych-tools-workflow-htp-v3\.js\?v=20270102-psychiatry-hub-v2'/);
   assert.doesNotMatch(workflow.match(/page_assets=\([^\n]+\)/)?.[0] || "", /psychiatry-laboratory\.html|psychiatry-laboratory\.css/);
   assert.match(workflow, /curl --fail --silent --show-error --location --retry 5 --retry-all-errors --retry-delay 2 "\$base\/psychiatry-laboratory\.html"/);
-  assert.match(workflow, /curl --fail --silent --show-error --location --retry 5 --retry-all-errors --retry-delay 2 "\$base\/psychiatry-laboratory\.css\?v=20270102-psychiatry-hub-v1"/);
+  assert.match(workflow, /curl --fail --silent --show-error --location --retry 5 --retry-all-errors --retry-delay 2 "\$base\/psychiatry-laboratory\.css\?v=20270102-psychiatry-hub-v2"/);
 });
 
-test("production smoke test waits for the new Worker API release on both custom domains", () => {
+test("production smoke verifies the versioned psychiatry knowledge directory", () => {
+  assert.match(workflow, /psychiatry-engines\.js\?v=20270102-six-engines-v2/);
+  assert.match(workflow, /WHO-MHGAP-3-2023/);
+  assert.match(workflow, /knowledgeSources/);
+});
+\ntest("production smoke test waits for the new Worker API release on both custom domains", () => {
   assert.match(workflow, /wait_for_api_release\(\)/);
   assert.match(workflow, /wait_for_page_content\(\)/);
   assert.doesNotMatch(workflow, /expected_build_id/);
@@ -49,7 +54,7 @@ test("production smoke verifies KedaiCerita split-screen login, clean workspace,
   assert.ok(workflow.includes("grid-template-columns:minmax(0,1fr) minmax(0,1fr)"));
   assert.ok(workflow.includes("clinical-workspace-clean.css?v=20261216-clean-shell-v1"));
   assert.ok(workflow.includes('<button id="btn-cancel-pin"'));
-  assert.ok(workflow.includes("asesmen-klinis-shell-v93-psychiatry-hub-v1-"));
+  assert.ok(workflow.includes("asesmen-klinis-shell-v94-psychiatry-knowledge-base-v2-"));
   assert.ok(workflow.includes("visual-stimulus-lab.js?v=20270102-visual-experiment-designer-v1"));
   assert.ok(workflow.includes("counselor-login-glass.css?v=20261227-kedaicerita-v1"));
   assert.ok(workflow.includes("Ruang tenang untuk bercerita dan menjaga dirimu."));
