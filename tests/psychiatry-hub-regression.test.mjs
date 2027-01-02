@@ -7,6 +7,7 @@ const css = await readFile(new URL("../psychiatry-laboratory.css", import.meta.u
 const workflow = await readFile(new URL("../psych-tools-workflow-htp-v3.js", import.meta.url), "utf8");
 const index = await readFile(new URL("../index.html", import.meta.url), "utf8");
 const serviceWorker = await readFile(new URL("../sw-v11.js", import.meta.url), "utf8");
+const engines = await readFile(new URL("../psychiatry-engines.js", import.meta.url), "utf8");
 
 test("psychiatry hub exposes separate Kedai and Klinik sections with working navigation", () => {
   assert.match(html, /id="kedai-psikiatri"/);
@@ -39,5 +40,22 @@ test("psychiatry hub is linked from the app and included in the PWA shell", () =
   assert.match(index, /psych-tools-workflow-htp-v3\.js\?v=20270102-psychiatry-hub-v1/);
   assert.match(serviceWorker, /psychiatry-laboratory\.html/);
   assert.match(serviceWorker, /psychiatry-laboratory\.css\?v=20270102-psychiatry-hub-v1/);
+  assert.match(serviceWorker, /asesmen-klinis-shell-v93-psychiatry-hub-v1-/);
+});
+
+test("six psychiatry engines are rendered with distinct scope and explicit implementation status", () => {
+  for (const id of ["assessment", "diagnostic", "medication", "knowledge", "patient-management", "ai-assistant"]) {
+    assert.match(engines, new RegExp('id: "' + id + '"'));
+  }
+  assert.match(html, /data-psychiatry-engines/);
+  assert.match(html, /psychiatry-engines\.js\?v=20270102-six-engines-v1/);
+  assert.match(engines, /Status: /);
+  assert.match(engines, /DSM-5-TR hanya melalui akses berlisensi/);
+  assert.match(engines, /AI tidak boleh menetapkan diagnosis atau kode final/);
+});
+
+test("psychiatry engine links are safe and the PWA cache includes the new module", () => {
+  assert.match(engines, /noopener noreferrer/);
+  assert.match(serviceWorker, /psychiatry-engines\.js\?v=20270102-six-engines-v1/);
   assert.match(serviceWorker, /asesmen-klinis-shell-v93-psychiatry-hub-v1-/);
 });

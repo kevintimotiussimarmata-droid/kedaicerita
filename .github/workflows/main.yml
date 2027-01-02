@@ -119,6 +119,7 @@ jobs:
           grep -Fq 'const QUESTIONNAIRE_SESSION_POLICY' app-v20261210.js
           grep -q 'asesmen-klinis-shell-v93-psychiatry-hub-v1-' sw-v11.js
           node --test tests/hasil-asesmen-responsive.test.mjs
+          node --check psychiatry-engines.js
           node --test tests/psychiatry-hub-regression.test.mjs
           grep -q "versionName '1.50.0'" android/app/build.gradle
           grep -q "versionCode 31" android/app/build.gradle
