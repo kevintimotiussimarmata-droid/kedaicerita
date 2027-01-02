@@ -7,7 +7,7 @@ export function createHivPsychosocialApi(deps) {
 
   const K1_SAFETY_PROTOCOL_VERSION = "k1-human-follow-up-2026-12-v1";
   const K1_CONSENT_VERSION = "hiv-psychosocial-consent-2026-12-k1-v3";
-  const K2_CONSENT_VERSION = "hiv-psychosocial-consent-2026-12-v2";
+  const K2_CONSENT_VERSION = "hiv-psychosocial-consent-2027-01-k2-integrated-v1";
   const K3_CONSENT_VERSION = "hiv-psychosocial-consent-2026-12-k3-v1";
 
   const K1_SINGLE = {
@@ -106,11 +106,10 @@ export function createHivPsychosocialApi(deps) {
       if(own("q08")&&raw.q08==="tidak_aktif"&&own("q09")&&raw.q09!=="tidak_berlaku")
         return {ok:false,message:"Jika q08 menyatakan tidak aktif secara seksual, q09 harus bernilai tidak berlaku."};
     }else if(instrument==="K2"){
-      if(Object.keys(raw).some(key=>!/^k2_(0[1-9]|1[0-9]|2[0-4])$/.test(key)))return {ok:false,message:"Ada butir yang tidak termasuk Kuesioner 2."};
-      for(const [key,value]of Object.entries(raw)){
-        if(!Number.isInteger(value)||value<1||value>4)return {ok:false,message:"Nilai "+key+" harus 1 sampai 4."};
-        clean[key]=value;
-      }
+      const sexualChoices={k3_01:["heteroseksual","Gay/lesbian","Biseksual","Panseksual","Aseksual","Masih mengeksplorasi","Identitas lain","Tidak ingin menjawab"],k3_02:["Ya","Tidak","Tidak ingin menjawab"],k3_03:["Di bawah 15 tahun","15–17 tahun","18–20 tahun","21 tahun atau lebih","Tidak ingin menjawab","Tidak berlaku"],k3_04:["Hubungan cinta/kasih sayang","Rasa ingin tahu","Keinginan pribadi","Pengaruh/tekanan orang lain","Paksaan atau tanpa persetujuan","Lainnya","Tidak ingin menjawab","Tidak berlaku"],k3_05:["Ya, atas keinginan sendiri","Saya merasa tertekan atau sulit menolak","Tidak, terjadi paksaan/tanpa persetujuan","Tidak yakin","Tidak ingin menjawab","Tidak berlaku"],k3_06:["Sangat siap","Cukup siap","Kurang siap","Tidak siap","Tidak ingin menjawab","Tidak berlaku"],k3_07:["Tidak pernah","1 kali","2–3 kali","1 kali per minggu atau lebih","Tidak ingin menjawab"],k3_08:["Tidak pernah","1 kali","2–3 kali","1 kali per minggu atau lebih","Tidak ingin menjawab"],k3_09:["0","1","2–3","4 atau lebih","Tidak ingin menjawab"],k3_10:["Selalu","Sering","Kadang-kadang","Tidak pernah","Tidak aktif secara seksual","Tidak ingin menjawab"],k3_11:["Ya, memahami","Pernah mendengar tetapi belum memahami","Belum pernah","Tidak ingin menjawab"],k3_12:["Sedang menggunakan sesuai arahan tenaga kesehatan","Pernah menggunakan","Belum pernah","Tidak tahu/tidak yakin","Tidak ingin menjawab"],k3_13:["Ya, memahami","Pernah mendengar tetapi belum memahami","Belum pernah","Tidak ingin menjawab"],k3_14:["Pernah atas arahan tenaga kesehatan","Pernah tanpa konsultasi tenaga kesehatan","Belum pernah","Tidak tahu/tidak yakin","Tidak ingin menjawab"],k3_15:["Tidak","Ya, sudah mendapat pengobatan","Ya, belum mendapat pengobatan/tindak lanjut","Tidak tahu","Tidak ingin menjawab"],k3_16:["Tidak pernah","Pernah sekali","Beberapa kali","Sering","Tidak ingin menjawab"],k3_17:["Ya, mudah diakses","Ada tetapi sulit diakses","Tidak ada","Belum tahu","Tidak ingin menjawab"],k3_18:["Informasi HIV/IMS dan pencegahan","Konsultasi PrEP/Doxy-PEP","Tes HIV/IMS","Konseling psikologis/psikososial","Dukungan terkait pengalaman tanpa persetujuan","Belum membutuhkan","Tidak ingin menjawab"]};
+      if(Object.keys(raw).some(key=>!/^k2_(0[1-9]|1[0-9]|2[0-4])$/.test(key)&&!/^k3_(0[1-9]|1[0-8])$/.test(key)))return {ok:false,message:"Ada butir yang tidak termasuk asesmen terpadu."};
+      for(const [key,value] of Object.entries(raw)){if(key.startsWith("k2_")){if(!Number.isInteger(value)||value<1||value>4)return {ok:false,message:"Nilai "+key+" harus 1 sampai 4."};clean[key]=value;}else{if(!sexualChoices[key]||typeof value!=="string"||!sexualChoices[key].includes(value))return {ok:false,message:"Pilihan jawaban "+key+" tidak valid."};clean[key]=value;}}
+      if(raw.k3_02==="Tidak")for(const key of ["k3_03","k3_04","k3_05","k3_06"])if(raw[key]&&raw[key]!=="Tidak berlaku")return {ok:false,message:"Butir pengalaman pertama hanya berlaku bila responden pernah memiliki pengalaman seksual."};
     }else if(instrument==="K3"){
       const choices={
         k3_01:["heteroseksual","Gay/lesbian","Biseksual","Panseksual","Aseksual","Masih mengeksplorasi","Identitas lain","Tidak ingin menjawab"],
@@ -159,10 +158,8 @@ export function createHivPsychosocialApi(deps) {
     }
     if(instrument==="K2"){
       const missing=[];
-      for(let n=1;n<=24;n++){
-        const key="k2_"+String(n).padStart(2,"0");
-        if(!own(key))missing.push(key);
-      }
+      for(let n=1;n<=24;n++){const key="k2_"+String(n).padStart(2,"0");if(!own(key))missing.push(key);}
+      for(let n=1;n<=18;n++){const key="k3_"+String(n).padStart(2,"0");if(!own(key))missing.push(key);}
       return missing;
     }
     return ["instrumen"];
@@ -189,7 +186,10 @@ export function createHivPsychosocialApi(deps) {
       });
       const answeredCount=Object.keys(a).length,totalReady=dimensions.every(d=>d.score!==null);
       const total=totalReady?dimensions.reduce((sum,d)=>sum+d.score,0):null;
-      return {instrument:"K2",title:"Pengetahuan HIV, Literasi ARV, Stigma Sosial, & Sikap terhadap Komunitas LGBTQ+",answeredCount,totalItems:24,complete:answeredCount===24&&totalReady,dimensions,total:{score:total,max:96,display:total===null?"Belum lengkap":total+" / 96",category:total===null?"Belum lengkap":total>=73?"Tinggi (Literasi Baik & Stigma Rendah)":total>=49?"Sedang":"Rendah (Stigma Tinggi)"},flags:[]};
+      const descriptive=Object.keys(a).filter(key=>/^k3_(0[1-9]|1[0-8])$/.test(key)).length;
+      dimensions.push({id:"sexual-health",label:"Kesehatan seksual & psikososial (deskriptif)",score:null,max:null,display:descriptive+"/18 butir terisi",category:"Deskriptif; bukan diagnosis atau klasifikasi risiko."});
+      const flags=a.k3_05==="Tidak, terjadi paksaan/tanpa persetujuan"?[{id:"consent_followup",severity:"HIGH",title:"Pengalaman seksual tanpa persetujuan dilaporkan",message:"Tawarkan dukungan trauma-informed tanpa meminta detail yang tidak diperlukan."}]:[];
+      return {instrument:"K2",title:"Asesmen Terpadu HIV, Kesehatan Seksual & Psikososial",answeredCount,totalItems:42,complete:answeredCount===42&&totalReady&&descriptive===18,dimensions,total:{score:total,max:96,display:total===null?"Belum lengkap":total+" / 96",category:total===null?"Belum lengkap":total>=73?"Tinggi (Literasi Baik & Stigma Rendah)":total>=49?"Sedang":"Rendah (Stigma Tinggi)"},flags};
     }
     const arvMap={rutin:3,tidak_teratur:2,putus_obat:0,belum_mulai:1},missedMap={"0":3,"1_2":2,"3_5":1,lebih_5:0},vlMap={tersupresi:3,terdeteksi:1,lebih_1_tahun:1,belum_pernah:0};
     const arvReady=has("q04")&&has("q05")&&has("q07"),arv=arvReady?arvMap[a.q04]+missedMap[a.q05]+vlMap[a.q07]:null;
@@ -260,10 +260,12 @@ export function createHivPsychosocialApi(deps) {
       const guidance={knowledge:"Perkuat edukasi jalur penularan dan pencegahan HIV/IMS serta koreksi miskonsepsi.",arv:"Berikan edukasi terapi ARV, pengobatan berkelanjutan, dan prinsip U=U.",stigma:"Gunakan edukasi anti-stigma berbasis hak dan jelaskan bahwa HIV tidak menular melalui interaksi sehari-hari.",lgbtq:"Perkuat edukasi penghormatan hak, layanan ramah, dan komunikasi tanpa diskriminasi."};
       const low=s.dimensions.filter(item=>item.score!==null&&item.score<19),recommendations=low.map(item=>item.label+": "+guidance[item.id]);
       if(!recommendations.length)recommendations.push("Pertahankan pemahaman dan sikap yang mendukung serta dorong lingkungan sosial inklusif.");
-      recommendations.push("Rekomendasi bersifat edukatif untuk kelompok/masyarakat, bukan intervensi klinis atau diagnosis individual.");
-      out.formulasiKasus="Ringkasan profil literasi dan sikap masyarakat, bukan formulasi klinis individual.\n"+summary+"\n\nSkor tidak digunakan untuk memberi label moral, identitas, atau diagnosis pada responden.";
+      if(s.flags.some(flag=>flag.id==="consent_followup"))recommendations.push("Tawarkan dukungan trauma-informed terkait pengalaman tanpa persetujuan. Jangan meminta detail yang tidak diperlukan; klarifikasi keselamatan dan pilihan klien secara langsung serta rahasia.");
+      recommendations.push("Rekomendasi bersifat edukatif dan bukan diagnosis individual.");
+      const sexualSummary=Object.keys(a).filter(key=>/^k3_(0[1-9]|1[0-8])$/.test(key)).sort().map(key=>key+": "+String(a[key]));
+      out.formulasiKasus="Ringkasan profil literasi dan sikap serta data deskriptif kesehatan seksual/psikososial, bukan formulasi klinis individual.\n"+summary+"\n\nBagian deskriptif tanpa skor:\n"+sexualSummary.join("\n")+"\n\nJangan menyimpulkan orientasi, perilaku, persetujuan, atau kondisi klinis di luar jawaban responden.";
       out.rencanaTindakLanjut=recommendations.map((item,index)=>(index+1)+". "+item).join("\n\n");
-      out.observasiSOAP=["S — SUBJEKTIF\nRespons pengetahuan dan sikap berdasarkan 24 butir. Jawaban terisi "+s.answeredCount+"/24.","O — OBJEKTIF\nKuesioner tidak merekam observasi perilaku atau wawancara. Tambahkan hanya data observasi langsung bila memang dilakukan.","A — ANALISIS DESKRIPTIF\n"+summary+"\nSkor menunjukkan pola jawaban pada instrumen ini, bukan karakteristik tetap, diagnosis, atau ukuran identitas responden.","P — RENCANA EDUKASI\n"+recommendations.join(" ")+" Catat materi, tanggal edukasi, dan evaluasi pemahaman berikutnya."].join("\n\n");
+      out.observasiSOAP=["S — SUBJEKTIF\nRespons pengetahuan/sikap 24 butir dan 18 butir deskriptif kesehatan seksual/psikososial. Jawaban terisi "+s.answeredCount+"/42.","O — OBJEKTIF\nKuesioner tidak merekam observasi perilaku atau wawancara. Tambahkan hanya data observasi langsung bila memang dilakukan.","A — ANALISIS DESKRIPTIF\n"+summary+"\nSkor menunjukkan pola jawaban pada instrumen ini, bukan karakteristik tetap, diagnosis, atau ukuran identitas responden.","P — RENCANA EDUKASI\n"+recommendations.join(" ")+" Catat materi, tanggal edukasi, dan evaluasi pemahaman berikutnya."].join("\n\n");
     }else{
       const labels=Object.keys(a).filter(key=>/^k3_(0[1-9]|1[0-8])$/.test(key)).sort().map(key=>key+": "+String(a[key]));
       out.formulasiKasus="Ringkasan deskriptif jawaban kesehatan seksual dan psikososial. Tidak menyimpulkan orientasi, tingkat risiko, diagnosis, atau pengalaman traumatis di luar jawaban responden.";
@@ -284,7 +286,7 @@ export function createHivPsychosocialApi(deps) {
     const parsed=await readJson(request,8192);
     if(parsed.error)return jsonResponse({ok:false,message:parsed.error},400);
     const clientId=String(parsed.body?.clientId||"").trim(),instrument=String(parsed.body?.instrument||"").trim();
-    if(!validClientId(clientId)||!["K1","K2","K3"].includes(instrument))return jsonResponse({ok:false,message:"ID klien atau jenis kuesioner tidak valid."},400);
+    if(!validClientId(clientId)||!["K1","K2"].includes(instrument))return jsonResponse({ok:false,message:"ID klien atau jenis kuesioner untuk tautan baru tidak valid."},400);
     if(instrument==="K1"&&(
       parsed.body?.safetyProtocolAccepted!==true||
       parsed.body?.safetyProtocolVersion!=="k1-human-follow-up-2026-12-v1"
@@ -374,7 +376,7 @@ export function createHivPsychosocialApi(deps) {
     let existing=null;
     try{existing=JSON.parse(await env.ASESMEN_KV.get(key)||"null");}catch(_){return jsonResponse({ok:false,message:"Draf sebelumnya tidak dapat dibaca."},500);}
     if(existing&&existing.status==="completed")return jsonResponse({ok:false,locked:true,message:"Jawaban telah dikirim dan dikunci. Hubungi konselor untuk koreksi."},409);
-    const questionTotal=instrument==="K1"?21:instrument==="K2"?24:instrument==="K3"?18:0;
+    const questionTotal=instrument==="K1"?21:instrument==="K2"?42:instrument==="K3"?18:0;
     const requestedQuestionIndex=body.currentQuestionIndex===undefined?body.currentStep:body.currentQuestionIndex;
     const currentQuestionIndex=requestedQuestionIndex===undefined
       ?(Number.isInteger(existing&&existing.currentQuestionIndex)?existing.currentQuestionIndex:0)

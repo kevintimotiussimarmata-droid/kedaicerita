@@ -6,7 +6,7 @@
   const instrument = String(params.get("instrument") || "").trim();
   const code = String(params.get("code") || "").trim();
   const K1_CONSENT_VERSION="hiv-psychosocial-consent-2026-12-k1-v3";
-  const K2_CONSENT_VERSION="hiv-psychosocial-consent-2026-12-v2";
+  const K2_CONSENT_VERSION="hiv-psychosocial-consent-2027-01-k2-integrated-v1";
   const K3_CONSENT_VERSION="hiv-psychosocial-consent-2026-12-k3-v1";
   const definition = window.HivPsychosocial && window.HivPsychosocial.DEFINITIONS[instrument];
   let accessToken = "";
@@ -85,7 +85,7 @@
       if(value==="tidak_aktif")answers.q09="tidak_berlaku";
       else if(answers.q09==="tidak_berlaku")delete answers.q09;
     }
-    if(instrument==="K3"&&question.id==="k3_02"){
+    if((instrument==="K3"||instrument==="K2")&&question.id==="k3_02"){
       ["k3_03","k3_04","k3_05","k3_06"].forEach(key=>{
         if(value==="Tidak")answers[key]="Tidak berlaku";
         else if(answers[key]==="Tidak berlaku")delete answers[key];
@@ -202,7 +202,7 @@
   }
   async function begin() {
     if(!$("accept-consent").checked){setStatus("consent-status","Persetujuan perlu dicentang sebelum melanjutkan.","error");return;}
-    consent={accepted:true,version:instrument==="K1"?K1_CONSENT_VERSION:instrument==="K2"?K2_CONSENT_VERSION:K3_CONSENT_VERSION,acceptedAt:new Date().toISOString()};
+    consent={accepted:true,version:instrument==="K1"?K1_CONSENT_VERSION:instrument==="K3"?K3_CONSENT_VERSION:K2_CONSENT_VERSION,acceptedAt:new Date().toISOString()};
     showPanel("quiz-panel");renderCurrentQuestion();
   }
   async function next() {
@@ -247,7 +247,7 @@
       $("done-copy").textContent="Jawaban diterima. Jumlah pertanyaan terisi: "+result.answeredCount+" dari "+result.totalItems+". Hasil akan ditinjau pemeriksa.";
       $("safety-guidance").hidden=!(result.safetyPriority===true);
       $("k2-psychoeducation").hidden=instrument!=="K2";
-      $("k3-psychoeducation").hidden=instrument!=="K3";
+      $("k3-psychoeducation").hidden=instrument!=="K2"&&instrument!=="K3";
       showPanel("done-panel");
     }catch(error){setStatus("quiz-status",error.message||"Jawaban belum berhasil dikirim.","error");}
   }
@@ -255,8 +255,8 @@
     document.title=definition.title+" — Asesmen Klinis";
     $("page-title").textContent=definition.title;
     $("page-subtitle").textContent=definition.description;
-    $("instrument-pill").textContent="Kuesioner independen • "+(instrument==="K1"?"21 item":instrument==="K2"?"24 butir":"18 butir");
-    $("consent-description").textContent="Anda akan mengisi "+definition.title+". Jawaban tidak anonim: seluruh jawaban akan disimpan bersama ID Klien pada tautan ini dan dapat ditinjau konselor yang berwenang. Kuesioner ini merupakan alat pengumpulan informasi internal yang belum tervalidasi sebagai alat diagnosis atau norma populasi; skor bukan diagnosis dan harus ditinjau manusia. "+(instrument==="K1"?"K1 memuat informasi sensitif tentang status/kondisi HIV, perawatan, pengalaman seksual, emosi, dan pikiran menyakiti diri. Respons q19e positif akan menjadi sinyal prioritas kepada konselor, tetapi notifikasi tidak menggantikan tindak lanjut langsung. Jika Anda tidak nyaman menjawab, hentikan dan hubungi konselor.":instrument==="K2"?"K2 memuat pendapat tentang HIV, ODHIV, ARV, dan komunitas LGBTQ+; jawaban tetap terhubung dengan ID Klien, bukan anonim.":"K3 memuat data sangat sensitif mengenai orientasi dan pengalaman seksual, pencegahan HIV/IMS, dan pengalaman tanpa persetujuan. Anda dapat memilih Tidak ingin menjawab. Bila ada pengalaman paksaan, Anda tidak perlu menceritakan detail; konselor dapat menawarkan dukungan sesuai pilihan Anda. Jawaban terhubung dengan ID Klien dan bukan anonim.")+" Jawaban tersimpan sebagai draf saat Anda melanjutkan ke pertanyaan berikutnya. Seluruh butir perlu lengkap sebelum jawaban dapat dikirim.";
+    $("instrument-pill").textContent="Asesmen • "+(instrument==="K1"?"21 item":instrument==="K2"?"42 butir":"18 butir");
+    $("consent-description").textContent="Anda akan mengisi "+definition.title+". Jawaban tidak anonim: seluruh jawaban akan disimpan bersama ID Klien pada tautan ini dan dapat ditinjau konselor yang berwenang. Kuesioner ini merupakan alat pengumpulan informasi internal yang belum tervalidasi sebagai alat diagnosis atau norma populasi; skor bukan diagnosis dan harus ditinjau manusia. "+(instrument==="K1"?"K1 memuat informasi sensitif tentang status/kondisi HIV, perawatan, pengalaman seksual, emosi, dan pikiran menyakiti diri. Respons q19e positif akan menjadi sinyal prioritas kepada konselor, tetapi notifikasi tidak menggantikan tindak lanjut langsung. Jika Anda tidak nyaman menjawab, hentikan dan hubungi konselor.":instrument==="K2"?"K2 memuat pengetahuan dan sikap HIV/ARV/ODHIV/LGBTQ+ serta data sensitif kesehatan seksual, pencegahan HIV/IMS, dan kebutuhan dukungan. Jawaban terhubung dengan ID Klien, bukan anonim; Anda dapat memilih Tidak ingin menjawab.":"K3 memuat data sangat sensitif mengenai orientasi dan pengalaman seksual, pencegahan HIV/IMS, dan pengalaman tanpa persetujuan. Anda dapat memilih Tidak ingin menjawab. Bila ada pengalaman paksaan, Anda tidak perlu menceritakan detail; konselor dapat menawarkan dukungan sesuai pilihan Anda. Jawaban terhubung dengan ID Klien dan bukan anonim.")+" Jawaban tersimpan sebagai draf saat Anda melanjutkan ke pertanyaan berikutnya. Seluruh butir perlu lengkap sebelum jawaban dapat dikirim.";
   }
   async function init() {
     if(!definition||!clientId||!/^[A-Za-z0-9_-]{1,100}$/.test(clientId)||!/^[A-Za-z0-9_-]{40,80}$/.test(code)){
@@ -277,7 +277,7 @@
         $("done-copy").textContent="Jawaban sebelumnya telah diterima pada "+(data.submittedAt?new Date(data.submittedAt).toLocaleString("id-ID"):"waktu yang tercatat")+". Tautan ini tidak dapat digunakan untuk mengirim ulang.";
         $("safety-guidance").hidden=!(data.safetyPriority===true);
         $("k2-psychoeducation").hidden=instrument!=="K2";
-        $("k3-psychoeducation").hidden=instrument!=="K3";
+        $("k3-psychoeducation").hidden=instrument!=="K2"&&instrument!=="K3";
         showPanel("done-panel");return;
       }
       if(data.draft){

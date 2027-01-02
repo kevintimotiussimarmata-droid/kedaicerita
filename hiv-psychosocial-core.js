@@ -107,7 +107,7 @@
 
   const DEFINITIONS = {
     K1:{code:"K1",title:"Asesmen Klinis & Psikososial ODHIV",shortTitle:"ODHIV • 21 item",description:"Profil klinis, kepatuhan ARV, proteksi seksual, stigma diri, distres psikologis, dan dukungan sosial.",questions:K1},
-    K2:{code:"K2",title:"Pengetahuan HIV, Literasi ARV, Stigma Sosial, & Sikap terhadap Komunitas LGBTQ+",shortTitle:"Masyarakat • 24 butir",description:"Pengetahuan dasar HIV, literasi pengobatan ARV, stigma sosial terhadap ODHIV, dan sikap terhadap komunitas LGBTQ+.",questions:K2},
+    K2:{code:"K2",title:"Asesmen Terpadu HIV, Kesehatan Seksual & Psikososial",shortTitle:"HIV & Psikososial • 42 butir",description:"24 butir pengetahuan/sikap HIV dan 18 butir deskriptif kesehatan seksual/psikososial; skoring kedua bagian terpisah.",questions:[...K2,...K3]},
     K3:{code:"K3",title:"HIV, Kesehatan Seksual & Psikososial",shortTitle:"HIV & Psikososial • 18 butir",description:"Orientasi dan pengalaman seksual, kesiapan dan aktivitas seksual, perlindungan, PrEP, Doxy-PEP, IMS, stigma, serta kebutuhan dukungan.",questions:K3}
   };
 
@@ -174,7 +174,10 @@
     });
     const totalReady=dimensions.every(d=>d.score!==null);
     const totalScore=totalReady?dimensions.reduce((s,d)=>s+d.score,0):null;
-    return {instrument:"K2",title:DEFINITIONS.K2.title,answeredCount:answered,totalItems:24,complete:answered===24&&totalReady,dimensions,total:{score:totalScore,max:96,display:totalScore===null?"Belum lengkap":totalScore+" / 96",category:totalScore===null?"Belum lengkap":totalScore>=73?"Tinggi (Literasi Baik & Stigma Rendah)":totalScore>=49?"Sedang":"Rendah (Stigma Tinggi)"},flags:[],safetyStatus:"tidak_ada_item_keselamatan_khusus"};
+    const descriptive=K3.filter(q=>hasValue(a[q.id])).length;
+    dimensions.push({id:"sexual-health",label:"Kesehatan seksual & psikososial (deskriptif)",score:null,max:null,display:descriptive+"/18 butir terisi",category:"Deskriptif; bukan diagnosis atau klasifikasi risiko."});
+    const flags=a.k3_05==="Tidak, terjadi paksaan/tanpa persetujuan"?[{id:"consent_followup",severity:"HIGH",title:"Pengalaman seksual tanpa persetujuan dilaporkan",message:"Tawarkan dukungan trauma-informed tanpa meminta detail yang tidak diperlukan."}]:[];
+    return {instrument:"K2",title:DEFINITIONS.K2.title,answeredCount:answered,totalItems:42,complete:answered===42&&totalReady&&descriptive===18,dimensions,total:{score:totalScore,max:96,display:totalScore===null?"Belum lengkap":totalScore+" / 96",category:totalScore===null?"Belum lengkap":totalScore>=73?"Tinggi (Literasi Baik & Stigma Rendah)":totalScore>=49?"Sedang":"Rendah (Stigma Tinggi)"},flags,safetyStatus:"tidak_ada_item_keselamatan_khusus"};
   }
   function score(instrument,answers) {
     if(!DEFINITIONS[instrument])throw new Error("Instrumen HIV/psikososial tidak dikenal.");
@@ -238,7 +241,7 @@
       ].join("\n\n");
     }else if(instrument==="K2"){
       const lowDimensions=s.dimensions.filter(item=>item.score!==null&&item.score<19);
-      section.formulasiKasus="Ringkasan profil literasi dan sikap masyarakat (bukan formulasi klinis individual).\n"+dimensionSummary+"\n\nInterpretasikan pola jawaban dalam konteks pengetahuan dan sikap yang diukur. Skor tidak digunakan untuk memberi label moral, identitas, atau diagnosis pada responden.";
+      section.formulasiKasus="Ringkasan profil literasi dan sikap masyarakat serta data deskriptif kesehatan seksual/psikososial (bukan formulasi klinis individual).\n"+dimensionSummary+"\n\nBagian deskriptif (tanpa skor): "+K3.map(q=>q.text+": "+answerLabel(q.id,a[q.id])).join(" | ")+"\n\nInterpretasikan pola jawaban dalam konteks pengetahuan dan sikap yang diukur. Jangan menyimpulkan orientasi, perilaku, persetujuan, atau kondisi klinis di luar jawaban yang diberikan.";
       const recommendations=[],guidance={
         knowledge:"Perkuat edukasi dasar tentang jalur penularan dan pencegahan HIV/IMS; koreksi miskonsepsi melalui contoh praktis.",
         arv:"Berikan psikoedukasi tentang terapi ARV, manfaat pengobatan berkelanjutan, dan prinsip U=U dengan sumber informasi kesehatan tepercaya.",
@@ -247,10 +250,11 @@
       };
       lowDimensions.forEach(item=>recommendations.push(item.label+": "+guidance[item.id]));
       if(!recommendations.length)recommendations.push("Pertahankan pemahaman dan sikap yang mendukung; bagikan informasi HIV akurat dan dorong lingkungan sosial inklusif.");
-      recommendations.push("Evaluasi perubahan pemahaman setelah psikoedukasi. Rekomendasi bersifat edukatif untuk kelompok/masyarakat, bukan intervensi klinis atau diagnosis individual.");
+      if(s.flags.some(flag=>flag.id==="consent_followup"))recommendations.push("Tawarkan dukungan trauma-informed terkait pengalaman tanpa persetujuan. Jangan meminta detail yang tidak diperlukan; periksa keselamatan dan pilihan klien secara langsung serta rahasia.");
+      recommendations.push("Evaluasi perubahan pemahaman setelah psikoedukasi. Rekomendasi bersifat edukatif, bukan diagnosis individual.");
       section.rencanaTindakLanjut=recommendations.map((item,index)=>(index+1)+". "+item).join("\n\n");
       section.observasiSOAP=[
-        "S — SUBJEKTIF\nRespons pengetahuan dan sikap berdasarkan 24 butir kuesioner. Jawaban terisi "+s.answeredCount+"/24.",
+        "S — SUBJEKTIF\nRespons pengetahuan/sikap 24 butir dan 18 butir deskriptif kesehatan seksual/psikososial. Jawaban terisi "+s.answeredCount+"/42.",
         "O — OBJEKTIF\nKuesioner tidak merekam observasi perilaku atau wawancara. Tambahkan hanya data observasi langsung bila memang dilakukan; jika tidak, tulis “Belum ada observasi langsung”.",
         "A — ANALISIS DESKRIPTIF\n"+dimensionSummary+"\nSkor menunjukkan pola jawaban pada instrumen ini, bukan karakteristik tetap, diagnosis, atau ukuran identitas responden.",
         "P — RENCANA EDUKASI\n"+recommendations.join(" ")+"\n\nCatat materi edukasi, tanggal, dan evaluasi pemahaman berikutnya bila kegiatan dilakukan."
@@ -273,6 +277,6 @@
     return option?option[1]:String(value==null?"—":value);
   }
   global.HivPsychosocial={
-    DEFINITIONS,QUESTIONS:{K1,K2,K3},SCALE4,FREQ,score,buildSections,answeredCount,hasValue,optionLabel
+    DEFINITIONS,QUESTIONS:{K1,K2:[...K2,...K3],K3},SCALE4,FREQ,score,buildSections,answeredCount,hasValue,optionLabel
   };
 })(window);

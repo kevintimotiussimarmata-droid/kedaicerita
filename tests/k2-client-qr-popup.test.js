@@ -8,13 +8,13 @@ const html = readFileSync("index.html", "utf8");
 const sw = readFileSync("sw-v11.js", "utf8");
 const app = readFileSync("app-v20261210.js", "utf8");
 
-test("K1, K2, and K3 links each open the client-specific QR dialog", () => {
-  for (const instrument of ["K1","K2","K3"]) {
+test("K1 and integrated K2 links each open the client-specific QR dialog", () => {
+  for (const instrument of ["K1","K2"]) {
     assert.ok(dashboard.includes('create'+instrument+'.addEventListener("click",()=>issue("'+instrument+'"))'));
   }
   assert.match(dashboard,/showK2QrModal\(clientId,link\.toString\(\),instrument,clientName,clientAge\)/);
   assert.match(dashboard,/backdrop\.id="hiv-k2-qr-modal"/);
-  assert.match(dashboard,/Buat tautan K3/);
+  assert.doesNotMatch(dashboard,/Buat tautan K3/);
 });
 
 test("all questionnaire QR codes label the selected client by ID, name, and age", () => {

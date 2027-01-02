@@ -42,26 +42,29 @@ test("K1 contains 21 questionnaire pages and treats q19a-e as one grouped item",
   assert.equal(core.QUESTIONS.K1[20].id, "q21");
 });
 
-test("K2 contains 24 statements divided into four six-item dimensions", () => {
-  assert.equal(core.QUESTIONS.K2.length, 24);
+test("K2 integrates 24 scored statements and 18 descriptive sexual-health items", () => {
+  assert.equal(core.QUESTIONS.K2.length, 42);
+  assert.equal(core.QUESTIONS.K2.slice(24).length, 18);
+  assert.equal(core.QUESTIONS.K2[24].id, "k3_01");
+  assert.equal(core.QUESTIONS.K2[41].id, "k3_18");
   assert.equal(
-    core.QUESTIONS.K2.filter(item => item.reverse).map(item => item.no).join(","),
+    core.QUESTIONS.K2.slice(0,24).filter(item => item.reverse).map(item => item.no).join(","),
     "2,4,6,8,10,12,14,16,18,20,22,24"
   );
   assert.deepEqual(
-    core.QUESTIONS.K2.filter(item => item.section === "Pengetahuan Dasar HIV").length,
+    core.QUESTIONS.K2.slice(0,24).filter(item => item.section === "Pengetahuan Dasar HIV").length,
     6
   );
   assert.deepEqual(
-    core.QUESTIONS.K2.filter(item => item.section === "Literasi Pengobatan ARV").length,
+    core.QUESTIONS.K2.slice(0,24).filter(item => item.section === "Literasi Pengobatan ARV").length,
     6
   );
   assert.deepEqual(
-    core.QUESTIONS.K2.filter(item => item.section === "Stigma Sosial terhadap ODHIV").length,
+    core.QUESTIONS.K2.slice(0,24).filter(item => item.section === "Stigma Sosial terhadap ODHIV").length,
     6
   );
   assert.deepEqual(
-    core.QUESTIONS.K2.filter(item => item.section === "Sikap terhadap Komunitas LGBTQ+").length,
+    core.QUESTIONS.K2.slice(0,24).filter(item => item.section === "Sikap terhadap Komunitas LGBTQ+").length,
     6
   );
 });
@@ -140,17 +143,19 @@ test("K3 contains 18 sensitive sexual-health items and remains descriptive, not 
 test("K2 reverses every even-numbered item and applies the 24-96 total bands", () => {
   const favorableAnswers = {};
   for (let n = 1; n <= 24; n++) favorableAnswers["k2_" + String(n).padStart(2,"0")] = n % 2 ? 4 : 1;
+  for (let n = 1; n <= 18; n++) favorableAnswers["k3_" + String(n).padStart(2,"0")] = "Tidak ingin menjawab";
   const favorable = core.score("K2", favorableAnswers);
-  assert.equal(favorable.answeredCount, 24);
+  assert.equal(favorable.answeredCount, 42);
   assert.equal(favorable.complete, true);
-  assert.deepEqual(Array.from(favorable.dimensions, d => d.score), [24,24,24,24]);
+  assert.deepEqual(Array.from(favorable.dimensions, d => d.score), [24,24,24,24,null]);
   assert.equal(favorable.total.score, 96);
   assert.match(favorable.total.category, /tinggi/i);
 
   const rawAgree = {};
   for (let n = 1; n <= 24; n++) rawAgree["k2_" + String(n).padStart(2,"0")] = 4;
+  for (let n = 1; n <= 18; n++) rawAgree["k3_" + String(n).padStart(2,"0")] = "Tidak ingin menjawab";
   const reversed = core.score("K2", rawAgree);
-  assert.deepEqual(Array.from(reversed.dimensions, d => d.score), [15,15,15,15]);
+  assert.deepEqual(Array.from(reversed.dimensions, d => d.score), [15,15,15,15,null]);
   assert.equal(reversed.total.score, 60);
   assert.equal(reversed.total.category, "Sedang");
 });
@@ -238,7 +243,7 @@ test("HIV tools mount inside the retained four-card workflow and consent copy is
   assert.match(client,/Jawaban tidak anonim/);
   assert.match(client,/belum tervalidasi/);
   assert.match(client,/Lengkapi setiap butir sebelum mengirim/);
-  assert.match(worker,/hiv-psychosocial-consent-2026-12-v2/);
+  assert.match(worker,/hiv-psychosocial-consent-2027-01-k2-integrated-v1/);
 });
 
 test("HIV questionnaire finish guard sends respondents to the first unanswered item", () => {
@@ -255,7 +260,7 @@ test("K1, K2, and K3 respondent page restores consent and questionnaire UI with 
   const client=fs.readFileSync("hiv-psychosocial-client.js","utf8");
   assert.ok(page.includes('id="consent-panel"'));
   assert.ok(page.includes('id="quiz-panel"'));
-  assert.ok(page.includes("hiv-psychosocial-client.js?v=20261229-k3-v1"));
+  assert.ok(page.includes("hiv-psychosocial-client.js?v=20270102-k2-k3-integrated-v1"));
   assert.ok(worker.includes('instrument !== "K1" && instrument !== "K2" && instrument !== "K3"'));
   assert.ok(!worker.includes("K1 tetap menunggu protokol tindak lanjut manusia"));
   assert.ok(worker.includes("hivPsychosocialApi.createLink"));
@@ -275,11 +280,11 @@ test("K1, K2, and K3 intake routes are restored independently while clinical int
   assert.ok(worker.includes("hivPsychosocialApi.save"));
   assert.ok(worker.includes("hivPsychosocialApi.results"));
   assert.ok(worker.includes("hivPsychosocialApi.review"));
-  assert.ok(moduleSource.includes('!["K1","K2","K3"].includes(instrument)'));
+  assert.ok(moduleSource.includes('!["K1","K2"].includes(instrument)'));
   assert.ok(moduleSource.includes('instrument&&!["K1","K2","K3"].includes(instrument)'));
   assert.ok(dashboard.includes("/api/hiv-psychosocial/link"));
   assert.ok(dashboard.includes("Buat tautan K1"));
-  assert.ok(dashboard.includes("Buat tautan K2") && dashboard.includes("Buat tautan K3"));
+  assert.ok(dashboard.includes("Buat tautan K2") && !dashboard.includes("Buat tautan K3"));
   assert.ok(dashboard.includes("hiv-k1-human-coverage"));
   assert.ok(dashboard.includes("safetyProtocolAccepted=true"));
   assert.ok(dashboard.includes("hiv-psychosocial-results-ui"));
@@ -293,14 +298,14 @@ test("K1, K2, and K3 use secure shareable links and K2 generates a local client-
   const serviceWorker=fs.readFileSync("sw-v11.js","utf8");
   assert.ok(index.includes("qrcodejs.js?v=20261211-k2-qr-v1"));
   assert.ok(dashboard.includes("Buat tautan K1"));
-  assert.ok(dashboard.includes("Buat tautan K2") && dashboard.includes("Buat tautan K3"));
+  assert.ok(dashboard.includes("Buat tautan K2") && !dashboard.includes("Buat tautan K3"));
   assert.ok(dashboard.includes('link.searchParams.set("instrument",instrument)'));
   assert.ok(dashboard.includes('safetyProtocolVersion="k1-human-follow-up-2026-12-v1"'));
   assert.ok(dashboard.includes("navigator.clipboard.writeText"));
   assert.ok(dashboard.includes("new window.QRCode"));
   assert.ok(!dashboard.includes("createK2QrDialog"));
   assert.ok(serviceWorker.includes("qrcodejs.js?v=20261211-k2-qr-v1"));
-  assert.ok(serviceWorker.includes("hiv-psychosocial-client.js?v=20261229-k3-v1"));
+  assert.ok(serviceWorker.includes("hiv-psychosocial-client.js?v=20270102-k2-k3-integrated-v1"));
 });
 
 test("historical HIV results and Jurnaling Klien remain available alongside K2 intake", () => {
@@ -464,7 +469,7 @@ test("K2 server endpoint refuses a partial set of answers marked as completed", 
     method:"POST",
     headers:{"Content-Type":"application/json","X-HIV-Assessment-Token":token,"X-Client-Device-ID":deviceId},
     body:JSON.stringify({clientId:"CLI-TEST-002",code,instrument:"K2",completed:true,
-      consent:{accepted:true,version:"hiv-psychosocial-consent-2026-12-v2"},
+      consent:{accepted:true,version:"hiv-psychosocial-consent-2027-01-k2-integrated-v1"},
       answers:{k2_01:1,k2_02:4}})
   });
   const response=await api.save(request,env);
@@ -473,25 +478,23 @@ test("K2 server endpoint refuses a partial set of answers marked as completed", 
   const key="hiv-psychosocial:CLI-TEST-002:K2:ASSESS-K2-001";
   assert.equal(storage.has(key),false,"an incomplete submission must never be persisted as completed");
 
-  const completeAnswers=Object.fromEntries(Array.from({length:24},(_,index)=>[
-    "k2_"+String(index+1).padStart(2,"0"),2
-  ]));
+  const completeAnswers=Object.fromEntries([...Array.from({length:24},(_,index)=>["k2_"+String(index+1).padStart(2,"0"),2]),...Array.from({length:18},(_,index)=>["k3_"+String(index+1).padStart(2,"0"),"Tidak ingin menjawab"])]);
   const completedRequest=new Request("https://example.test/api/hiv-psychosocial/submit",{
     method:"POST",
     headers:{"Content-Type":"application/json","X-HIV-Assessment-Token":token,"X-Client-Device-ID":deviceId},
     body:JSON.stringify({clientId:"CLI-TEST-002",code,instrument:"K2",completed:true,
-      consent:{accepted:true,version:"hiv-psychosocial-consent-2026-12-v2"},answers:completeAnswers})
+      consent:{accepted:true,version:"hiv-psychosocial-consent-2027-01-k2-integrated-v1"},answers:completeAnswers})
   });
   const saved=await api.save(completedRequest,env);
   assert.equal(saved.status,200);
   const savedBody=await saved.json();
   assert.equal(savedBody.ok,true);
   assert.equal(savedBody.status,"completed");
-  assert.equal(savedBody.answeredCount,24);
+  assert.equal(savedBody.answeredCount,42);
   const stored=JSON.parse(storage.get(key));
   assert.equal(stored.status,"completed");
   assert.equal(stored.scoringResult.complete,true);
-  assert.equal(Object.keys(stored.answers).length,24);
+  assert.equal(Object.keys(stored.answers).length,42);
 
   const readRequest=new Request("https://example.test/api/hiv-psychosocial?clientId=CLI-TEST-002&instrument=K2&code="+code,{
     headers:{"X-HIV-Assessment-Token":token,"X-Client-Device-ID":deviceId}

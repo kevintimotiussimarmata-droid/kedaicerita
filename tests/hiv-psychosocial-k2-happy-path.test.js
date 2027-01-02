@@ -148,6 +148,13 @@ test("K2 supports a complete counselor-to-respondent intake, draft resume, devic
   assert.equal(invitation.code, h.code);
   assert.equal(invitation.accessToken, h.accessToken);
 
+  const retiredK3Link = await h.api.createLink(request("https://app.test/api/hiv-psychosocial/link", {
+    method: "POST",
+    headers: { Authorization: "Bearer counselor-test" },
+    body: { clientId, instrument: "K3" }
+  }), h.env);
+  assert.equal(retiredK3Link.status, 400, "legacy K3 must remain readable but cannot issue new links");
+
   const headers = {
     // Simulate the respondent opening the signed link in a browser that still
     // carries the counsellor login session. Client credentials must win.
@@ -182,7 +189,7 @@ test("K2 supports a complete counselor-to-respondent intake, draft resume, devic
 
   const consent = {
     accepted: true,
-    version: "hiv-psychosocial-consent-2026-12-v2",
+    version: "hiv-psychosocial-consent-2027-01-k2-integrated-v1",
     acceptedAt: "2026-12-11T00:00:00.000Z"
   };
   const draftAnswers = { k2_01: 4, k2_02: 1, k2_03: 3 };
@@ -206,19 +213,20 @@ test("K2 supports a complete counselor-to-respondent intake, draft resume, devic
 
   const answers = {};
   for (let n = 1; n <= 24; n++) answers["k2_" + String(n).padStart(2, "0")] = n % 2 ? 4 : 1;
+  for (let n = 1; n <= 18; n++) answers["k3_" + String(n).padStart(2, "0")] = "Tidak ingin menjawab";
   const submitted = await h.api.save(request("https://app.test/api/hiv-psychosocial", {
     method: "POST",
     headers,
     body: {
       clientId, instrument: "K2", code: h.code, consent,
-      answers, completed: true, currentQuestionIndex: 23
+      answers, completed: true, currentQuestionIndex: 41
     }
   }), h.env);
   assert.equal(submitted.status, 200);
   const submittedBody = await submitted.json();
   assert.equal(submittedBody.status, "completed");
-  assert.equal(submittedBody.answeredCount, 24);
-  assert.equal(submittedBody.totalItems, 24);
+  assert.equal(submittedBody.answeredCount, 42);
+  assert.equal(submittedBody.totalItems, 42);
 
   const completed = await h.api.get(request(getUrl(), { headers }), new URL(getUrl()), h.env);
   const completedBody = await completed.json();

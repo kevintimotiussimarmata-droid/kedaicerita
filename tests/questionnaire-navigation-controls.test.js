@@ -22,7 +22,7 @@ test("all current and future main sessions use forward-only questionnaire naviga
   assert.match(uxStandard, /hanya navigasi Berikutnya/);
 });
 
-test("K1, K2, and K3 omit previous and save-exit controls and show submit only on the last item", () => {
+test("K1 and integrated K2 omit previous and save-exit controls and show submit only on the last item", () => {
   assert.doesNotMatch(hivPage, /id="back-btn"|id="save-exit-btn"|Sebelumnya|Simpan sementara & keluar/);
   assert.doesNotMatch(hivClient, /back-btn|save-exit-btn|function previous\(|function saveAndExit\(/);
   assert.match(hivClient, /\$\("next-btn"\)\.hidden=step===total-1/);
@@ -34,7 +34,7 @@ test("K1, K2, and K3 omit previous and save-exit controls and show submit only o
 test("questionnaire PWA cache is rotated and precaches the corrected client assets", () => {
   assert.match(serviceWorker, /asesmen-klinis-shell-v92-assessment-dashboard-v2-/);
   assert.match(serviceWorker, /app-v20261210\.js\?v=20261231-perbaikan-audit-v4/);
-  assert.match(serviceWorker, /hiv-psychosocial-client\.js\?v=20261229-k3-v1/);
+  assert.match(serviceWorker, /hiv-psychosocial-client\.js\?v=20270102-k2-k3-integrated-v1/);
   assert.match(serviceWorker, /questionnaire-ui\.css\?v=20261213-responsive-v1/);
   assert.match(serviceWorker, /questionnaire-ui\.js\?v=20261213-responsive-v1/);
 });
