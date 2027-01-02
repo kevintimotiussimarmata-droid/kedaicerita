@@ -22,7 +22,7 @@ test("nine structured reflection worksheets are present and privacy warning is v
 test("entry is wired to app and PWA shell",()=>{
   assert.ok(index.includes("counsel-intelligence-entry.js?v=20270102-counsel-v1"));
   assert.ok(entry.includes("counsel-intelligence.html"));
-  for(const asset of ["counsel-intelligence.html","counsel-intelligence.css?v=20270102-counsel-v3","counsel-intelligence.js?v=20270102-counsel-v3"])assert.ok(sw.includes(asset),asset);
+  for(const asset of ["counsel-intelligence.html","counsel-intelligence.css?v=20270102-counsel-v4","counsel-intelligence.js?v=20270102-counsel-v4"])assert.ok(sw.includes(asset),asset);
 });
 test("responsive and accessible layout",()=>{
   assert.ok(css.includes("@media(max-width:460px)"));
@@ -41,11 +41,11 @@ test("emotion regulation and mindfulness lab exposes five guided skills",()=>{
 });
 test("emotion exercises stay local and PWA cache is versioned",()=>{
   assert.equal(js.includes("fetch("),false);
-  assert.ok(html.includes("counsel-intelligence.css?v=20270102-counsel-v3"));
-  assert.ok(html.includes("counsel-intelligence.js?v=20270102-counsel-v3"));
+  assert.ok(html.includes("counsel-intelligence.css?v=20270102-counsel-v4"));
+  assert.ok(html.includes("counsel-intelligence.js?v=20270102-counsel-v4"));
   assert.ok(sw.includes("asesmen-klinis-shell-v95-counsel-relationship-v1-"));
-  assert.ok(sw.includes("counsel-intelligence.css?v=20270102-counsel-v3"));
-  assert.ok(sw.includes("counsel-intelligence.js?v=20270102-counsel-v3"));
+  assert.ok(sw.includes("counsel-intelligence.css?v=20270102-counsel-v4"));
+  assert.ok(sw.includes("counsel-intelligence.js?v=20270102-counsel-v4"));
 });
 
 test("Personal Growth Explorer provides five non-client reflection areas",()=>{
@@ -60,10 +60,10 @@ test("Personal Growth Explorer provides five non-client reflection areas",()=>{
 test("Personal Growth Explorer remains local and cached assets use v3 URLs",()=>{
   assert.equal(js.includes("fetch("),false);
   assert.equal(["localStorage","sessionStorage","indexedDB"].some(token=>js.includes(token)),false);
-  assert.ok(html.includes("counsel-intelligence.css?v=20270102-counsel-v3"));
-  assert.ok(html.includes("counsel-intelligence.js?v=20270102-counsel-v3"));
-  assert.ok(sw.includes("counsel-intelligence.css?v=20270102-counsel-v3"));
-  assert.ok(sw.includes("counsel-intelligence.js?v=20270102-counsel-v3"));
+  assert.ok(html.includes("counsel-intelligence.css?v=20270102-counsel-v4"));
+  assert.ok(html.includes("counsel-intelligence.js?v=20270102-counsel-v4"));
+  assert.ok(sw.includes("counsel-intelligence.css?v=20270102-counsel-v4"));
+  assert.ok(sw.includes("counsel-intelligence.js?v=20270102-counsel-v4"));
 });
 
 test("Relationship Workspace offers four safe communication focuses",()=>{
