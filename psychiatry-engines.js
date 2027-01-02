@@ -266,7 +266,7 @@
         "Jangan membuat rekam pasien psikiatri baru sebelum skema, otorisasi, dan kebijakan retensi ditinjau."
       ],
       link: { href: "index.html", label: "Buka dashboard profesional" },
-      status: "Dashboard dan rekam klien yang ada tetap menjadi jalur kerja; ruang rekam psikiatri khusus belum dibuat."
+      status: "Alur kerja dan tautan ke rekam klien, ringkasan, serta hasil asesmen yang sudah ada tersedia; basis data psikiatri terpisah tidak dibuat."
     },
     {
       id: "ai-assistant",
@@ -329,6 +329,46 @@
         link.rel = "noopener noreferrer";
       }
       details.append(summaryToggle, list, status, link);
+      if (module.id === "patient-management") {
+        const workflow = document.createElement("section");
+        workflow.className = "patient-management-workflow";
+        workflow.dataset.patientManagementWorkflow = "existing-platform";
+        const heading = document.createElement("h4");
+        heading.textContent = "Alur kerja rekam dan tindak lanjut";
+        const intro = document.createElement("p");
+        intro.textContent = "Gunakan ruang kerja profesional Kedaicerita yang sudah tersedia. Modul ini tidak membuat basis data pasien baru dan tidak menyalin rekam klien ke halaman psikiatri.";
+        const steps = [
+          "Pastikan identitas dan kewenangan akses sesuai peran profesional.",
+          "Periksa persetujuan klien dan tujuan penggunaan data sebelum membuka atau membagikan informasi.",
+          "Pisahkan laporan klien, observasi, hasil asesmen, pertimbangan, dan keputusan profesional.",
+          "Catat perubahan melalui alur resmi agar jejak audit, riwayat revisi, dan kontrol akses tetap berlaku.",
+          "Tinjau retensi, permintaan koreksi, anonimisasi, atau penghapusan melalui mekanisme resmi."
+        ];
+        const list = document.createElement("ol");
+        list.className = "patient-management-steps";
+        steps.forEach((textValue) => {
+          const item = document.createElement("li");
+          item.textContent = textValue;
+          list.append(item);
+        });
+        const links = document.createElement("div");
+        links.className = "patient-management-links";
+        [
+          ["Buka ruang kerja profesional", "index.html#dashboard-summary-view"],
+          ["Buka lembar ringkasan klien", "index.html#client-summary-menu"],
+          ["Buka hasil asesmen", "index.html#assessment-score-section"]
+        ].forEach(([labelText, href]) => {
+          const link = document.createElement("a");
+          link.href = href;
+          link.textContent = labelText;
+          links.append(link);
+        });
+        const notice = document.createElement("p");
+        notice.className = "patient-management-notice";
+        notice.textContent = "Jangan memasukkan data pasien pada halaman edukasi psikiatri ini. Pengelolaan rekam hanya dilakukan pada dashboard profesional setelah autentikasi.";
+        workflow.append(heading, intro, list, links, notice);
+        details.append(workflow);
+      }
       if (module.id === "medication") {
         const directory = document.createElement("section");
         directory.className = "medication-reference-directory";
