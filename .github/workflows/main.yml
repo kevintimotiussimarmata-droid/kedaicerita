@@ -244,6 +244,7 @@ jobs:
           node --check hiv-psychosocial-client.js
           node --check qrcodejs.js
           node --check hiv-psychosocial-dashboard.js
+          node --check hiv-psychosocial-education.js
           node --input-type=module --check < hiv-psychosocial-worker.js
       - name: Run deterministic clinical and LGBTQ/HIV result regression tests
         run: |
@@ -260,7 +261,7 @@ jobs:
           import { spawnSync } from "node:child_process";
           import { runInNewContext } from "node:vm";
           const html = readFileSync("index.html", "utf8");
-          for (const file of ["assessment.html", "questionnaire-ui.js", "questionnaire-ui.css", "clinical-assessment-schema.js", "clinical-assessment-scoring.js", "clinical-assessment-client.js", "clinical-assessment-dashboard.js", "psych-tools-workflow.js", "psych-tools-workflow-htp-v3.js", "drawing-session-client-v7.js", "personality.html", "personality-client.js", "personality-assessment.html", "personality-assessments.js", "personality-assessment-client.js", "communication-instruments.js", "cognitive-instruments.js", "session16-personality-instruments.js", "mbti-instrument.js", "session16-counselor-guide.js", "session17-soft-skills-instruments.js", "session18-self-protection-instruments.js", "session19-sleep-recovery-instruments.js", "session20-grief-adaptation-instruments.js", "hiv-assessment.html", "hiv-psychosocial-core.js", "hiv-psychosocial-client.js", "hiv-psychosocial-dashboard.js", "hiv-psychosocial-worker.js", "app-v20261210.js", "client-journaling-v20261210.js", "client-records-v20261210.js", "integrated-assessment-report-v20261210.js", "summary-journaling-card-v20261210.js"]) {
+          for (const file of ["assessment.html", "questionnaire-ui.js", "questionnaire-ui.css", "clinical-assessment-schema.js", "clinical-assessment-scoring.js", "clinical-assessment-client.js", "clinical-assessment-dashboard.js", "psych-tools-workflow.js", "psych-tools-workflow-htp-v3.js", "drawing-session-client-v7.js", "personality.html", "personality-client.js", "personality-assessment.html", "personality-assessments.js", "personality-assessment-client.js", "communication-instruments.js", "cognitive-instruments.js", "session16-personality-instruments.js", "mbti-instrument.js", "session16-counselor-guide.js", "session17-soft-skills-instruments.js", "session18-self-protection-instruments.js", "session19-sleep-recovery-instruments.js", "session20-grief-adaptation-instruments.js", "hiv-assessment.html", "hiv-psychosocial-core.js", "hiv-psychosocial-client.js", "hiv-psychosocial-dashboard.js", "hiv-psychosocial-education.js", "hiv-psychosocial-worker.js", "app-v20261210.js", "client-journaling-v20261210.js", "client-records-v20261210.js", "integrated-assessment-report-v20261210.js", "summary-journaling-card-v20261210.js"]) {
             if (!existsSync(file)) throw new Error("Missing clinical assessment asset: " + file);
           }
           const clinicalAssessmentWorker = readFileSync("worker.js", "utf8");
@@ -1348,11 +1349,15 @@ jobs:
           # Production smoke checks for the independently enabled K2 flow and the still-gated K1 flow.
           hiv_html="$(curl --fail --silent --show-error --location --retry 10 --retry-all-errors --retry-delay 2 "$base/hiv-assessment.html?_deploy=${GITHUB_SHA}")"
           grep -Fq 'id="consent-panel"' <<< "$hiv_html"
-          grep -Fq 'id="k3-psychoeducation"' <<< "$hiv_html"
-          grep -Fq 'hiv-psychosocial-client.js?v=20270102-k2-k3-integrated-v1' <<< "$hiv_html"
+          grep -Fq 'id="hiv-psychoeducation-root"' <<< "$hiv_html"
+          grep -Fq 'hiv-psychosocial-education.js?v=20270102-k2-education-v1' <<< "$hiv_html"
+          grep -Fq 'hiv-psychosocial-client.js?v=20270102-k2-education-v2' <<< "$hiv_html"
           grep -Fq 'id="quiz-panel"' <<< "$hiv_html"
-          grep -Fq 'hiv-psychosocial-client.js?v=20270102-k2-k3-integrated-v1' <<< "$hiv_html"
-          hiv_client_js="$(curl --fail --silent --show-error --location --retry 10 --retry-all-errors --retry-delay 2 "$base/hiv-psychosocial-client.js?v=20270102-k2-k3-integrated-v1")"
+          hiv_education_js="$(curl --fail --silent --show-error --location --retry 10 --retry-all-errors --retry-delay 2 "$base/hiv-psychosocial-education.js?v=20270102-k2-education-v1")"
+          grep -Fq 'Edukasi dan dukungan • K1' <<< "$hiv_education_js"
+          grep -Fq 'Edukasi kesehatan seksual • K2' <<< "$hiv_education_js"
+          grep -Fq 'Doxy-PEP' <<< "$hiv_education_js"
+          hiv_client_js="$(curl --fail --silent --show-error --location --retry 10 --retry-all-errors --retry-delay 2 "$base/hiv-psychosocial-client.js?v=20270102-k2-education-v2")"
           grep -Fq '$("finish-btn").hidden=step!==total-1' <<< "$hiv_client_js"
           grep -Fq '$("next-btn").hidden=step===total-1' <<< "$hiv_client_js"
           if grep -Eq 'back-btn|save-exit-btn|Simpan sementara & keluar' <<< "$hiv_client_js"; then echo "::error::K1/K2 still exposes a previous or save-exit control."; exit 1; fi
@@ -1361,6 +1366,8 @@ jobs:
           grep -Fq 'await saveDraft(false,nextStep)' <<< "$hiv_client_js"
           k2_read_status="$(curl --silent --show-error --location --output /tmp/k2-read.json --write-out '%{http_code}' "$base/api/hiv-psychosocial?instrument=K2")"
           test "$k2_read_status" = "400"
+          counselor_contact_status="$(curl --silent --show-error --location --output /tmp/hiv-contact.json --write-out '%{http_code}' "$base/api/hiv-psychosocial/contact?instrument=K2")"
+          test "$counselor_contact_status" = "400"
           k1_read_status="$(curl --silent --show-error --location --output /tmp/k1-read.json --write-out '%{http_code}' "$base/api/hiv-psychosocial?instrument=K1")"
           test "$k1_read_status" = "400"
           k2_link_status="$(curl --silent --show-error --location --output /tmp/k2-link.json --write-out '%{http_code}' -H 'Content-Type: application/json' --data '{"clientId":"DEPLOY-SMOKE-TEST","instrument":"K2"}' "$base/api/hiv-psychosocial/link")"
@@ -1563,7 +1570,7 @@ jobs:
           grep -Fq 'ClientJournaling.selectExaminerClient(client.clientId)' <<< "$journal_card_js"
           clinical_results_js="$(curl --fail --silent --show-error --location --retry 10 --retry-all-errors --retry-delay 2 "$base/clinical-assessment-dashboard.js?v=20261209-summary-soap-v1")"
           grep -Fq '#assessment-results-psychological' <<< "$clinical_results_js"
-          hiv_results_js="$(curl --fail --silent --show-error --location --retry 10 --retry-all-errors --retry-delay 2 "$base/hiv-psychosocial-dashboard.js?v=20270102-k2-k3-integrated-v1")"
+          hiv_results_js="$(curl --fail --silent --show-error --location --retry 10 --retry-all-errors --retry-delay 2 "$base/hiv-psychosocial-dashboard.js?v=20270102-k2-education-v2")"
           grep -Fq '#assessment-results-research' <<< "$hiv_results_js"
            grep -Fq 'Buat tautan K1' <<< "$hiv_results_js"
            grep -Fq 'Buat tautan K2' <<< "$hiv_results_js"
@@ -1573,7 +1580,7 @@ jobs:
           grep -Fq 'Cetak / Simpan PDF' <<< "$hiv_results_js"
           grep -Fq 'Observasi Lanjutan sesuai SOAP' <<< "$hiv_results_js"
           grep -Fq 'Setujui Laporan' <<< "$hiv_results_js"
-          hiv_core_js="$(curl --fail --silent --show-error --location --retry 10 --retry-all-errors --retry-delay 2 "$base/hiv-psychosocial-core.js?v=20261221-k1-q09-na-v1")"
+          hiv_core_js="$(curl --fail --silent --show-error --location --retry 10 --retry-all-errors --retry-delay 2 "$base/hiv-psychosocial-core.js?v=20270102-k2-education-v2")"
           grep -Fq 'function buildSections' <<< "$hiv_core_js"
           grep -Fq 'section.observasiSOAP' <<< "$hiv_core_js"
           grep -Fq 'bukan diagnosis' <<< "$hiv_core_js"
