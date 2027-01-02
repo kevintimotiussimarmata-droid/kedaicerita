@@ -58,7 +58,7 @@ test("Personal Growth Explorer provides five non-client reflection areas",()=>{
   assert.ok(js.includes("bukan asesmen, diagnosis, atau rekam klien"));
 });
 test("Personal Growth Explorer remains local and cached assets use v3 URLs",()=>{
-  assert.equal(/fetch\\s*\\(/.test(js),false);
+  assert.equal(js.includes("fetch("),false);
   assert.equal(["localStorage","sessionStorage","indexedDB"].some(token=>js.includes(token)),false);
   assert.ok(html.includes("counsel-intelligence.css?v=20270102-counsel-v3"));
   assert.ok(html.includes("counsel-intelligence.js?v=20270102-counsel-v3"));
