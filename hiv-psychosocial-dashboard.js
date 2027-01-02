@@ -94,7 +94,7 @@
     shell.id="hiv-psychosocial-link-tools";
     shell.append(el("p","text-[11px] font-extrabold uppercase tracking-wider text-emerald-700","SESI AKTIF"));
     shell.append(el("p","text-[11px] font-extrabold uppercase tracking-wider text-violet-700","KUESIONER HIV & PSIKOSOSIAL"));
-    shell.append(el("h3","text-sm font-bold text-slate-900","K1 — ODHIV (21 item) dan K2 — Asesmen Terpadu HIV, Kesehatan Seksual & Psikososial (42 butir))"));
+    shell.append(el("h3","text-sm font-bold text-slate-900","K1 — ODHIV (21 item) dan K2 — Asesmen Terpadu HIV, Kesehatan Seksual & Psikososial (42 butir)"));
     shell.append(el("p","text-xs leading-relaxed text-slate-600","K1 dan K2 merupakan kuesioner internal orisinal. K2 menggabungkan 24 butir pengetahuan/sikap dengan 18 butir deskriptif kesehatan seksual/psikososial; skoring kedua bagian tetap terpisah. Jawaban terhubung ke ID Klien, bukan anonim, dan belum tervalidasi untuk diagnosis/norma populasi. Data seksual sangat sensitif; gunakan persetujuan sukarela dan pembatasan akses. K3 tetap tersedia hanya untuk arsip lama. Semua tautan terikat pada perangkat pertama."));
     const safetyBox=el("div","rounded-xl border border-amber-200 bg-amber-50 p-3 space-y-2");
     safetyBox.append(el("p","text-xs font-extrabold text-amber-950","Pengawasan manusia wajib untuk K1"));
@@ -108,7 +108,6 @@
     const actions=el("div","flex flex-wrap gap-2");
     const createK1=el("button",primaryButton,"Buat tautan K1");
     const createK2=el("button",smallButton,"Buat tautan K2");
-    const createK3=null;
     const copy=el("button",smallButton,"Salin tautan");
     [createK1,createK2,copy].forEach(button=>button.type="button");
     createK1.id="hiv-psych-issue-k1";createK1.disabled=true;
@@ -116,7 +115,7 @@
     copy.disabled=true;
     actions.append(createK1,createK2,copy);
     const input=el("input","w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2.5 text-xs text-slate-700");
-    input.type="url";input.readOnly=true;input.placeholder="Tautan K1, K2, atau K3 akan tampil di sini";input.setAttribute("aria-label","Tautan aman K1, K2, atau K3");
+    input.type="url";input.readOnly=true;input.placeholder="Tautan K1 atau K2 akan tampil di sini";input.setAttribute("aria-label","Tautan aman K1 atau K2");
     const status=el("p","text-xs text-slate-500","Pilih ID Klien aktif. K1 berlaku 24 jam; K2 berlaku 7 hari.");
     status.setAttribute("role","status");status.setAttribute("aria-live","polite");
     shell.append(actions,input,status);
