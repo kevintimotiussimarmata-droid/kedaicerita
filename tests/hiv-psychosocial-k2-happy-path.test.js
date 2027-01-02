@@ -148,6 +148,13 @@ test("K2 supports a complete counselor-to-respondent intake, draft resume, devic
   assert.equal(invitation.code, h.code);
   assert.equal(invitation.accessToken, h.accessToken);
 
+  const retiredK3Link = await h.api.createLink(request("https://app.test/api/hiv-psychosocial/link", {
+    method: "POST",
+    headers: { Authorization: "Bearer counselor-test" },
+    body: { clientId, instrument: "K3" }
+  }), h.env);
+  assert.equal(retiredK3Link.status, 400, "legacy K3 must remain readable but cannot issue new links");
+
   const headers = {
     // Simulate the respondent opening the signed link in a browser that still
     // carries the counsellor login session. Client credentials must win.
