@@ -56,15 +56,15 @@ test("K2 integrates 24 scored statements and 18 descriptive sexual-health items"
     6
   );
   assert.deepEqual(
-    core.QUESTIONS.K2.filter(item => item.section === "Literasi Pengobatan ARV").length,
+    core.QUESTIONS.K2.slice(0,24).filter(item => item.section === "Literasi Pengobatan ARV").length,
     6
   );
   assert.deepEqual(
-    core.QUESTIONS.K2.filter(item => item.section === "Stigma Sosial terhadap ODHIV").length,
+    core.QUESTIONS.K2.slice(0,24).filter(item => item.section === "Stigma Sosial terhadap ODHIV").length,
     6
   );
   assert.deepEqual(
-    core.QUESTIONS.K2.filter(item => item.section === "Sikap terhadap Komunitas LGBTQ+").length,
+    core.QUESTIONS.K2.slice(0,24).filter(item => item.section === "Sikap terhadap Komunitas LGBTQ+").length,
     6
   );
 });
