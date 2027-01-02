@@ -48,7 +48,7 @@ test("six psychiatry engines are rendered with distinct scope and explicit imple
     assert.match(engines, new RegExp('id: "' + id + '"'));
   }
   assert.match(html, /data-psychiatry-engines/);
-  assert.match(html, /psychiatry-engines\\.js\\?v=20270102-six-engines-v1/);
+  assert.match(html, /psychiatry-engines\.js\?v=20270102-six-engines-v1/);
   assert.match(engines, /Status: /);
   assert.match(engines, /DSM-5-TR hanya melalui akses berlisensi/);
   assert.match(engines, /AI tidak boleh menetapkan diagnosis atau kode final/);
@@ -56,6 +56,6 @@ test("six psychiatry engines are rendered with distinct scope and explicit imple
 
 test("psychiatry engine links are safe and the PWA cache includes the new module", () => {
   assert.match(engines, /noopener noreferrer/);
-  assert.match(serviceWorker, /psychiatry-engines\\.js\\?v=20270102-six-engines-v1/);
+  assert.match(serviceWorker, /psychiatry-engines\.js\?v=20270102-six-engines-v1/);
   assert.match(serviceWorker, /asesmen-klinis-shell-v94-psychiatry-six-engines-v1-/);
 });
