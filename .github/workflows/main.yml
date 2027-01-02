@@ -37,26 +37,24 @@ jobs:
         uses: actions/setup-node@v7
         with:
           node-version: "22"
-      - name: Assert general-provider order and clinical AI fail-closed policy
+      - name: Assert configured providers have credentials and clinical AI remains fail-closed
         run: |
-          grep -q 'AI_ASSISTANT_AUTO_ORDER = "deepseek,glm,gemini,relink,cloudflare,openrouter' wrangler.toml
-          grep -q 'AI_ASSISTANT_OPENROUTER_ENABLED = "false"' wrangler.toml
-          grep -q 'AI_ASSISTANT_GROQ_ENABLED = "true"' wrangler.toml
-          grep -q 'invocation_logs = false' wrangler.toml
-          grep -A4 '\[observability.logs\]' wrangler.toml | grep -q 'persist = false'
-          grep -A3 '\[observability.traces\]' wrangler.toml | grep -q 'persist = false'
-          grep -q 'AI_ASSISTANT_GEMINI_ENABLED = "false"' wrangler.toml
+          grep -q 'AI_ASSISTANT_AUTO_ORDER = "deepseek,glm,cloudflare,openai"' wrangler.toml
+          grep -q 'AI_ASSISTANT_DEEPSEEK_ENABLED = "true"' wrangler.toml
+          grep -q 'AI_ASSISTANT_GLM_ENABLED = "true"' wrangler.toml
+          grep -q 'AI_ASSISTANT_CLOUDFLARE_ENABLED = "true"' wrangler.toml
           grep -q 'AI_ASSISTANT_OPENAI_ENABLED = "true"' wrangler.toml
+          ! grep -Eq 'AI_ASSISTANT_(ANTHROPIC|GEMINI|GROQ|OPENROUTER|COMPAT|RELINK)_(ENABLED|MODEL)' wrangler.toml
+          grep -q 'invocation_logs = false' wrangler.toml
+          grep -A4 '\\[observability.logs\\]' wrangler.toml | grep -q 'persist = false'
+          grep -A3 '\\[observability.traces\\]' wrangler.toml | grep -q 'persist = false'
           grep -q 'AI_ENABLED = "true"' wrangler.toml
           grep -q 'CLINICAL_GATE_ENABLED = "true"' wrangler.toml
           grep -q 'APP_ENV = "production"' wrangler.toml
           grep -q 'APP_ENV = "preview"' wrangler.toml
-          grep -q 'ACTIVE_AI_PROVIDERS = "gemini,grok,qwen,openrouter,xai,compat"' wrangler.toml
-          grep -q 'CLINICAL_AI_CLINICAL_SCOPE_APPROVED_PROVIDERS = "gemini,qwen,openrouter,grok,xai,compat"' wrangler.toml
-          grep -q 'CLINICAL_AI_MEDIA_SCOPE_APPROVED_PROVIDERS = "gemini,qwen,grok,compat"' wrangler.toml
-          grep -q 'AI_CLINICAL_COMPAT_APPROVED = "true"' wrangler.toml
-          grep -q 'AI_CLINICAL_COMPAT_MODEL_VALIDATED = "true"' wrangler.toml
-          grep -q 'AI_ASSISTANT_COMPAT_ENABLED = "true"' wrangler.toml
+          grep -q 'ACTIVE_AI_PROVIDERS = "qwen"' wrangler.toml
+          grep -q 'CLINICAL_AI_CLINICAL_SCOPE_APPROVED_PROVIDERS = "qwen"' wrangler.toml
+          grep -q 'CLINICAL_AI_MEDIA_SCOPE_APPROVED_PROVIDERS = "qwen"' wrangler.toml
           grep -q 'ACTIVE_AI_PROVIDERS = ""' wrangler.toml
           grep -q 'CLINICAL_AI_ALLOW_SENSITIVE_MEDIA = "false"' wrangler.toml
           grep -q 'PREVIEW_AI_ISOLATED_ENABLED = "false"' wrangler.toml
@@ -72,11 +70,8 @@ jobs:
           grep -q 'diagnosisFinalized: false' worker.js
           grep -q 'FIVE_AI_PROVIDERS' multi-provider-tri-ai.js
           grep -q 'parseApprovedProviderList = parseActiveProviderList' strict-clinical-ai-gate.js
-          grep -q 'AI_CLINICAL_GROK_APPROVED = "true"' wrangler.toml
-          grep -q 'AI_CLINICAL_GROK_APPROVED = "false"' wrangler.toml
-          grep -q 'AI_CLINICAL_GROK_MODEL_VALIDATED = "false"' wrangler.toml
           grep -q 'integrationImplemented: true' worker.js
-          grep -q '\[ai\]' wrangler.toml
+          grep -q '\\[ai\\]' wrangler.toml
       - name: Assert synchronized application release version
         run: |
           grep -q 'version:"1.48.0"' worker.js
