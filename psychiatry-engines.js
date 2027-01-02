@@ -61,6 +61,34 @@
         "title": "Penilaian Disabilitas & Fungsi Sehari-Hari (WHODAS 2.0 — 12 Butir)",
         "category": "Fungsi sehari-hari",
         "purpose": "Gambaran fungsi dan keterbatasan aktivitas yang dilaporkan."
+    },
+    {
+        "id": "POLA-ASUH",
+        "title": "Persepsi Pola Asuh Orang Tua (Ibu & Ayah)",
+        "category": "Riwayat perkembangan",
+        "purpose": "Eksplorasi persepsi terhadap pola asuh dan pengalaman keluarga.",
+        "limitation": "Instrumen eksploratif aplikasi; bukan alat diagnosis. Interpretasikan secara kontekstual."
+    },
+    {
+        "id": "BULLYING",
+        "title": "Skrining Riwayat Pengalaman Perundungan (Bullying)",
+        "category": "Pengalaman sosial",
+        "purpose": "Pemetaan pengalaman perundungan di sekolah, pekerjaan, atau lingkungan sosial.",
+        "limitation": "Skrining riwayat, bukan diagnosis. Tinjau kebutuhan keselamatan dan dukungan secara terpisah."
+    },
+    {
+        "id": "KONDISI-TERKINI-25",
+        "title": "Check-in Kondisi Psikologis Terkini",
+        "category": "Check-in eksploratif",
+        "purpose": "Pemantauan laporan diri selama dua minggu terakhir.",
+        "limitation": "Check-in eksploratif buatan aplikasi; bukan instrumen tervalidasi atau alat diagnosis."
+    },
+    {
+        "id": "LGBTQ-AFFIRMATIVE-HIV-STI",
+        "title": "Konseling Afirmatif LGBTQ+ & Dukungan Psikososial HIV/IMS",
+        "category": "Wawancara terstruktur",
+        "purpose": "Eksplorasi kebutuhan dukungan psikososial dengan pendekatan afirmatif.",
+        "limitation": "Opsional dan memerlukan persetujuan terpisah; bukan skala tervalidasi atau alat diagnosis."
     }
 ];
 
@@ -669,7 +697,7 @@
         const renderCatalog = (query) => {
           const normalized = String(query || "").trim().toLocaleLowerCase("id-ID");
           const matches = assessmentCatalog.filter((entry) =>
-            [entry.id, entry.title, entry.category, entry.purpose].some((value) => value.toLocaleLowerCase("id-ID").includes(normalized))
+            [entry.id, entry.title, entry.category, entry.purpose, entry.limitation || ""].some((value) => value.toLocaleLowerCase("id-ID").includes(normalized))
           );
           results.replaceChildren();
           if (!matches.length) {
@@ -689,7 +717,7 @@
             const purpose = document.createElement("p");
             purpose.textContent = entry.purpose;
             const limitation = document.createElement("small");
-            limitation.textContent = "Metadata katalog; status validasi, lisensi, bahasa, populasi, dan kelayakan penggunaan harus diperiksa sebelum interpretasi klinis.";
+            limitation.textContent = entry.limitation || "Metadata katalog; status validasi, bahasa, populasi, dan kelayakan penggunaan harus diperiksa sebelum interpretasi klinis.";
             item.append(name, meta, purpose, limitation);
             results.append(item);
           });
