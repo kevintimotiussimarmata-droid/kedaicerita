@@ -6,6 +6,7 @@ const skillPath = ".ai/skills/psychiatry-clinical-analysis/SKILL.md";
 const domainPath = ".ai/context/domains/psychiatry-clinical-analysis.md";
 const skill = fs.readFileSync(skillPath, "utf8");
 const domain = fs.readFileSync(domainPath, "utf8");
+const worker = fs.readFileSync("worker.js", "utf8");
 const skillsManifest = JSON.parse(fs.readFileSync(".ai/manifests/skills.json", "utf8"));
 const knowledgeManifest = JSON.parse(fs.readFileSync(".ai/manifests/knowledge.json", "utf8"));
 const installManifest = JSON.parse(fs.readFileSync(".ai/manifests/install.json", "utf8"));
@@ -20,7 +21,9 @@ test("psychiatry analysis skill is registered exactly once and points to an exis
 });
 
 test("psychiatry domain context is discoverable through the knowledge manifest", () => {
-  assert.ok(knowledgeManifest.context.some(item => item.path === ".ai/context/domains/"));
+  const registeredDomain = knowledgeManifest.context.find(item => item.path === domainPath);
+  assert.ok(registeredDomain, "psychiatry domain file must be registered directly");
+  assert.equal(registeredDomain.load, "domain");
   assert.match(domain, /Psychiatry & Clinical Laboratory/);
   assert.match(domain, /not automatically a psychiatric diagnosis/);
 });
@@ -53,6 +56,7 @@ test("clinical consent, provider approval, audit, and preview gates remain manda
   assert.match(skill, /audit HMAC/i);
   assert.match(domain, /clinical_runtime_integration.*false/);
   assert.equal(installManifest.repository_runtime.clinical_runtime_integration, false);
+  assert.doesNotMatch(worker, /psychiatry-clinical-analysis/);
 });
 
 test("agent-only psychiatry guidance remains excluded from public Worker assets", () => {
