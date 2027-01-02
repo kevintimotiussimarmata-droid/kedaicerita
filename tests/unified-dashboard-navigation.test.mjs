@@ -16,9 +16,11 @@ const routes = [
 ];
 
 test("existing primary dashboard workspaces remain registered", () => {
-  for (const id of ["overview", "psych-tests", "client-journaling", "documentation", "worksheets", "adult-record", "telehealth-session", "billing"]) {
+  for (const id of ["overview", "psych-tests", "client-journaling", "documentation", "worksheets", "adult-record", "telehealth-session"]) {
     assert.match(dashboard, new RegExp('id:"' + id + '"'));
   }
+  assert.match(dashboard, /id="dashboard-tab-billing"/);
+  assert.match(dashboard, /id="dashboard-section-billing"/);
 });
 
 test("all previously separate learning and psychiatry modules have first-level dashboard routes", () => {
