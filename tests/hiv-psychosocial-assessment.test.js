@@ -243,7 +243,7 @@ test("HIV tools mount inside the retained four-card workflow and consent copy is
   assert.match(client,/Jawaban tidak anonim/);
   assert.match(client,/belum tervalidasi/);
   assert.match(client,/Lengkapi setiap butir sebelum mengirim/);
-  assert.match(worker,/hiv-psychosocial-consent-2026-12-v2/);
+  assert.match(worker,/hiv-psychosocial-consent-2027-01-k2-integrated-v1/);
 });
 
 test("HIV questionnaire finish guard sends respondents to the first unanswered item", () => {
@@ -469,7 +469,7 @@ test("K2 server endpoint refuses a partial set of answers marked as completed", 
     method:"POST",
     headers:{"Content-Type":"application/json","X-HIV-Assessment-Token":token,"X-Client-Device-ID":deviceId},
     body:JSON.stringify({clientId:"CLI-TEST-002",code,instrument:"K2",completed:true,
-      consent:{accepted:true,version:"hiv-psychosocial-consent-2026-12-v2"},
+      consent:{accepted:true,version:"hiv-psychosocial-consent-2027-01-k2-integrated-v1"},
       answers:{k2_01:1,k2_02:4}})
   });
   const response=await api.save(request,env);
@@ -483,7 +483,7 @@ test("K2 server endpoint refuses a partial set of answers marked as completed", 
     method:"POST",
     headers:{"Content-Type":"application/json","X-HIV-Assessment-Token":token,"X-Client-Device-ID":deviceId},
     body:JSON.stringify({clientId:"CLI-TEST-002",code,instrument:"K2",completed:true,
-      consent:{accepted:true,version:"hiv-psychosocial-consent-2026-12-v2"},answers:completeAnswers})
+      consent:{accepted:true,version:"hiv-psychosocial-consent-2027-01-k2-integrated-v1"},answers:completeAnswers})
   });
   const saved=await api.save(completedRequest,env);
   assert.equal(saved.status,200);
