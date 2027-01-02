@@ -47,12 +47,12 @@ test("Sesi 4 respondent writes require a signed link while clinical two-session 
  assert.ok(worker.includes("Alur asesmen klinis dua sesi masih menunggu verifikasi kesiapan operasional dan keselamatan"));
 });
 
-test("K1 and integrated K2 respondent flow restores consent and q19e safety guidance and q19e safety guidance",()=>{
+test("K1 and integrated K2 respondent flow restores consent and q19e safety guidance",()=>{
  assert.ok(clinicalPage.includes("PENGISIAN DINONAKTIFKAN"));
  assert.ok(hivPage.includes('id="consent-panel"'));
  assert.ok(hivPage.includes('id="quiz-panel"'));
  assert.ok(hivPage.includes("hiv-psychosocial-client.js?v=20270102-k2-k3-integrated-v1"));
- assert.ok(hivPage.includes("K1 berlaku 24 jam dan K2/K3 berlaku 7 hari"));
+ assert.ok(hivPage.includes("K1 berlaku 24 jam dan K2 berlaku 7 hari"));
  assert.ok(hivClient.includes("K1_CONSENT_VERSION"));
  assert.ok(hivClient.includes("Respons ini memerlukan tindak lanjut langsung"));
  assert.ok(hivClient.includes("q19e positif akan menjadi sinyal prioritas"));
@@ -77,7 +77,7 @@ test("counselor dashboard issues K1 only after human coverage confirmation and r
  assert.ok(hivDashboard.includes("hiv-psychosocial-results-ui"));
 });
 
-test("PWA refreshes the K1/K2/K3 respondent assets without reintroducing blocked clinical client or QR modules",()=>{
+test("PWA refreshes the K1 and integrated K2 respondent assets without reintroducing blocked clinical client or QR modules",()=>{
  assert.ok(sw.includes("asesmen-klinis-shell-v92-assessment-dashboard-v2-"));
  assert.ok(sw.includes("hiv-psychosocial-client.js?v=20270102-k2-k3-integrated-v1"));
  assert.ok(sw.includes("hiv-psychosocial-dashboard.js?v=20261229-k3-qr-v1"));
