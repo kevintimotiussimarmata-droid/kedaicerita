@@ -714,6 +714,18 @@
         "rule-57"
       ],
       "version": "0.7.0"
+    },
+    {
+      "id": "skill-49",
+      "name": "psychiatry-clinical-analysis",
+      "path": ".ai/skills/psychiatry-clinical-analysis/SKILL.md",
+      "purpose": "Evidence-based, license-aware psychiatry analysis implementation guidance",
+      "priority": 90,
+      "scope": "repository",
+      "loadCondition": "on-psychiatry-analysis",
+      "load_when": "on-psychiatry-analysis",
+      "canonical_rules": [],
+      "version": "0.7.0"
     }
   ],
   "plugin_skills": [

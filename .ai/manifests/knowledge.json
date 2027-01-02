@@ -131,6 +131,11 @@
       "path": ".ai/memory/index.md",
       "load": "on_demand",
       "purpose": "durable memory"
+    },
+    {
+      "path": ".ai/context/domains/psychiatry-clinical-analysis.md",
+      "load": "domain",
+      "purpose": "Psychiatry clinical analysis domain guidance"
     }
   ]
 }
