@@ -44,7 +44,7 @@ jobs:
           grep -q 'AI_ASSISTANT_GLM_ENABLED = "true"' wrangler.toml
           grep -q 'AI_ASSISTANT_CLOUDFLARE_ENABLED = "true"' wrangler.toml
           grep -q 'AI_ASSISTANT_OPENAI_ENABLED = "true"' wrangler.toml
-          ! grep -Eq 'AI_ASSISTANT_(ANTHROPIC|GEMINI|GROQ|OPENROUTER|COMPAT|RELINK)_(ENABLED|MODEL)' wrangler.toml
+          ! grep -Eq 'AI_ASSISTANT_(ANTHROPIC|GEMINI|GROQ|OPENROUTER|COMPAT|RELINK)_(ENABLED|MODEL)|OPENAI_COMPAT_(MODEL|BASE_URL|VISION_MODEL)' wrangler.toml
           grep -q 'invocation_logs = false' wrangler.toml
           grep -F -A4 '[observability.logs]' wrangler.toml | grep -Fq 'persist = false'
           grep -F -A3 '[observability.traces]' wrangler.toml | grep -Fq 'persist = false'
