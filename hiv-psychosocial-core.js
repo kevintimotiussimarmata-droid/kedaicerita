@@ -241,7 +241,7 @@
       ].join("\n\n");
     }else if(instrument==="K2"){
       const lowDimensions=s.dimensions.filter(item=>item.score!==null&&item.score<19);
-      section.formulasiKasus="Ringkasan profil literasi dan sikap masyarakat (bukan formulasi klinis individual).\n"+dimensionSummary+"\n\nInterpretasikan pola jawaban dalam konteks pengetahuan dan sikap yang diukur. Skor tidak digunakan untuk memberi label moral, identitas, atau diagnosis pada responden.";
+      section.formulasiKasus="Ringkasan profil literasi dan sikap masyarakat serta data deskriptif kesehatan seksual/psikososial (bukan formulasi klinis individual).\n"+dimensionSummary+"\n\nBagian deskriptif (tanpa skor): "+K3.map(q=>q.text+": "+answerLabel(q.id,a[q.id])).join(" | ")+"\n\nInterpretasikan pola jawaban dalam konteks pengetahuan dan sikap yang diukur. Jangan menyimpulkan orientasi, perilaku, persetujuan, atau kondisi klinis di luar jawaban yang diberikan.";
       const recommendations=[],guidance={
         knowledge:"Perkuat edukasi dasar tentang jalur penularan dan pencegahan HIV/IMS; koreksi miskonsepsi melalui contoh praktis.",
         arv:"Berikan psikoedukasi tentang terapi ARV, manfaat pengobatan berkelanjutan, dan prinsip U=U dengan sumber informasi kesehatan tepercaya.",
@@ -250,10 +250,10 @@
       };
       lowDimensions.forEach(item=>recommendations.push(item.label+": "+guidance[item.id]));
       if(!recommendations.length)recommendations.push("Pertahankan pemahaman dan sikap yang mendukung; bagikan informasi HIV akurat dan dorong lingkungan sosial inklusif.");
-      recommendations.push("Evaluasi perubahan pemahaman setelah psikoedukasi. Rekomendasi bersifat edukatif untuk kelompok/masyarakat, bukan intervensi klinis atau diagnosis individual.");
+      if(s.flags.some(flag=>flag.id==="consent_followup"))recommendations.push("Tawarkan dukungan trauma-informed terkait pengalaman tanpa persetujuan. Jangan meminta detail yang tidak diperlukan; periksa keselamatan dan pilihan klien secara langsung serta rahasia.");\n      recommendations.push("Evaluasi perubahan pemahaman setelah psikoedukasi. Rekomendasi bersifat edukatif, bukan diagnosis individual.");
       section.rencanaTindakLanjut=recommendations.map((item,index)=>(index+1)+". "+item).join("\n\n");
       section.observasiSOAP=[
-        "S — SUBJEKTIF\nRespons pengetahuan dan sikap berdasarkan 24 butir kuesioner. Jawaban terisi "+s.answeredCount+"/24.",
+        "S — SUBJEKTIF\nRespons pengetahuan/sikap 24 butir dan 18 butir deskriptif kesehatan seksual/psikososial. Jawaban terisi "+s.answeredCount+"/42.",
         "O — OBJEKTIF\nKuesioner tidak merekam observasi perilaku atau wawancara. Tambahkan hanya data observasi langsung bila memang dilakukan; jika tidak, tulis “Belum ada observasi langsung”.",
         "A — ANALISIS DESKRIPTIF\n"+dimensionSummary+"\nSkor menunjukkan pola jawaban pada instrumen ini, bukan karakteristik tetap, diagnosis, atau ukuran identitas responden.",
         "P — RENCANA EDUKASI\n"+recommendations.join(" ")+"\n\nCatat materi edukasi, tanggal, dan evaluasi pemahaman berikutnya bila kegiatan dilakukan."
