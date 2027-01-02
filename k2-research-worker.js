@@ -19,6 +19,7 @@ export function createK2ResearchApi(deps) {
     const code = clinicalAssessmentOpaqueToken();
     const hash = await sha256Hex(code);
     const now = Date.now();
+    if (parsed.body?.ethicsApprovalConfirmed !== true) return jsonResponse({ok:false,code:"K2_RESEARCH_ETHICS_CONFIRMATION_REQUIRED",message:"Konfirmasi bahwa protokol penelitian dan lembar persetujuan telah ditinjau sesuai ketentuan etik wajib diberikan."},422);
     const ttlDays = Math.max(1,Math.min(90,Number(parsed.body?.ttlDays)||30));
     const campaign = {
       type:"k2_research_campaign", name, createdAt:new Date(now).toISOString(),
@@ -38,6 +39,7 @@ export function createK2ResearchApi(deps) {
     const body = parsed.body || {};
     const code = String(body.campaignCode||"").trim();
     if (!/^[A-Za-z0-9_-]{40,80}$/.test(code)) return jsonResponse({ok:false,message:"QR penelitian tidak valid."},400);
+    if (body.adultConfirmed !== true || String(body.ageRange||"") === "under18") return jsonResponse({ok:false,code:"K2_RESEARCH_ADULTS_ONLY",message:"QR penelitian ini hanya untuk peserta berusia 18 tahun atau lebih."},422);
     if (body.consentAccepted !== true || body.consentVersion !== CONSENT_VERSION) {
       return jsonResponse({ok:false,code:"K2_RESEARCH_CONSENT_REQUIRED",message:"Persetujuan penelitian belum diberikan atau versinya tidak sesuai."},422);
     }
