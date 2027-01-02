@@ -31,7 +31,7 @@ test("production smoke test waits for the new Worker API release on both custom 
 
 
 test("psychiatry page and stylesheet are checked as standalone routes, not required in the main shell HTML", () => {
-  const assetsLine = workflow.split("\\n").find(line => line.includes("page_assets=("));
+  const assetsLine = workflow.split("\n").find(line => line.includes("page_assets=("));
   assert.ok(assetsLine, "production smoke must define the main-shell asset list");
   assert.doesNotMatch(assetsLine, /psychiatry-laboratory\\.html|psychiatry-laboratory\\.css/,
     "standalone psychiatry route assets must not be required as literal references in index.html");
