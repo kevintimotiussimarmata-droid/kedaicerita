@@ -16,6 +16,8 @@ Repositori ini memuat katalog 25 sesi kuesioner, dashboard konselor, autentikasi
 - `worker.js`: Backend Cloudflare Worker untuk autentikasi konselor berbasis token HMAC-SHA256 (`User` dan `Password`), penyimpanan status klien dan hasil submit di Cloudflare KV (`ASESMEN_KV`), serta penyajian aset statis *frontend*.
 - `instruments.js`: Bank butir instrumen inti Sesi 1–13 dan Sesi 15.
 - `cognitive-instruments.js`: Lima belas instrumen laporan diri Psikologi Kognitif untuk Sesi 16 (300 butir; eksploratif, bukan tes performa objektif).
+- `cognitive-lab.html`, `cognitive-lab.css`, `cognitive-lab.js`: laboratorium performa kognitif mandiri (Stroop, Go/No-Go, Reaction Time, CPT singkat, dan Digit Span); terpisah dari laporan diri Sesi 16, berjalan lokal, dan ekspor JSON hanya atas tindakan pengguna.
+- `visual-stimulus-lab.html`, `visual-stimulus-lab.css`, `visual-stimulus-lab.js`: laboratorium eksperimen visual berbahasa Indonesia (Visual Search, Flanker, Rotasi Mental, dan Memori Visual), termasuk perancang eksperimen; berjalan lokal tanpa pengiriman otomatis data sesi.
 - `session16-personality-instruments.js`: Empat instrumen tambahan Sesi 16 untuk preferensi, Big Five/IPIP, enam dimensi orisinal, dan kekuatan karakter (142 butir; eksploratif).
 - `session16-counselor-guide.js`: Panduan interpretasi deskriptif, batas penggunaan, dan pertanyaan pendalaman wawancara untuk 19 instrumen Sesi 16.
 - `communication-instruments.js`: Bank tujuh instrumen orisinal Psikologi Komunikasi untuk Sesi 14; eksploratif dan belum tervalidasi.
