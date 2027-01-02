@@ -5,7 +5,7 @@ const vm=require("node:vm");
 
 function harness(){
   const source=fs.readFileSync("k2-research-worker.js","utf8").replace(/^export\s+/gm,"");
-  let token=0,byte=0,hashNo=0;
+  let token=0,byte=0;
   const context={
     URL,URLSearchParams,Response,Date,Math,Number,String,Array,Object,JSON,Set,
     crypto:{getRandomValues(array){for(let i=0;i<array.length;i++)array[i]=(byte++%250)+1;return array;}}
@@ -33,7 +33,7 @@ function harness(){
       return {ok:true};
     },
     sha256Hex:async value=>{let n=0;for(const ch of String(value))n=(n+ch.charCodeAt(0))%65535;return n.toString(16).padStart(4,"0").repeat(16);},
-    clinicalAssessmentOpaqueToken:()=>("T"+String(++token).padStart(47,"0"))
+    clinicalAssessmentOpaqueToken:()=>("T"+String(++token).padStart(4,"0")+"X".repeat(43))
   });
   const req=(url,body,auth)=>new Request(url,{method:"POST",headers:{"Content-Type":"application/json",...(auth?{Authorization:"Bearer counselor"}:{})},body:JSON.stringify(body)});
   return {api,env,storage,req};
@@ -47,7 +47,7 @@ test("K2 research campaign creates one reusable QR URL and requires ethics confi
   assert.equal(created.status,201);
   const body=await created.json();
   assert.equal(body.ok,true);
-  assert.match(body.url,/hiv-assessment\\.html\\?instrument=K2&research=/);
+  assert.match(body.url,/hiv-assessment\.html\?instrument=K2&research=/);
   assert.ok(body.code);
 });
 
@@ -69,7 +69,7 @@ test("one K2 research QR provisions distinct pseudonymous client and session IDs
 
 test("K2 research participant creation fails closed without consent or adult confirmation",async()=>{
   const h=harness();
-  const campaign=await h.api.createCampaign(h.req("https://k2.test/api/k2-research/campaign",{name:"Studi",ethicsApprovalConfirmed:true},true),h.env);
+  const campaign=await h.api.createCampaign(h.req("https://k2.test/api/k2-research/campaign",{name:"Studi",researcherName:"Peneliti",contact:"peneliti@example.org",purpose:"Meneliti pengalaman dan kebutuhan dukungan responden dewasa.",ethicsApprovalConfirmed:true},true),h.env);
   const {code}=await campaign.json();
   const base={campaignCode:code,consentVersion:"k2-research-consent-2027-01-v1",adultConfirmed:true};
   const noConsent=await h.api.createParticipant(h.req("https://k2.test/api/k2-research/participant",base),h.env);
