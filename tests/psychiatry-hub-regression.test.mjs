@@ -59,7 +59,7 @@ test("six psychiatry engines are rendered with distinct scope and explicit imple
   assert.match(engines, /Skor tidak menetapkan diagnosis/);
   assert.match(engines, /Buka dashboard asesmen profesional/);
   assert.doesNotMatch(engines, /link: \{ href: "assessment\.html"/);
-  assert.match(engines, /status validasi, bahasa, populasi/);
+  assert.match(engines, /status validasi, lisensi, bahasa, populasi/);
   assert.match(engines, /knowledgeSources/);
   for (const id of ["WHO-ICD-API-V2", "WHO-ICD-SUPPORTED-CLASSIFICATIONS", "KEMKES-PNPK-SKIZOFRENIA-2025", "WHO-MHGAP-IG-2", "WHO-MHGAP-IG-3", "OPENFDA-DRUG-LABEL", "KEMKES-PNPK-JIWA-2015", "DAILYMED", "PUBMED"]) {
     assert.ok(engines.includes(id), `knowledge base includes ${id}`);
