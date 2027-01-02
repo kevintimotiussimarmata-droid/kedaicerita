@@ -55,6 +55,7 @@ multi-provider-tri-ai.js
 backup-storage-adapters.js
 
 strict-clinical-ai-gate.js
+psychiatry-icd-api.js
 
 # AI coding-agent framework and source material must not be published as Worker static assets.
 .ai/

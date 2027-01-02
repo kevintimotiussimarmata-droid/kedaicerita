@@ -13,7 +13,9 @@ import { CLINICAL_AI_DRAFT_STATUS, CLINICAL_AI_DRAFT_NOTICE, CLINICAL_AI_SYSTEM_
 import { resolveFiveProviderExecutor, dedupeProviderCandidates, runSequentialClinicalProviderAttempts, resolveOpenAiCompatibleEndpoint } from "./multi-provider-tri-ai.js";
 import { runKedaiceritaAutomaticBackup } from "./backup-storage-adapters.js";
 import { evaluateStrictClinicalGate, invokeApprovedProviderOnce, parseApprovedProviderList } from "./strict-clinical-ai-gate.js";
+import { createWhoIcdApi } from "./psychiatry-icd-api.js";
 
+const whoIcdApi = createWhoIcdApi();
 const billingApi = createBillingApi({ jsonResponse, readJson, authenticateCounselor, validClientId, sha256Hex });
 const professionalAccountsApi = createProfessionalAccountsApi({ jsonResponse, readJson, authenticateCounselor, sha256Hex });
 const drawingSessionApi = createDrawingSessionApi({ jsonResponse, readJson, authenticateCounselor, validClientId, sha256Hex, notifyCounselorOfEvent, appendClinicalAudit, callClientAccessLock });
@@ -1176,6 +1178,11 @@ export default {
     if (url.pathname.startsWith("/api/drawing/")) {
       const drawingResponse = await drawingSessionApi.handle(request,url,env,ctx);
       if (drawingResponse) return drawingResponse;
+    }
+    if (url.pathname === "/api/psychiatry/icd/search" && request.method === "GET") {
+      const actor = await authenticateCounselor(request, env);
+      if (!actor) return jsonResponse({ ok: false, code: "AUTH_REQUIRED", message: "Login profesional diperlukan untuk mencari ICD." }, 401);
+      return whoIcdApi.search(request, url, env);
     }
     if (url.pathname === "/api/ai-clinical-assistant" && request.method === "POST") return handleAiClinicalAssistant(request, env);
     if (url.pathname === "/api/assistant/status" && request.method === "GET") return handleGeneralAssistantStatus(request, env);

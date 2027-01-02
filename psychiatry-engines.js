@@ -574,11 +574,95 @@
         details.append(directory, safety);
       }
       if (module.id === "diagnostic") {
+        const searchPanel = document.createElement("section");
+        searchPanel.className = "who-icd-search";
+        searchPanel.dataset.whoIcdSearch = "true";
+        const heading = document.createElement("h4");
+        heading.textContent = "Pencarian resmi WHO ICD-11";
+        const note = document.createElement("p");
+        note.textContent = "Penelusuran memakai WHO ICD API v2, release 2026-01, linearization MMS, bahasa Inggris. Hasil hanya referensi klasifikasi; bukan diagnosis. Login profesional diperlukan.";
+        const form = document.createElement("form");
+        form.className = "who-icd-search-form";
+        const label = document.createElement("label");
+        label.textContent = "Istilah umum ICD-11 (tanpa data pasien)";
+        const input = document.createElement("input");
+        input.type = "search";
+        input.name = "q";
+        input.maxLength = 120;
+        input.minLength = 2;
+        input.required = true;
+        input.placeholder = "Contoh: depressive episode";
+        input.setAttribute("aria-label", "Istilah umum untuk pencarian WHO ICD-11");
+        const button = document.createElement("button");
+        button.type = "submit";
+        button.textContent = "Cari di WHO ICD-11";
+        const status = document.createElement("p");
+        status.className = "who-icd-search-status";
+        status.setAttribute("role", "status");
+        status.setAttribute("aria-live", "polite");
+        const results = document.createElement("div");
+        results.className = "who-icd-search-results";
+        results.setAttribute("aria-live", "polite");
+        label.append(input);
+        form.append(label, button);
+        form.addEventListener("submit", async (event) => {
+          event.preventDefault();
+          const query = input.value.trim();
+          if (query.length < 2 || query.length > 120) {
+            status.textContent = "Istilah harus berisi 2–120 karakter.";
+            return;
+          }
+          button.disabled = true;
+          status.textContent = "Menghubungi WHO ICD API…";
+          results.replaceChildren();
+          try {
+            const response = await fetch("/api/psychiatry/icd/search?q=" + encodeURIComponent(query), {
+              method: "GET",
+              credentials: "same-origin",
+              headers: { "Accept": "application/json" },
+              cache: "no-store"
+            });
+            const payload = await response.json();
+            if (!response.ok || payload.ok !== true) {
+              status.textContent = payload.message || "Pencarian WHO ICD belum tersedia.";
+              return;
+            }
+            status.textContent = payload.resultCount + " hasil · WHO ICD-11 " + payload.release + " · " + payload.linearization.toUpperCase() + " · " + payload.language;
+            if (!payload.results.length) {
+              const empty = document.createElement("p");
+              empty.textContent = "Tidak ada hasil untuk istilah tersebut.";
+              results.append(empty);
+              return;
+            }
+            payload.results.forEach((entry) => {
+              const item = document.createElement("article");
+              item.className = "who-icd-result";
+              const title = document.createElement("h5");
+              title.textContent = entry.title || "Tanpa judul";
+              const code = document.createElement("p");
+              code.textContent = entry.code ? "Kode: " + entry.code : "Kode tidak tersedia pada hasil ini";
+              const meta = document.createElement("small");
+              meta.textContent = "Skor kecocokan pencarian: " + (entry.score === null ? "tidak tersedia" : entry.score);
+              item.append(title, code, meta);
+              results.append(item);
+            });
+            const disclaimer = document.createElement("p");
+            disclaimer.className = "who-icd-search-disclaimer";
+            disclaimer.textContent = payload.disclaimer;
+            results.append(disclaimer);
+          } catch (_) {
+            status.textContent = "Pencarian gagal karena koneksi atau layanan WHO tidak tersedia.";
+          } finally {
+            button.disabled = false;
+          }
+        });
+        searchPanel.append(heading, note, form, status, results);
+        details.append(searchPanel);
         const worksheet = document.createElement("section");
         worksheet.className = "diagnostic-review-worksheet";
         worksheet.dataset.diagnosticReviewWorksheet = "local-only";
-        const heading = document.createElement("h4");
-        heading.textContent = "Lembar peninjauan klinis terstruktur";
+        const worksheetHeading = document.createElement("h4");
+        worksheetHeading.textContent = "Lembar peninjauan klinis terstruktur";
         const warning = document.createElement("p");
         warning.className = "diagnostic-review-warning";
         warning.textContent = "Template bantu dokumentasi untuk profesional berwenang. Jangan masukkan nama, nomor identitas, atau informasi yang dapat mengenali pasien. Isi hanya di perangkat ini: tidak disimpan, tidak dikirim ke server, dan bukan alat diagnosis.";
@@ -613,7 +697,7 @@
         const footer = document.createElement("p");
         footer.className = "diagnostic-review-footer";
         footer.textContent = "Catatan pada lembar ini hilang saat halaman ditutup atau dimuat ulang. Pindahkan hanya catatan yang sudah disanitasi ke sistem rekam resmi sesuai kebijakan fasilitas.";
-        worksheet.append(heading, warning, fields, footer);
+        worksheet.append(worksheetHeading, warning, fields, footer);
         details.append(worksheet);
       }
       if (module.id === "knowledge") {
