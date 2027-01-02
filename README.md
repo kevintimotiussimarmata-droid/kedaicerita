@@ -12,6 +12,7 @@ Repositori ini memuat katalog 25 sesi kuesioner, dashboard konselor, autentikasi
 
 ## Struktur File
 - `index.html`: Antarmuka portal klien 25 sesi, lembar persetujuan (*informed consent*), layar pengisian butir soal, dashboard konselor ber-autentikasi (form login User/Password, kontrol izin sesi, serta *share link* klien), dan tata letak cetak PDF A4.
+- `hiv-assessment.html` dan `hiv-psychosocial-education.js`: alur K1/K2 dan narasi edukasi pascakuisioner; K1 berfokus pada dukungan klinis/psikososial ODHIV, sedangkan K2 memadukan pengetahuan HIV/ARV/IMS dan kesehatan seksual dalam 42 butir. Kartu konselor mengambil foto profil, nama, profesi, dan WhatsApp melalui endpoint yang memerlukan kode undangan K1/K2 valid.
 - `app.js`: Logika sinkronisasi server (`/api/login`, `/api/client-session`, `/api/allow-session`), autentikasi User/Password, katalog tautan sesi dan pengaman client-side (penerbitan tautan umum saat ini fail-closed karena gate intake HTTP 410), penguncian sesi otomatis, kalkulasi skor, deteksi *red flags*, generator draf catatan observasi klinis format APA, dan pengendali cetak PDF.
 - `worker.js`: Backend Cloudflare Worker untuk autentikasi konselor berbasis token HMAC-SHA256 (`User` dan `Password`), penyimpanan status klien dan hasil submit di Cloudflare KV (`ASESMEN_KV`), serta penyajian aset statis *frontend*.
 - `instruments.js`: Bank butir instrumen inti Sesi 1–13 dan Sesi 15.
