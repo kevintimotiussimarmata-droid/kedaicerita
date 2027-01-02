@@ -50,6 +50,36 @@
     parent.appendChild(node);
     return node;
   }
+  const DOMAIN_TOPICS = {
+    pola_asuh_orangtua:"pengalaman pola asuh",pendidikan:"pengalaman belajar dan sekolah",bullying:"pengalaman perundungan",
+    trauma:"dampak pengalaman berat",stres:"beban stres",kecemasan:"rasa cemas",kepribadian:"pola sikap sehari-hari",
+    hubungan_relasi:"kualitas hubungan",pekerjaan:"beban dan fungsi kerja",risiko_keamanan_diri:"keamanan diri",
+    skrining_bipolar:"perubahan suasana hati dan energi",skrining_ptsd:"reaksi setelah peristiwa berat",
+    skrining_psikosis:"pengalaman persepsi dan pikiran yang tidak biasa",skrining_antisosial:"kepatuhan pada aturan dan hak orang lain"
+  };
+  const LEVEL_IMPLEMENTATION = {
+    Rendah:"Pertahankan hal yang sudah berjalan baik dan pantau pada pertemuan berikutnya.",
+    Sedang:"Gali contoh konkret saat wawancara, sepakati satu atau dua tujuan pendampingan, lalu ukur ulang.",
+    Tinggi:"Prioritaskan pendalaman dalam wawancara dan pertimbangkan asesmen lanjutan oleh psikolog atau psikiater."
+  };
+  function appendDomainImplementation(host,sessions) {
+    const rows = [];
+    sessions.forEach(session => (session.domains || []).forEach(domain => {
+      if (DOMAIN_TOPICS[domain.domainId] && LEVEL_IMPLEMENTATION[domain.level]) rows.push(domain);
+    }));
+    if (!rows.length) return;
+    const box = makeCard("rounded-xl border border-slate-200 bg-white p-3 space-y-2");
+    appendText(box,"h4","text-xs font-bold text-slate-900","Penjelasan skor dan implementasi (bukan diagnosis)");
+    rows.forEach(domain => {
+      appendText(box,"strong","text-xs text-slate-800",domain.label + " · " + domain.level + " (" + domain.percentage + "%)");
+      appendText(box,"p","text-xs leading-relaxed text-slate-600","Skor " + domain.level.toLowerCase() + " pada butir tentang " + DOMAIN_TOPICS[domain.domainId] + ".");
+      const safety = domain.domainId === "risiko_keamanan_diri" && (domain.level !== "Rendah" || (domain.highItems || []).length);
+      appendText(box,"p","text-xs leading-relaxed text-slate-600","Implementasi: " + (safety ? "Tinjau keamanan klien secara langsung hari ini sesuai prosedur keselamatan, apa pun total skornya." : LEVEL_IMPLEMENTATION[domain.level]));
+    });
+    appendText(box,"p","text-[11px] leading-relaxed text-slate-500","Hanya untuk konselor, psikolog, dan psikiater. Draf penjelasan ini perlu ditinjau pemeriksa.");
+    host.appendChild(box);
+  }
+
   function renderDomainTable(parent,session) {
     const section = makeCard("rounded-xl border border-slate-200 bg-white p-3 sm:p-4");
     appendText(section,"h4","text-sm font-bold text-slate-900",session.sessionKey === "sesi1" ? "Sesi 1 • Masa Kecil (5–18 Tahun)" : "Sesi 2 • Dewasa (18–50 Tahun)");
@@ -122,33 +152,7 @@
     appendText(scoreSection,"h4","text-sm font-bold text-slate-900","1. Ringkasan Skor & Hasil Instrumen");
     appendText(scoreSection,"p","text-xs leading-relaxed text-slate-600","Skor dihitung secara deterministik hanya bila seluruh butir domain lengkap dan valid. Kategori merupakan sinyal skrining, bukan diagnosis atau kesimpulan klinis.");
     (score.sessions || []).forEach(session => renderDomainTable(scoreSection,session));
-    // Optional unified interpretation: render only when the scoring payload supplies
-    // an exact instrument ID and an explicit low/high category. Never infer a band.
-    const interpretationApi = window.KedaiCeritaInterpretation;
-    if (interpretationApi && typeof interpretationApi.getInstrumentInterpretation === "function") {
-      const interpretationItems = [];
-      (score.sessions || []).forEach(session => {
-        (session.domains || []).forEach(domain => {
-          const instrumentId = domain.instrumentId || domain.instrument_id || domain.domainId || domain.id;
-          const level = String(domain.level || domain.interpretationLevel || "").toLowerCase();
-          if (!instrumentId || (level !== "tinggi" && level !== "rendah")) return;
-          const interpretation = interpretationApi.getInstrumentInterpretation(instrumentId, level);
-          if (interpretation) interpretationItems.push(interpretation);
-        });
-      });
-      if (interpretationItems.length) {
-        const guide = makeCard("rounded-xl border border-slate-200 bg-white p-3 space-y-2");
-        appendText(guide,"h4","text-xs font-bold text-slate-900","Penjelasan skor non-diagnostik");
-        interpretationItems.forEach(item => {
-          appendText(guide,"strong","text-xs text-slate-800",item.title + " · " + item.label);
-          appendText(guide,"p","text-xs leading-relaxed text-slate-600",item.clientState);
-          appendText(guide,"p","text-xs leading-relaxed text-slate-600","Tanda keseharian: " + item.dailySigns);
-          appendText(guide,"p","text-xs leading-relaxed text-slate-600","Arahan pendampingan: " + [item.interventions && item.interventions.konselor,item.interventions && item.interventions.psikolog,item.interventions && item.interventions.psikiater].filter(Boolean).join(" "));
-        });
-        appendText(guide,"p","text-[11px] leading-relaxed text-slate-500",interpretationItems[0].disclaimer || interpretationApi.INTERPRETATION_DISCLAIMER || "Interpretasi ini bersifat non-diagnostik.");
-        scoreSection.appendChild(guide);
-      }
-    }
+    appendDomainImplementation(scoreSection,score.sessions || []);
     if ((score.alerts || []).length) {
       const follow = makeCard("rounded-xl border border-amber-200 bg-amber-50 p-3");
       appendText(follow,"h4","text-xs font-bold text-amber-900","Sinyal tindak lanjut skrining");

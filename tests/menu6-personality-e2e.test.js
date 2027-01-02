@@ -193,9 +193,7 @@ test("all six exploratory Menu 6 modules issue, resolve, save, replay, and retri
     const saved = await submit(instrumentId, code, answers);
     assert.equal(saved.status, 200, moduleId + " save");
     assert.equal(saved.body.ok, true);
-    assert.equal(saved.body.result.totalAnswered, itemCount);
-    assert.equal(saved.body.result.severity, "descriptive");
-    assert.match(saved.body.result.interpretationNote, /Tidak memiliki norma populasi/);
+    assert.equal(saved.body.result, undefined, "klien tidak menerima hasil");
 
     const replay = await submit(instrumentId, code, answers);
     assert.equal(replay.status, 200);
@@ -225,6 +223,9 @@ test("all six exploratory Menu 6 modules issue, resolve, save, replay, and retri
     assert.equal(retrieved.status, 200, moduleId + " counselor retrieval");
     assert.equal(retrieved.body.submissions.length, 1, moduleId + " result count");
     assert.equal(retrieved.body.submissions[0].instrumentId, instrumentId);
+    assert.equal(retrieved.body.submissions[0].result.totalAnswered, itemCount);
+    assert.equal(retrieved.body.submissions[0].result.severity, "descriptive");
+    assert.match(retrieved.body.submissions[0].result.interpretationNote, /Tidak memiliki norma populasi/);
   }
 });
 
@@ -234,9 +235,7 @@ test("the supplied 40-item MBTI invitation saves and retrieves independently fro
   const saved = await submit("mbti40", code, answers);
   assert.equal(saved.status, 200);
   assert.equal(saved.body.ok, true);
-  assert.equal(saved.body.result.totalAnswered, 40);
-  assert.equal(saved.body.result.code, "ESTJ");
-  assert.equal(saved.body.result.requiresCounselorReview, false);
+  assert.equal(saved.body.result, undefined, "klien tidak menerima hasil");
 
   const retrieved = await sandbox.__get(
     { headers: new Headers() },
@@ -247,6 +246,7 @@ test("the supplied 40-item MBTI invitation saves and retrieves independently fro
   assert.equal(retrieved.status, 200);
   assert.equal(retrieved.body.submissions.length, 1);
   assert.equal(retrieved.body.submissions[0].source, "menu6-mbti40-pdf-v1");
+  assert.equal(retrieved.body.submissions[0].result.code, "ESTJ");
 });
 
 test("Menu 6 invitation records do not mutate the generic client session permission", async () => {

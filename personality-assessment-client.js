@@ -14,7 +14,7 @@
   const status=$("link-status");
   const canvas=$("signature-pad");
   const ctx=canvas.getContext("2d");
-  let signed=false,drawing=false,last=null,completionData=null;
+  let signed=false,drawing=false,last=null;
   function say(node,message,tone){node.textContent=message;node.dataset.tone=tone||"";}
   function create(tag,cls,text){const n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=text;return n;}
   function renderQuestions(){
@@ -53,44 +53,6 @@
   $("clear-signature").addEventListener("click",function(){ctx.clearRect(0,0,canvas.width,canvas.height);signed=false;say($("signature-status"),"Tanda tangan belum dibubuhkan.");updateProgress();});
   $("consent").addEventListener("change",updateProgress);
   function showCompletion(){
-    const data=completionData;
-    const result=data&&data.result&&typeof data.result==="object"?data.result:{};
-    const interpretation=window.KedaiCeritaInterpretation;
-    if(interpretation&&typeof interpretation.buildStaticNarrative==="function"){
-      const top=Array.isArray(result.topDimensions)&&result.topDimensions.length?result.topDimensions[0]:null;
-      const codes=[];
-      if(instrumentId==="attachment"&&top){
-        if(top.id==="secure")codes.push("RELASI_AMAN");
-        else if(top.id==="anxious")codes.push("RELASI_CEMAS");
-        else if(top.id==="avoidant")codes.push("RELASI_MENGHINDAR");
-      }
-      const narrative=interpretation.buildStaticNarrative({
-        testName:result.title||instrument.title||"Asesmen Kepribadian & Relasi",
-        nickname:top?top.label:undefined,
-        codes:codes
-      });
-      const section=create("section","panel");
-      section.id="personality-narrative-result";
-      section.append(create("h2","","Draf Narasi Kepribadian & Relasi"));
-      section.append(create("p","",narrative.nickname+" — "+narrative.summary));
-      [["Kekuatan utama",narrative.strengths],["Area yang perlu disadari",narrative.blindSpots]].forEach(function(group){
-        section.append(create("strong","",group[0]));
-        const list=create("ul","");
-        group[1].forEach(function(item){list.append(create("li","",item));});
-        section.append(list);
-      });
-      section.append(create("p","", "Di dalam relasi & komunikasi: "+narrative.relationship));
-      section.append(create("p","muted",narrative.disclaimer));
-      const existing=$("personality-narrative-result");
-      if(existing)existing.remove();
-      $("result").append(section);
-      if(typeof interpretation.buildPersonalityAiPrompt==="function"){
-        // Siapkan prompt opsional tanpa menjalankan provider AI atau mengirim data secara otomatis.
-        window.KedaiCeritaPendingPersonalityAiPrompt=interpretation.buildPersonalityAiPrompt({
-          testName:narrative.testName,nickname:narrative.nickname,codes:codes
-        },result.scores||[]);
-      }
-    }
     $("result").classList.remove("hidden");
     form.classList.add("hidden");
   }
@@ -117,7 +79,6 @@
       const data=await response.json().catch(function(){return {};});
       if(!response.ok||!data.ok)throw new Error(data.message||"Jawaban belum berhasil disimpan.");
       say($("submit-status"),"Jawaban berhasil disimpan.","success");
-      completionData=data;
       showCompletion();
     }catch(error){say($("submit-status"),error.message||"Pengiriman gagal. Coba kembali.");$("submit-button").disabled=false;$("submit-button").textContent="Kirim Jawaban";}
   });
