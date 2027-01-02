@@ -277,6 +277,6 @@
     return option?option[1]:String(value==null?"—":value);
   }
   global.HivPsychosocial={
-    DEFINITIONS,QUESTIONS:{K1,K2,K3},SCALE4,FREQ,score,buildSections,answeredCount,hasValue,optionLabel
+    DEFINITIONS,QUESTIONS:{K1,K2:[...K2,...K3],K3},SCALE4,FREQ,score,buildSections,answeredCount,hasValue,optionLabel
   };
 })(window);
