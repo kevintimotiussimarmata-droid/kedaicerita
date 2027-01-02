@@ -245,3 +245,14 @@ Gerbang Sesi Menggambar tetap fail-closed sampai validasi teknis/model, lisensi 
 ## Tata kelola AI klinis v1.44
 
 Adapter klinis menyediakan lima provider, tetapi konfigurasi produksi masih fail-closed karena flag persetujuan/validasi model belum aktif. Qwen menjadi provider utama setelah gate lengkap. Provider eksternal lain memerlukan consent digital bertanda tangan per sesi yang secara eksplisit mencakup provider tujuan. Semua hasil adalah draf sementara; AI tidak menetapkan diagnosis. AI diblokir dari Lembar Kerja Ringkasan dan Rekam Klien. Detail konfigurasi dan pemeriksaan ada di `AI_GOVERNANCE_SETUP.md`.
+
+
+## TAPAS Computational Psychiatry (KC-CPI v1)
+
+KedaiCerita now includes a separate **Computational Psychiatry Lab** linked from Psychiatry Engines. The first increment is an educational, browser-local demonstrator for volatility-aware belief updating using synthetic binary observations or a manually entered 0/1 sequence. It reports prediction error, surprise, Brier score, and an explicitly labelled volatility proxy.
+
+**Scientific boundary:** this is an independently written teaching surrogate, not TAPAS, not the Hierarchical Gaussian Filter (HGF), and not a numerical implementation equivalent to TAPAS/PyHGF. It does not perform model inversion or estimate clinical parameters. It is not a patient assessment, screening, diagnosis, risk, prognosis, or treatment-response tool.
+
+**Privacy:** no patient/client records, AI calls, API requests, Worker/KV writes, or automatic persistence. JSON export is local and user-initiated.
+
+See [TAPAS Computational Psychiatry integration notes](docs/TAPAS-COMPUTATIONAL-PSYCHIATRY.md) for upstream references, licensing boundaries, and the future research roadmap.
