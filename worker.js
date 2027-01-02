@@ -1057,6 +1057,7 @@ export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
     if (url.pathname === "/api/k2-research/campaign" && request.method === "POST") return k2ResearchApi.createCampaign(request,env);
+    if (url.pathname === "/api/k2-research/campaign" && request.method === "GET") return k2ResearchApi.getCampaign(request,url,env);
     if (url.pathname === "/api/k2-research/participant" && request.method === "POST") return k2ResearchApi.createParticipant(request,env);
     const billingResponse = await billingApi.handle(request, url, env);
     if (billingResponse) return billingResponse;
