@@ -51,6 +51,16 @@
 ## Unreleased
 
 ### Added
+- Tambahkan edukasi pascakuisioner terpisah untuk K1 dan K2: dukungan psikososial ODHIV untuk K1; edukasi HIV/AIDS, ARV/U=U, IMS, PrEP/PEP/doxy-PEP, keamanan seksual, pemeriksaan berkala, serta dukungan afirmatif LGBTQ+ untuk K2.
+- Tampilkan identitas dan foto profil konselor pada lembar edukasi melalui endpoint publik yang dibatasi pada kode undangan asesmen K1/K2 yang masih valid; tombol kontak menggunakan tautan WhatsApp universal `wa.me`.
+
+### Changed
+- Tegaskan K2 sebagai satu instrumen terpadu (42 butir) yang menggabungkan materi K2/K3 sebelumnya. Penerbitan K3 baru tidak ditawarkan; akses arsip/tautan K3 lama tetap dipertahankan untuk kompatibilitas.
+
+### Security
+- Endpoint profil konselor untuk klien hanya mengembalikan nama, profesi, nomor WhatsApp, dan foto profil pemilik melalui undangan K1/K2 valid, dengan `Cache-Control: no-store`; tidak mengembalikan data akun atau profil profesional lain.
+
+### Added
 - Add a generic OpenAI-compatible provider (`compat`) for clinical drafts, drawing-session vision, and AI Copilot. Endpoint, key, and models are configured with `OPENAI_COMPAT_BASE_URL`, `OPENAI_COMPAT_API_KEY` (Worker Secret), `OPENAI_COMPAT_MODEL`, and `OPENAI_COMPAT_VISION_MODEL`. The provider stays fail-closed until the base URL, model, and key are valid and `AI_CLINICAL_COMPAT_APPROVED`/`AI_CLINICAL_COMPAT_MODEL_VALIDATED` or `AI_ASSISTANT_COMPAT_ENABLED` are active; existing providers, consent gates, and audit trails are unchanged.
 - Add `scripts/deploy-production.sh` so a release can be deployed and verified without GitHub Actions: it checks the Cloudflare token, runs `wrangler deploy`, then verifies `/api/version`, every release asset on the home page, the client portal page and script, the drawing session and its endpoints, and the service worker shell. Modes `--dry-run`, `--smoke-only`, and `--skip-smoke` cover building without credentials, verifying a live deployment, and deploying without checks. The script never prints the token.
 
