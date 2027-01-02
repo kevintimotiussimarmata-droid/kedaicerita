@@ -15,14 +15,20 @@ export function createK2ResearchApi(deps) {
     const parsed = await readJson(request,4096);
     if (parsed.error) return jsonResponse({ok:false,message:parsed.error},400);
     const name = String(parsed.body?.name || "").trim();
+    const researcherName = String(parsed.body?.researcherName || "").trim();
+    const contact = String(parsed.body?.contact || "").trim();
+    const purpose = String(parsed.body?.purpose || "").trim();
+    const retentionDays = Math.max(30,Math.min(3650,Number(parsed.body?.retentionDays)||365));
     if (!name || name.length > 120) return jsonResponse({ok:false,message:"Nama proyek penelitian wajib diisi (maksimal 120 karakter)."},400);
+    if (!researcherName || researcherName.length>120 || !contact || contact.length>180 || !purpose || purpose.length<20 || purpose.length>1000)
+      return jsonResponse({ok:false,message:"Nama penanggung jawab, kontak, dan tujuan penelitian (20–1.000 karakter) wajib diisi untuk lembar persetujuan."},400);
     const code = clinicalAssessmentOpaqueToken();
     const hash = await sha256Hex(code);
     const now = Date.now();
     if (parsed.body?.ethicsApprovalConfirmed !== true) return jsonResponse({ok:false,code:"K2_RESEARCH_ETHICS_CONFIRMATION_REQUIRED",message:"Konfirmasi bahwa protokol penelitian dan lembar persetujuan telah ditinjau sesuai ketentuan etik wajib diberikan."},422);
     const ttlDays = Math.max(1,Math.min(90,Number(parsed.body?.ttlDays)||30));
     const campaign = {
-      type:"k2_research_campaign", name, createdAt:new Date(now).toISOString(),
+      type:"k2_research_campaign", name, researcherName, contact, purpose, retentionDays, createdAt:new Date(now).toISOString(),
       createdBy:String(actor.user||"counselor").slice(0,120), expiresAt:now+ttlDays*86400000,
       consentVersion:CONSENT_VERSION, participantCount:0, status:"active"
     };
@@ -32,6 +38,16 @@ export function createK2ResearchApi(deps) {
     base.searchParams.set("instrument","K2");
     base.searchParams.set("research",code);
     return noStore(jsonResponse({ok:true,name,code,url:base.toString(),expiresAt:new Date(campaign.expiresAt).toISOString(),consentVersion:CONSENT_VERSION},201));
+  }
+  async function getCampaign(request,url,env) {
+    const code=String(url.searchParams.get("code")||"").trim();
+    if(!/^[A-Za-z0-9_-]{40,80}$/.test(code))return jsonResponse({ok:false,message:"QR penelitian tidak valid."},400);
+    let campaign;
+    try{campaign=JSON.parse(await env.ASESMEN_KV.get(campaignKey(await sha256Hex(code)))||"null");}
+    catch(_){return jsonResponse({ok:false,message:"Informasi penelitian tidak dapat dibaca."},503);}
+    if(!campaign||campaign.type!=="k2_research_campaign"||campaign.status!=="active"||!Number.isFinite(campaign.expiresAt)||Date.now()>campaign.expiresAt)
+      return jsonResponse({ok:false,message:"QR penelitian tidak aktif atau sudah kedaluwarsa."},410);
+    return noStore(jsonResponse({ok:true,campaign:{name:campaign.name,researcherName:campaign.researcherName,contact:campaign.contact,purpose:campaign.purpose,retentionDays:campaign.retentionDays,expiresAt:new Date(campaign.expiresAt).toISOString()}}));
   }
   async function createParticipant(request, env) {
     const parsed = await readJson(request,8192);
@@ -96,5 +112,5 @@ export function createK2ResearchApi(deps) {
     }
     return jsonResponse({ok:false,message:"Sistem belum berhasil menghasilkan ID Klien unik. Silakan coba kembali."},503);
   }
-  return {createCampaign,createParticipant,consentVersion:CONSENT_VERSION};
+  return {createCampaign,getCampaign,createParticipant,consentVersion:CONSENT_VERSION};
 }
