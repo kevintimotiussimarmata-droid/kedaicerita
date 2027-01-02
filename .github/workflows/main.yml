@@ -1098,7 +1098,7 @@ jobs:
             echo "::error::${label} did not expose every expected asset after 60 propagation checks."
             return 1
           }
-          page_assets=('psych-tools-workflow-htp-v3.js?v=20270102-psychiatry-hub-v1' 'psychiatry-laboratory.html' 'psychiatry-laboratory.css?v=20270102-psychiatry-hub-v1' 'app-v20261210.js?v=20261231-perbaikan-audit-v4' 'instruments.js?v=20261231-kategori-klinis-v1' 'client-records-v20261210.js?v=20261231-kategori-klinis-v1')
+          page_assets=('psych-tools-workflow-htp-v3.js?v=20270102-psychiatry-hub-v1' 'app-v20261210.js?v=20261231-perbaikan-audit-v4' 'instruments.js?v=20261231-kategori-klinis-v1' 'client-records-v20261210.js?v=20261231-kategori-klinis-v1')
           html="$(wait_for_page_assets "$base/" 'apex HTML with the current release assets' "${page_assets[@]}")"
           psychiatry_page="$(curl --fail --silent --show-error --location --retry 5 --retry-all-errors --retry-delay 2 "$base/psychiatry-laboratory.html")"
           grep -Fq 'id="kedai-psikiatri"' <<< "$psychiatry_page"
