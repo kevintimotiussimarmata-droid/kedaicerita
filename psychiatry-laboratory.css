@@ -77,3 +77,11 @@ footer p{margin:5px 0}
 .medication-reference-item p,.medication-reference-item small{display:block;margin:4px 0;color:var(--muted);font-size:.78rem}
 .medication-reference-item a{display:inline-flex;margin-top:7px;color:var(--violet);font-size:.82rem;font-weight:750}
 .medication-reference-safety{margin-top:10px;padding:10px 12px;border-left:3px solid #b7791f;border-radius:7px;background:#fff8e8;color:#624513;font-size:.8rem}
+
+.patient-management-workflow{margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
+.patient-management-workflow h4{margin:0 0 8px;color:#30245f;font-size:.95rem}
+.patient-management-workflow>p{color:var(--muted);font-size:.82rem}
+.patient-management-steps{display:grid;gap:8px;padding-left:22px;color:var(--ink);font-size:.82rem}
+.patient-management-links{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:8px;margin-top:12px}
+.patient-management-links a{padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#fbfcff;color:var(--violet);font-size:.82rem;font-weight:750;text-decoration:underline;text-underline-offset:3px}
+.patient-management-notice{margin-top:10px;padding:10px 12px;border-left:3px solid #b7791f;border-radius:7px;background:#fff8e8;color:#624513;font-size:.8rem}
