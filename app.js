@@ -2445,6 +2445,45 @@ function severityBadgeClass(sev) {
   return "bg-emerald-50 text-emerald-700 border-emerald-200";
 }
 
+function appendScoreReadingGuide(host, sessionKey, scoreIds) {
+  var api = window.KedaiCeritaInterpretation;
+  if (!api || !api.INSTRUMENT_INTERPRETATION_GUIDE) return;
+  var ids = scoreIds.slice();
+  var moduleMatch = /^sesi(\d+)$/.exec(String(sessionKey || ""));
+  // Sesi 16-24 dijelaskan per modul, bukan per instrumen.
+  if (moduleMatch && scoreIds.length) ids.push("SESSION-" + moduleMatch[1]);
+  ids = ids.filter(function(id) { return api.INSTRUMENT_INTERPRETATION_GUIDE[id]; });
+  if (!ids.length) return;
+  var box = document.createElement("div");
+  box.className = "score-reading-guide glass-card rounded-2xl border border-slate-200 bg-white p-4 space-y-2";
+  function add(parent, tag, cls, text) {
+    var node = document.createElement(tag);
+    node.className = cls;
+    node.textContent = text;
+    parent.appendChild(node);
+    return node;
+  }
+  add(box, "h4", "text-sm font-bold text-slate-900", "Panduan membaca skor (non-diagnostik)");
+  add(box, "p", "text-xs text-slate-600", "Referensi arah skor rendah dan tinggi. Aplikasi tidak menentukan kategori klien; pemeriksa yang menilainya.");
+  ids.forEach(function(id) {
+    var details = document.createElement("details");
+    add(details, "summary", "text-xs font-bold text-slate-800", api.INSTRUMENT_INTERPRETATION_GUIDE[id].title);
+    ["rendah", "tinggi"].forEach(function(levelKey) {
+      var item = api.getInstrumentInterpretation(id, levelKey);
+      var steps = item.interventions || {};
+      add(details, "p", "mt-2 text-xs font-bold text-slate-700", item.label);
+      add(details, "p", "text-xs text-slate-600", item.clientState);
+      add(details, "p", "text-xs text-slate-600", "Tanda keseharian: " + item.dailySigns);
+      add(details, "p", "text-xs text-slate-600", "Konselor: " + steps.konselor);
+      add(details, "p", "text-xs text-slate-600", "Psikolog: " + steps.psikolog);
+      add(details, "p", "text-xs text-slate-600", "Psikiater: " + steps.psikiater);
+    });
+    box.appendChild(details);
+  });
+  add(box, "p", "text-[11px] text-slate-500", api.INTERPRETATION_DISCLAIMER);
+  host.appendChild(box);
+}
+
 function renderClinicianReport() {
   updateShareLinkUI();
   var scores = computeScores();
@@ -2600,6 +2639,8 @@ function renderClinicianReport() {
     guideHost.innerHTML = window.Session16CounselorGuide.render(scores, escapeHtml);
     if (guideHost.firstElementChild) grid.appendChild(guideHost.firstElementChild);
   }
+
+  appendScoreReadingGuide(grid, state.meta.activeSessionKey, scoreIds);
 
   incompleteInstrumentIds.forEach(function(id) {
     var validation = state.lastInstrumentValidation[id] || {};
