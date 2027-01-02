@@ -224,7 +224,19 @@
     );
     const labGrid = element("div", "ptw-grid");
     labGrid.id = "psych-tools-laboratories";
-    labGrid.append(cognitiveLabEntry, visualLabEntry);
+    const kedaiPsychiatryEntry = element("a", "ptw-card");
+    kedaiPsychiatryEntry.id = "psych-tools-kedai-psikiatri-entry";
+    kedaiPsychiatryEntry.href = "psychiatry-laboratory.html#kedai-psikiatri";
+    kedaiPsychiatryEntry.setAttribute("aria-label", "Buka Kedai Psikiatri, ruang edukasi dan referensi psikiatri");
+    kedaiPsychiatryEntry.style.textDecoration = "none";
+    kedaiPsychiatryEntry.append(element("h3", "", "Kedai Psikiatri"),element("p", "", "Psikoedukasi · ICD-10/ICD-11 · Instrumen · Riset & pedoman"),element("span", "ptw-tag ready", "Ruang edukasi dan referensi · Buka"));
+    const klinikPsychiatryEntry = element("a", "ptw-card");
+    klinikPsychiatryEntry.id = "psych-tools-klinik-psikiatri-entry";
+    klinikPsychiatryEntry.href = "psychiatry-laboratory.html#klinik-psikiatri";
+    klinikPsychiatryEntry.setAttribute("aria-label", "Buka Klinik Psikiatri, kerangka dukungan kerja profesional");
+    klinikPsychiatryEntry.style.textDecoration = "none";
+    klinikPsychiatryEntry.append(element("h3", "", "Klinik Psikiatri"),element("p", "", "Formulasi klinis · Diferensial · Keselamatan · Tinjauan profesional"),element("span", "ptw-tag ready", "Kerangka ruang kerja profesional · Buka"));
+    labGrid.append(cognitiveLabEntry, visualLabEntry, kedaiPsychiatryEntry, klinikPsychiatryEntry);
     root.append(labGrid);
 
     const activeBanner = element("div", "ptw-banner");
