@@ -444,6 +444,13 @@ export function createHivPsychosocialApi(deps) {
         throw new Error("HIV_ASSESSMENT_RECORD_SAVE_FAILED");
       }
       await appendClinicalAudit(env,clientId,{user:"client"},"submit_hiv_psychosocial_"+instrument,[inv.assessmentId,body.completed?"completed":"draft"]);
+      if(inv.researchCampaignHash){
+        try{
+          const participantKey="k2-research-participant:"+inv.researchCampaignHash+":"+clientId;
+          const participant=JSON.parse(await env.ASESMEN_KV.get(participantKey)||"null");
+          if(participant){participant.status=body.completed?"completed":"draft";participant.updatedAt=now;participant.submittedAt=record.submittedAt;await env.ASESMEN_KV.put(participantKey,JSON.stringify(participant));}
+        }catch(_){}
+      }
     }catch(_){return jsonResponse({ok:false,message:"Jawaban belum berhasil disimpan. Periksa koneksi lalu coba kembali."},503);}
     const safetyPriority=scoringResult.flags.some(f=>f.id==="suicide_risk_protocol");
     if(instrument==="K1"&&safetyPriority&&!record.safetyAlertedAt&&typeof notifyCounselorOfEvent==="function"){
