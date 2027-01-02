@@ -448,7 +448,7 @@ export function createHivPsychosocialApi(deps) {
         try{
           const participantKey="k2-research-participant:"+inv.researchCampaignHash+":"+clientId;
           const participant=JSON.parse(await env.ASESMEN_KV.get(participantKey)||"null");
-          if(participant){participant.status=body.completed?"completed":"draft";participant.updatedAt=now;participant.submittedAt=record.submittedAt;await env.ASESMEN_KV.put(participantKey,JSON.stringify(participant));}
+          if(participant){participant.status=body.completed?"completed":"draft";participant.updatedAt=now;participant.submittedAt=record.submittedAt;await env.ASESMEN_KV.put(participantKey,JSON.stringify(participant),{expirationTtl:Math.max(1,Math.ceil((Number(participant.retentionExpiresAt)-Date.now())/1000))});}
         }catch(_){}
       }
     }catch(_){return jsonResponse({ok:false,message:"Jawaban belum berhasil disimpan. Periksa koneksi lalu coba kembali."},503);}

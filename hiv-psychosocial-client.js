@@ -275,6 +275,10 @@
     $("page-subtitle").textContent=definition.description;
     $("instrument-pill").textContent="Asesmen • "+(instrument==="K1"?"21 item":instrument==="K2"?"42 butir":"18 butir");
     $("consent-description").textContent=researchCode?"Anda akan berpartisipasi dalam penelitian "+definition.title+". Setelah persetujuan ini, sistem membuat ID Klien acak yang tidak memuat nama atau identitas pribadi. Jawaban bersifat pseudonim (bukan anonim sepenuhnya) dan dapat ditinjau oleh pengelola penelitian yang berwenang. Partisipasi sukarela; Anda dapat berhenti sebelum mengirim jawaban. K2 memuat pertanyaan sensitif terkait pengetahuan HIV/ARV/ODHIV/LGBTQ+, kesehatan seksual, pencegahan HIV/IMS, dan kebutuhan dukungan. Kuesioner internal ini belum tervalidasi sebagai alat diagnosis atau norma populasi; skor bukan diagnosis. Jangan masukkan nama, nomor telepon, atau informasi pengenal.":"Anda akan mengisi "+definition.title+". Jawaban tidak anonim: seluruh jawaban akan disimpan bersama ID Klien pada tautan ini dan dapat ditinjau konselor yang berwenang. Kuesioner ini merupakan alat pengumpulan informasi internal yang belum tervalidasi sebagai alat diagnosis atau norma populasi; skor bukan diagnosis dan harus ditinjau manusia. "+(instrument==="K1"?"K1 memuat informasi sensitif tentang status/kondisi HIV, perawatan, pengalaman seksual, emosi, dan pikiran menyakiti diri. Respons q19e positif memerlukan tindak lanjut langsung oleh petugas; notifikasi aplikasi bukan pengganti pertolongan manusia. Jika Anda tidak nyaman menjawab, hentikan dan hubungi konselor.":"K2 memuat pengetahuan dan sikap HIV/ARV/ODHIV/LGBTQ+ serta data sensitif kesehatan seksual, pencegahan HIV/IMS, dan kebutuhan dukungan. Jawaban terhubung dengan ID Klien, bukan anonim; Anda dapat memilih Tidak ingin menjawab.")+" Jawaban tersimpan sebagai draf saat Anda melanjutkan ke pertanyaan berikutnya. Seluruh butir perlu lengkap sebelum jawaban dapat dikirim.";
+    if(researchCode){
+      const privacyNotice=$("consent-privacy-notice");
+      if(privacyNotice)privacyNotice.textContent="Privasi dan penggunaan data. QR ini tidak memuat ID Klien. Setelah Anda menyetujui penelitian, sistem membuat ID Klien acak dan Session ID K2 yang terpisah. Jawaban terhubung ke ID tersebut, sehingga bersifat rahasia/pseudonim dan bukan anonim sepenuhnya. Sesi K2 menggunakan tautan akses khusus yang terikat pada perangkat pertama.";
+    }
     if($("research-profile"))$("research-profile").hidden=!researchCode;
     if($("research-adult-check"))$("research-adult-check").hidden=!researchCode;
   }
@@ -287,7 +291,7 @@
         const c=disclosure.campaign||{};
         const details=$("research-study-details");
         if(details){
-          details.textContent="Penelitian: "+String(c.name||"KedaiCerita K2")+". Tujuan: "+String(c.purpose||"").trim()+" Penanggung jawab: "+String(c.researcherName||"").trim()+". Kontak: "+String(c.contact||"").trim()+". Data penelitian disimpan maksimal "+String(c.retentionDays||365)+" hari sesuai kebijakan penelitian.";
+          details.textContent="Penelitian: "+String(c.name||"KedaiCerita K2")+". Tujuan: "+String(c.purpose||"").trim()+" Penanggung jawab: "+String(c.researcherName||"").trim()+". Kontak: "+String(c.contact||"").trim()+". Rencana retensi data yang ditetapkan penanggung jawab: "+String(c.retentionDays||365)+" hari. Penghapusan mengikuti protokol penelitian dan kebijakan institusi.";
           details.hidden=false;
         }
         $("consent-description").textContent+=" Proyek ini dikelola oleh "+String(c.researcherName||"penanggung jawab penelitian")+". Untuk pertanyaan atau permintaan terkait data, hubungi "+String(c.contact||"penanggung jawab penelitian")+".";
