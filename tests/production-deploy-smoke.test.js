@@ -7,10 +7,16 @@ const deployWorkflow = fs.readFileSync(".github/workflows/deploy-cloudflare.yml"
 
 
 test("psychiatry hub is verified as its own page instead of being required in the main app shell", () => {
-  assert.match(workflow, /page_assets=\('psych-tools-workflow-htp-v3\.js\?v=20270102-psychiatry-hub-v1'/);
+  assert.match(workflow, /page_assets=\('psych-tools-workflow-htp-v3\.js\?v=20270102-psychiatry-hub-v2'/);
   assert.doesNotMatch(workflow.match(/page_assets=\([^\n]+\)/)?.[0] || "", /psychiatry-laboratory\.html|psychiatry-laboratory\.css/);
   assert.match(workflow, /curl --fail --silent --show-error --location --retry 5 --retry-all-errors --retry-delay 2 "\$base\/psychiatry-laboratory\.html"/);
-  assert.match(workflow, /curl --fail --silent --show-error --location --retry 5 --retry-all-errors --retry-delay 2 "\$base\/psychiatry-laboratory\.css\?v=20270102-psychiatry-hub-v1"/);
+  assert.match(workflow, /curl --fail --silent --show-error --location --retry 5 --retry-all-errors --retry-delay 2 "\$base\/psychiatry-laboratory\.css\?v=20270102-psychiatry-hub-v2"/);
+});
+
+test("production smoke verifies the versioned psychiatry knowledge directory", () => {
+  assert.match(workflow, /psychiatry-engines\.js\?v=20270102-six-engines-v2/);
+  assert.match(workflow, /WHO-MHGAP-3-2023/);
+  assert.match(workflow, /knowledgeSources/);
 });
 
 test("production smoke test waits for the new Worker API release on both custom domains", () => {

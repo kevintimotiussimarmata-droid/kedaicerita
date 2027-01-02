@@ -154,6 +154,46 @@
       version: "Indeks literatur",
       url: "https://pubmed.ncbi.nlm.nih.gov/",
       note: "Abstrak dan artikel perlu appraisal mutu, desain studi, populasi, konflik kepentingan, dan relevansi klinis."
+    },
+    {
+      id: "WHO-MENTAL-HEALTH",
+      title: "WHO — Mental health",
+      category: "Psikoedukasi & kebijakan",
+      publisher: "World Health Organization",
+      jurisdiction: "Internasional",
+      version: "Halaman topik; cek revisi sumber",
+      url: "https://www.who.int/health-topics/mental-health",
+      note: "Ikhtisar kesehatan mental, faktor pelindung dan risiko, serta respons WHO."
+    },
+    {
+      id: "WHO-MHGAP-3-2023",
+      title: "WHO mhGAP guideline — third edition",
+      category: "Pedoman klinis",
+      publisher: "World Health Organization",
+      jurisdiction: "Internasional",
+      version: "Edisi ketiga · 20 November 2023",
+      url: "https://www.who.int/publications/i/item/9789240084278",
+      note: "Pedoman kondisi mental, neurologis, dan penggunaan zat; periksa rekomendasi, konteks populasi, dan implementasi lokal."
+    },
+    {
+      id: "WHO-ICD-SUPPORTED-RELEASES",
+      title: "WHO ICD — supported classifications, versions, and languages",
+      category: "Klasifikasi",
+      publisher: "World Health Organization",
+      jurisdiction: "Internasional",
+      version: "Daftar release mencakup 2026-01",
+      url: "https://icd.who.int/docs/icd-api/SupportedClassifications/",
+      note: "Periksa release dan bahasa yang benar-benar tersedia; jangan mengasumsikan Bahasa Indonesia tersedia."
+    },
+    {
+      id: "OPENFDA-DRUG-LABEL",
+      title: "openFDA — drug labeling API",
+      category: "Informasi obat",
+      publisher: "U.S. Food and Drug Administration",
+      jurisdiction: "Amerika Serikat",
+      version: "API label obat; pembaruan berkala",
+      url: "https://open.fda.gov/apis/drug/label/",
+      note: "Data label terstruktur; FDA menyatakan label yang dikonversi belum diverifikasi dan tidak boleh menjadi dasar tunggal keputusan perawatan."
     }
   ];
 
