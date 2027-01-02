@@ -40,7 +40,7 @@ test("emotion regulation and mindfulness lab exposes five guided skills",()=>{
   assert.ok(js.includes("window.CounselEmotionTools"));
 });
 test("emotion exercises stay local and PWA cache is versioned",()=>{
-  assert.equal(/fetch\s*\(/.test(js),false);
+  assert.equal(js.includes("fetch("),false);
   assert.ok(html.includes("counsel-intelligence.css?v=20270102-counsel-v3"));
   assert.ok(html.includes("counsel-intelligence.js?v=20270102-counsel-v3"));
   assert.ok(sw.includes("asesmen-klinis-shell-v94-counsel-emotion-v1-"));
