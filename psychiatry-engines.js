@@ -717,7 +717,7 @@
             const purpose = document.createElement("p");
             purpose.textContent = entry.purpose;
             const limitation = document.createElement("small");
-            limitation.textContent = entry.limitation || "Metadata katalog; status validasi, bahasa, populasi, dan kelayakan penggunaan harus diperiksa sebelum interpretasi klinis.";
+            limitation.textContent = entry.limitation || "Metadata katalog; status validasi, lisensi, bahasa, populasi, dan kelayakan penggunaan harus diperiksa sebelum interpretasi klinis.";
             item.append(name, meta, purpose, limitation);
             results.append(item);
           });

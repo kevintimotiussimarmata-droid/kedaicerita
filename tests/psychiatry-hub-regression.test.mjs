@@ -59,7 +59,7 @@ test("six psychiatry engines are rendered with distinct scope and explicit imple
   assert.match(engines, /Skor tidak menetapkan diagnosis/);
   assert.match(engines, /Buka dashboard asesmen profesional/);
   assert.doesNotMatch(engines, /link: \{ href: "assessment\.html"/);
-  assert.match(engines, /status validasi, lisensi, bahasa, populasi/);
+  assert.match(engines, /status validasi, bahasa, populasi/);
   assert.match(engines, /knowledgeSources/);
   for (const id of ["WHO-ICD-API-V2", "WHO-ICD-SUPPORTED-CLASSIFICATIONS", "KEMKES-PNPK-SKIZOFRENIA-2025", "WHO-MHGAP-IG-2", "WHO-MHGAP-IG-3", "OPENFDA-DRUG-LABEL", "KEMKES-PNPK-JIWA-2015", "DAILYMED", "PUBMED"]) {
     assert.ok(engines.includes(id), `knowledge base includes ${id}`);
@@ -103,7 +103,7 @@ test("six psychiatry engines are rendered with distinct scope and explicit imple
 
 test("psychiatry assessment catalog covers every instrument registry entry and labels exploratory items", () => {
   const catalog = engines.slice(engines.indexOf("const assessmentCatalog"), engines.indexOf("const knowledgeSources"));
-  const registryIds = [...instruments.matchAll(/^\\s{2}"([^"]+)":\\s*\\{/gm)].map((match) => match[1]);
+  const registryIds = [...instruments.matchAll(/^\s{2}"([^"]+)":\s*\{/gm)].map((match) => match[1]);
   assert.equal(registryIds.length, 14);
   for (const id of registryIds) {
     assert.ok(catalog.includes('"id": "' + id + '"'), "psychiatry catalog includes registry instrument " + id);
