@@ -49,6 +49,16 @@ test("six psychiatry engines are rendered with distinct scope and explicit imple
   }
   assert.match(html, /data-psychiatry-engines/);
   assert.match(html, /psychiatry-engines\.js\?v=20270102-six-engines-v1/);
+  assert.match(engines, /assessmentCatalog/);
+  for (const id of ["DERS-16", "LEC-5", "PCL-5", "ACES", "PANAS-20", "WHO-5", "PHQ-9", "GAD-7", "DASS-21", "WHODAS-2-12"]) {
+    assert.ok(engines.includes(`"id": "${id}"`), `assessment catalog includes ${id}`);
+  }
+  assert.match(engines, /Cari instrumen asesmen psikiatri/);
+  assert.match(engines, /aria-live/);
+  assert.match(engines, /Skor tidak menetapkan diagnosis/);
+  assert.match(engines, /Buka dashboard asesmen profesional/);
+  assert.doesNotMatch(engines, /link: \{ href: "assessment\.html"/);
+  assert.match(engines, /status validasi, lisensi, bahasa, populasi/);
   assert.match(engines, /Status: /);
   assert.match(engines, /DSM-5-TR hanya melalui akses berlisensi/);
   assert.match(engines, /AI tidak boleh menetapkan diagnosis atau kode final/);
