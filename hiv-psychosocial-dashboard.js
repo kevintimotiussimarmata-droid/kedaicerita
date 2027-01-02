@@ -94,8 +94,8 @@
     shell.id="hiv-psychosocial-link-tools";
     shell.append(el("p","text-[11px] font-extrabold uppercase tracking-wider text-emerald-700","SESI AKTIF"));
     shell.append(el("p","text-[11px] font-extrabold uppercase tracking-wider text-violet-700","KUESIONER HIV & PSIKOSOSIAL"));
-    shell.append(el("h3","text-sm font-bold text-slate-900","K1 — ODHIV (21 item), K2 — Masyarakat (24 butir), dan K3 — HIV & Psikososial Seksual (18 butir)"));
-    shell.append(el("p","text-xs leading-relaxed text-slate-600","K1, K2, dan K3 merupakan kuesioner internal orisinal. Jawaban terhubung ke ID Klien, bersifat rahasia/pseudonim, bukan anonim, dan belum tervalidasi sebagai instrumen diagnosis atau norma populasi. K3 memuat data sangat sensitif; terapkan pembatasan akses dan persetujuan sukarela. Semua tautan terikat pada perangkat pertama."));
+    shell.append(el("h3","text-sm font-bold text-slate-900","K1 — ODHIV (21 item) dan K2 — Asesmen Terpadu HIV, Kesehatan Seksual & Psikososial (42 butir))"));
+    shell.append(el("p","text-xs leading-relaxed text-slate-600","K1 dan K2 merupakan kuesioner internal orisinal. K2 menggabungkan 24 butir pengetahuan/sikap dengan 18 butir deskriptif kesehatan seksual/psikososial; skoring kedua bagian tetap terpisah. Jawaban terhubung ke ID Klien, bukan anonim, dan belum tervalidasi untuk diagnosis/norma populasi. Data seksual sangat sensitif; gunakan persetujuan sukarela dan pembatasan akses. K3 tetap tersedia hanya untuk arsip lama. Semua tautan terikat pada perangkat pertama."));
     const safetyBox=el("div","rounded-xl border border-amber-200 bg-amber-50 p-3 space-y-2");
     safetyBox.append(el("p","text-xs font-extrabold text-amber-950","Pengawasan manusia wajib untuk K1"));
     safetyBox.append(el("p","text-[11px] leading-relaxed text-amber-900","K1 memuat butir q19e tentang pikiran menyakiti diri/mengakhiri hidup. Tautan K1 hanya boleh diterbitkan ketika petugas yang ditunjuk dan terlatih tersedia untuk dihubungi segera selama pengisian, mampu melakukan klarifikasi langsung, dan memiliki prosedur rujukan/eskalasi yang siap. Notifikasi aplikasi hanya pelengkap, bukan pengganti tindak lanjut manusia."));
@@ -108,21 +108,21 @@
     const actions=el("div","flex flex-wrap gap-2");
     const createK1=el("button",primaryButton,"Buat tautan K1");
     const createK2=el("button",smallButton,"Buat tautan K2");
-    const createK3=el("button",smallButton,"Buat tautan K3");
+    const createK3=null;
     const copy=el("button",smallButton,"Salin tautan");
-    [createK1,createK2,createK3,copy].forEach(button=>button.type="button");
+    [createK1,createK2,copy].forEach(button=>button.type="button");
     createK1.id="hiv-psych-issue-k1";createK1.disabled=true;
-    createK2.id="hiv-psych-issue-k2";createK3.id="hiv-psych-issue-k3";
+    createK2.id="hiv-psych-issue-k2";
     copy.disabled=true;
-    actions.append(createK1,createK2,createK3,copy);
+    actions.append(createK1,createK2,copy);
     const input=el("input","w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2.5 text-xs text-slate-700");
     input.type="url";input.readOnly=true;input.placeholder="Tautan K1, K2, atau K3 akan tampil di sini";input.setAttribute("aria-label","Tautan aman K1, K2, atau K3");
-    const status=el("p","text-xs text-slate-500","Pilih ID Klien aktif. K1 berlaku 24 jam; K2 dan K3 berlaku 7 hari.");
+    const status=el("p","text-xs text-slate-500","Pilih ID Klien aktif. K1 berlaku 24 jam; K2 berlaku 7 hari.");
     status.setAttribute("role","status");status.setAttribute("aria-live","polite");
     shell.append(actions,input,status);
     coverage.addEventListener("change",()=>{createK1.disabled=!coverage.checked;});
     async function issue(instrument) {
-      const create=instrument==="K1"?createK1:instrument==="K2"?createK2:createK3;
+      const create=instrument==="K1"?createK1:createK2;
       const ctx=context(),clientId=String(ctx.clientId||"").trim(),clientName=String(ctx.clientName||"").trim(),clientAge=Number(ctx.clientAge)||0;
       if(!ctx.counselorToken){status.textContent="Sesi konselor tidak aktif. Silakan login kembali.";status.className="text-xs text-rose-700";return;}
       if(!/^[A-Za-z0-9_-]{1,100}$/.test(clientId)){status.textContent="Pilih atau buat ID Klien terlebih dahulu.";status.className="text-xs text-rose-700";return;}
@@ -151,7 +151,7 @@
     }
     createK1.addEventListener("click",()=>issue("K1"));
     createK2.addEventListener("click",()=>issue("K2"));
-    createK3.addEventListener("click",()=>issue("K3"));
+    
     copy.addEventListener("click",async()=>{
       if(!input.value)return;
       try{await navigator.clipboard.writeText(input.value);status.textContent="Tautan berhasil disalin.";status.className="text-xs text-emerald-700";}
@@ -168,7 +168,7 @@
     const title=el("div");
     title.append(el("p","text-[11px] font-extrabold uppercase tracking-wider text-violet-700","HASIL ASESMEN HIV & PSIKOSOSIAL"));
     title.append(el("h3","mt-1 text-base font-extrabold text-slate-900","Laporan Kuesioner Independen"));
-    title.append(el("p","mt-1 text-xs text-slate-600","K1, K2, dan K3 ditampilkan terpisah. Hasil K3 bersifat deskriptif; seluruh hasil harus ditinjau pemeriksa dan bukan diagnosis otomatis."));
+    title.append(el("p","mt-1 text-xs text-slate-600","K1 dan K2 tersedia untuk pengisian baru; K3 hanya untuk arsip historis. Hasil K2 memisahkan skor pengetahuan/sikap dan ringkasan deskriptif kesehatan seksual; seluruh hasil harus ditinjau pemeriksa dan bukan diagnosis otomatis."));
     const refresh=el("button",smallButton,"Muat ulang hasil");
     refresh.type="button";refresh.id="hiv-psych-refresh";
     header.append(title,refresh);shell.appendChild(header);
