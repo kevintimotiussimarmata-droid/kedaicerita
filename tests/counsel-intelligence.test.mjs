@@ -1,0 +1,10 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
+const read = p => readFile(new URL("../"+p, import.meta.url), "utf8");
+const [html,css,js,entry,index,sw] = await Promise.all(["counsel-intelligence.html","counsel-intelligence.css","counsel-intelligence.js","counsel-intelligence-entry.js","index.html","sw-v11.js"].map(read));
+test("catalog includes all 14 Counsel Frameworks",()=>{for(const n of ["CBT","REBT","ACT","SFBT","MI","PPT","MBSR","MBCT","Narrative Therapy","IFS","Worden's Grief","DBT Skills","Gottman Method","PCT"])assert.ok(js.includes('"'+n+'"'),n);});
+test("router is deterministic and has no network or browser persistence",()=>{assert.match(js,/const topics=/);assert.match(js,/bukan diagnosis, skor kecocokan/);assert.doesNotMatch(js,/fetch\s*\(|localStorage|sessionStorage|indexedDB/);});
+test("worksheets cover nine structured approaches and avoid client records",()=>{for(const id of ["cbt","rebt","act","sfbt","mi","dbt","ppt","narrative","mbsr"])assert.ok(js.includes(id+":["),id);assert.match(html,/tidak dikirim dan tidak disimpan/);assert.match(html,/Jangan masukkan nama, kontak, identitas/);});
+test("entry is wired to the app and PWA shell",()=>{assert.match(index,/counsel-intelligence-entry\.js\?v=20270102-counsel-v1/);assert.match(entry,/counsel-intelligence\.html/);for(const f of ["counsel-intelligence.html","counsel-intelligence.css\?v=20270102-counsel-v1","counsel-intelligence.js\?v=20270102-counsel-v1"])assert.ok(sw.includes(f),f);});
+test("responsive and accessible layout",()=>{assert.match(css,/@media\(max-width:460px\)/);assert.match(css,/:focus-visible/);assert.match(css,/prefers-reduced-motion:reduce/);assert.match(html,/aria-live/);});
