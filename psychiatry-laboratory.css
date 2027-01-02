@@ -55,3 +55,13 @@ footer p{margin:5px 0}
 .knowledge-library-item h5{margin:0 0 4px;color:#30245f;font-size:.9rem}
 .knowledge-library-item p,.knowledge-library-item small{display:block;margin:4px 0;color:var(--muted);font-size:.78rem}
 .knowledge-library-item a{display:inline-flex;margin-top:7px;color:var(--violet);font-size:.82rem;font-weight:750}
+
+.diagnostic-review-worksheet{margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
+.diagnostic-review-worksheet h4{margin:0 0 8px;color:#30245f;font-size:.95rem}
+.diagnostic-review-warning{padding:10px 12px;border-left:3px solid #b7791f;border-radius:7px;background:#fff8e8;color:#624513;font-size:.82rem}
+.diagnostic-review-fields{display:grid;gap:10px;margin-top:12px}
+.diagnostic-review-field{display:grid;gap:5px;color:var(--ink);font-size:.83rem;font-weight:700}
+.diagnostic-review-field small{color:var(--muted);font-size:.76rem;font-weight:400}
+.diagnostic-review-field textarea{width:100%;min-height:78px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);font:inherit;resize:vertical}
+.diagnostic-review-field textarea:focus-visible{outline:3px solid rgba(91,63,160,.22);outline-offset:2px;border-color:#5b3fa0}
+.diagnostic-review-footer{margin-top:10px;color:var(--muted);font-size:.78rem}
