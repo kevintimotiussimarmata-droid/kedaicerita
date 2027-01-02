@@ -15,6 +15,18 @@ test("WHO ICD search fails closed when OAuth credentials are missing", async () 
   assert.equal(called, false);
 });
 
+test("WHO ICD search rejects likely personal identifiers before external requests", async () => {
+  let calls = 0;
+  const api = createWhoIcdApi({ fetchImpl: async () => { calls += 1; throw new Error("must not fetch"); } });
+  for (const query of ["person@example.com", "081234567890", "3201010101900001", "12/03/1990"]) {
+    const url = new URL("https://example.test/api/psychiatry/icd/search?q=" + encodeURIComponent(query));
+    const response = await api.search(new Request(url), url, credentials);
+    assert.equal(response.status, 400);
+    assert.equal((await response.json()).code, "POTENTIAL_IDENTIFIER");
+  }
+  assert.equal(calls, 0);
+});
+
 test("WHO ICD search validates query length before calling external services", async () => {
   let calls = 0;
   const api = createWhoIcdApi({ fetchImpl: async () => { calls += 1; throw new Error("must not fetch"); } });
