@@ -124,7 +124,7 @@
       version: "Indeks literatur",
       url: "https://pubmed.ncbi.nlm.nih.gov/",
       note: "Abstrak dan artikel perlu appraisal mutu, desain studi, populasi, konflik kepentingan, dan relevansi klinis."
-    }
+    },
     {
       id: "WHO-MENTAL-HEALTH",
       title: "WHO — Mental health",
