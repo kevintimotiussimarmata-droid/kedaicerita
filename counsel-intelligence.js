@@ -33,7 +33,7 @@ const roadmap=[
 ["Lembar refleksi CBT, REBT, ACT, SFBT, MI, DBT, PPT, Narrative, MBSR","Tersedia lokal; tanpa penyimpanan"],
 ["Emotion Regulation & Mindfulness Laboratory","Tersedia"],
 ["Personal Growth & Journaling Explorer","Tersedia lokal; tanpa penyimpanan"],
-["Relationship Workspace & Grief Support","Rencana"],
+["Relationship & Communication Workspace","Tersedia lokal; tanpa penyimpanan"],
 ["Case Formulation & Intervention Planner","Rencana; wajib tinjauan profesional"],
 ["Progress Tracker & Documentation Generator","Integrasi modul yang ada; rencana"],
 ["Crisis workflow, session continuity, evidence library, therapist review","Rencana; selaras pengaman aplikasi"]
@@ -73,6 +73,18 @@ $("ci-growth-build").addEventListener("click",()=>{const root=$("ci-growth-outpu
 $("ci-growth-clear").addEventListener("click",()=>{$("ci-growth-reflection").value="";$("ci-growth-action").value="";$("ci-growth-output").replaceChildren();});
 renderGrowthPrompts();
 window.CounselGrowthTools=Object.freeze({areas:Object.freeze(Object.keys(growthPrompts)),getPrompts:key=>growthPrompts[key]?[...growthPrompts[key]]:[]});
+
+
+const relationshipGuides={
+repair:{title:"Pembuka percakapan untuk memperbaiki hubungan",lead:"Saya ingin kita memahami situasi ini bersama, bukan saling menyalahkan."},
+boundary:{title:"Pembuka untuk menyampaikan batas",lead:"Ada hal yang penting bagi saya dan ingin saya sampaikan dengan tenang."},
+listen:{title:"Pembuka untuk mendengarkan",lead:"Saya ingin memahami sudut pandangmu. Boleh ceritakan apa yang paling penting bagimu?"},
+appreciation:{title:"Pembuka apresiasi",lead:"Saya ingin menyampaikan sesuatu yang saya hargai dari hubungan/percakapan kita."}
+};
+function relValue(id){return $(id).value.trim();}
+$("ci-rel-build").addEventListener("click",()=>{const root=$("ci-rel-output");root.replaceChildren();const guide=relationshipGuides[$("ci-rel-focus").value],h=document.createElement("h3"),lead=document.createElement("p"),message=document.createElement("p"),context=document.createElement("p"),boundary=document.createElement("p");h.textContent=guide.title;lead.textContent=guide.lead;const parts=[];if(relValue("ci-rel-observation"))parts.push("Yang saya amati: "+relValue("ci-rel-observation"));if(relValue("ci-rel-feeling"))parts.push("Saya merasa: "+relValue("ci-rel-feeling"));if(relValue("ci-rel-need"))parts.push("Yang penting bagi saya: "+relValue("ci-rel-need"));if(relValue("ci-rel-request"))parts.push("Permintaan saya: "+relValue("ci-rel-request"));message.textContent=parts.join("\n\n")||"Lengkapi satu atau lebih bagian di atas untuk menyusun pesan.";context.textContent="Situasi umum: "+(relValue("ci-rel-context")||"(belum diisi)");boundary.className="growth-boundary";boundary.textContent="Gunakan kalimat ini hanya jika percakapan terasa aman dan sukarela. Beri ruang untuk jeda dan respons pihak lain.";root.className="growth-output";root.append(h,lead,context,message,boundary);});
+$("ci-rel-clear").addEventListener("click",()=>{["ci-rel-context","ci-rel-observation","ci-rel-feeling","ci-rel-need","ci-rel-request"].forEach(id=>$(id).value="");$("ci-rel-output").replaceChildren();});
+window.CounselRelationshipTools=Object.freeze({focuses:Object.freeze(Object.keys(relationshipGuides)),getOpening:key=>relationshipGuides[key]?.lead||null});
 
 window.CounselEmotionTools=Object.freeze({skills:Object.freeze(Object.keys(emotionSkills)),getGuide:key=>{const item=emotionSkills[key];return item?{title:item.title,steps:[...item.steps],note:item.note}:null;}});
 render();worksheet();window.CounselIntelligence=Object.freeze({frameworks:F.map(f=>({id:f[0],name:f[1],founder:f[2],focus:f[3],bestFor:f[4],limitations:f[6]}))});
