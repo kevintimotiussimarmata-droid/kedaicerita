@@ -75,7 +75,7 @@ jobs:
           grep -Fq '[ai]' wrangler.toml
       - name: Assert synchronized application release version
         run: |
-          grep -q 'version:"1.49.0"' worker.js
+          grep -q 'version:"1.50.0"' worker.js
           ! grep -q 'id="app-version-label"' index.html
           grep -q 'kedaicerita-dashboard.css?v=20261227-responsive-layout-v5' index.html
           grep -q 'hasil-asesmen-responsive.css?v=20261219-fullwidth-flat-v5' index.html
@@ -87,7 +87,7 @@ jobs:
           grep -q '/kedaicerita-dashboard.css?v=20261227-responsive-layout-v5' sw-v11.js
           grep -q '/hasil-asesmen-responsive.css?v=20261219-fullwidth-flat-v5' sw-v11.js
           grep -q '/kedaicerita-dashboard.js?v=20261227-kc-dashboard-v2' sw-v11.js
-          grep -q 'kedaicerita v.1.49.0' app.js
+          grep -q 'kedaicerita v.1.50.0' app.js
           test -f cognitive-lab.html
           test -f cognitive-lab.css
           test -f cognitive-lab.js
@@ -102,16 +102,16 @@ jobs:
           grep -q 'Laboratorium Stimulus Visual' visual-stimulus-lab.html
           grep -q 'data-visual-stimulus-lab-entry' dashboard-ui.js
           grep -q 'visual-stimulus-lab.html' sw-v11.js
-          grep -q 'visual-stimulus-lab.js?v=20270102-visual-stimulus-v1' sw-v11.js
+          grep -q 'visual-stimulus-lab.js?v=20270102-visual-experiment-designer-v1' sw-v11.js
           node --test tests/visual-stimulus-lab.test.js
           test -f hasil-asesmen-responsive.css
-          grep -q 'kedaicerita v.1.49.0' app-v20261210.js
+          grep -q 'kedaicerita v.1.50.0' app-v20261210.js
           grep -Fq 'const QUESTIONNAIRE_SESSION_POLICY' app.js
           grep -Fq 'const QUESTIONNAIRE_SESSION_POLICY' app-v20261210.js
-          grep -q 'asesmen-klinis-shell-v92-assessment-dashboard-v2-' sw-v11.js
+          grep -q 'asesmen-klinis-shell-v93-visual-experiment-designer-v1-' sw-v11.js
           node --test tests/hasil-asesmen-responsive.test.mjs
-          grep -q "versionName '1.49.0'" android/app/build.gradle
-          grep -q "versionCode 30" android/app/build.gradle
+          grep -q "versionName '1.50.0'" android/app/build.gradle
+          grep -q "versionCode 31" android/app/build.gradle
           grep -q 'binding = "DRAWING_PHOTOS"' wrangler.toml
           grep -q '6. Sesi Menggambar' psych-tools-workflow.js
           test -f drawing-session-worker.js
@@ -1090,7 +1090,7 @@ jobs:
           grep -Fq 'clinical-workspace-clean.css?v=20261216-clean-shell-v1' <<< "$html"
           grep -Fq 'kedaicerita-dashboard.css?v=20261227-responsive-layout-v5' <<< "$html"
           grep -Fq 'kedaicerita-dashboard.js?v=20261227-kc-dashboard-v2' <<< "$html"
-          api_version="$(wait_for_api_release "$base" "1.49.0" "apex domain")"
+          api_version="$(wait_for_api_release "$base" "1.50.0" "apex domain")"
           drawing_html="$(wait_for_page_content "$base/sesi-menggambar.html" 'Unggah hasil gambar HTP (satu paket)' 'Sesi Menggambar client form')"
           grep -Fq 'photo-htp' <<< "$drawing_html"
           grep -Fq 'drawing-session-client-v7.js' <<< "$drawing_html"
@@ -1129,7 +1129,7 @@ jobs:
           grep -Fq 'grid-template-columns:minmax(0,1fr) minmax(0,1fr)' <<< "$www_login_glass_css"
           if grep -Fq '<button id="btn-cancel-pin"' <<< "$html"; then echo "::error::Obsolete login clear button is still present"; exit 1; fi
           if grep -Fq '<button id="btn-cancel-pin"' <<< "$www_html"; then echo "::error::Obsolete login clear button is still present on www"; exit 1; fi
-          www_api_version="$(wait_for_api_release "https://kedaicerita.kevintimotiussimarmata.workers.dev" "1.49.0" "www domain")"
+          www_api_version="$(wait_for_api_release "https://kedaicerita.kevintimotiussimarmata.workers.dev" "1.50.0" "www domain")"
           grep -Fq 'assistant-floating.css?v=20261231-hasil-terpadu-v2' <<< "$html"
           grep -Fq 'questionnaire-ui.css?v=20261213-responsive-v1' <<< "$html"
           grep -Fq 'Ruang tenang untuk bercerita dan menjaga dirimu.' <<< "$html"
@@ -1392,10 +1392,10 @@ jobs:
           grep -Fq 'client-journaling-v20261210.js?v=20261231-hasil-terpadu-v2' <<< "$html"
           sw_js="$(wait_for_page_content "$base/sw-v11.js" '/clinical-workspace-clean.css?v=20261216-clean-shell-v1' 'Service Worker shell')"
           grep -Fq '/integrated-assessment-report-v20261210.js?v=20261231-hasil-terpadu-v2' <<< "$sw_js"
-          grep -Fq "asesmen-klinis-shell-v92-assessment-dashboard-v2-" <<< "$sw_js"
+          grep -Fq "asesmen-klinis-shell-v93-visual-experiment-designer-v1-" <<< "$sw_js"
           grep -Fq 'client-journaling-v20261210.js' <<< "$html"
           grep -Fq 'client-journaling-v20261210.js' <<< "$sw_js"
-          grep -Fq 'CACHE_PREFIX = "asesmen-klinis-shell-v92-assessment-dashboard-v2-"' <<< "$sw_js"
+          grep -Fq 'CACHE_PREFIX = "asesmen-klinis-shell-v93-visual-experiment-designer-v1-"' <<< "$sw_js"
           for private_asset in clinical-assessment-schema.js clinical-assessment-scoring.js hiv-psychosocial-worker.js drawing-session-worker.js drawing-ai-parallel.js; do
             private_asset_status="$(curl --silent --show-error --location --output /dev/null --write-out '%{http_code}' "$base/$private_asset")"
             if [ "$private_asset_status" != "404" ]; then
@@ -1559,5 +1559,5 @@ jobs:
           grep -Fq 'function buildSections' <<< "$hiv_core_js"
           grep -Fq 'section.observasiSOAP' <<< "$hiv_core_js"
           grep -Fq 'bukan diagnosis' <<< "$hiv_core_js"
-          echo "Production smoke test passed: Worker API v1.49.0 and app shell v1.49.0, 25 catalog session definitions with counselor-only link issuance (HTTP 401), unified GitHub Actions, explicit Copilot privacy acknowledgement, client results card containment, six dashboard menus, separate K1/K2 results, seven-part editable HIV reports, tailored recommendations, SOAP notes, print/PDF action, clinical session results, responsive navigation, and core UI assets are served from kedaicerita.kevintimotiussimarmata.workers.dev."
+          echo "Production smoke test passed: Worker API v1.50.0 and app shell v1.50.0, 25 catalog session definitions with counselor-only link issuance (HTTP 401), unified GitHub Actions, explicit Copilot privacy acknowledgement, client results card containment, six dashboard menus, separate K1/K2 results, seven-part editable HIV reports, tailored recommendations, SOAP notes, print/PDF action, clinical session results, responsive navigation, and core UI assets are served from kedaicerita.kevintimotiussimarmata.workers.dev."
 # kedaicerita responsive workspace regression guards.
