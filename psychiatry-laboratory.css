@@ -29,3 +29,18 @@ footer p{margin:5px 0}
 :focus-visible{outline:3px solid #6495ed;outline-offset:3px}
 @media(max-width:680px){.psychiatry-shell{width:min(100% - 20px,1080px);padding-top:10px}.feature-grid{grid-template-columns:1fr}.hero,.panel{border-radius:19px}.section-nav{display:grid;grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+
+.engine-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:22px}
+.engine-card{min-width:0;padding:18px;border:1px solid #dfe3f0;border-radius:17px;background:#fff}
+.engine-card-header{display:flex;align-items:center;gap:9px;margin-bottom:12px}
+.engine-number{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:10px;background:#eeeafa;color:var(--violet);font-size:.8rem;font-weight:850}
+.engine-audience{color:var(--muted);font-size:.75rem;font-weight:750;letter-spacing:.04em}
+.engine-card h3{margin:0 0 7px;color:#30245f;font-size:1.06rem}
+.engine-card>p{margin:0;color:var(--muted);font-size:.88rem}
+.engine-details{margin-top:15px;padding-top:12px;border-top:1px solid var(--line)}
+.engine-details summary{color:var(--violet);font-size:.86rem;font-weight:750;cursor:pointer}
+.engine-details ul{padding-left:20px;color:var(--muted);font-size:.84rem}
+.engine-details li+li{margin-top:7px}
+.engine-status{padding:10px 12px;border-left:3px solid #8a78c5;border-radius:5px;background:#f7f5fc;color:#49415f;font-size:.8rem}
+.engine-link{display:inline-flex;margin-top:8px;color:var(--violet);font-size:.85rem;font-weight:750;text-decoration:underline;text-underline-offset:3px}
+@media(max-width:680px){.engine-grid{grid-template-columns:1fr}}
