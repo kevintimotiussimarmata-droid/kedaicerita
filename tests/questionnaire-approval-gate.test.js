@@ -80,7 +80,7 @@ test("counselor dashboard issues K1 only after human coverage confirmation and r
 });
 
 test("PWA refreshes the K1 and integrated K2 respondent assets without reintroducing blocked clinical client or QR modules",()=>{
- assert.ok(sw.includes("asesmen-klinis-shell-v94-counsel-emotion-v1-"));
+ assert.ok(sw.includes("asesmen-klinis-shell-v95-counsel-relationship-v1-"));
  assert.ok(sw.includes("hiv-psychosocial-client.js?v=20270102-k2-education-v2"));
  assert.ok(sw.includes("hiv-psychosocial-dashboard.js?v=20270102-k2-education-v2"));
  assert.ok(!sw.includes("clinical-assessment-client.js"));
