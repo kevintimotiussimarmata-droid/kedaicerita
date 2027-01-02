@@ -117,7 +117,7 @@ jobs:
           grep -q 'kedaicerita v.1.50.0' app-v20261210.js
           grep -Fq 'const QUESTIONNAIRE_SESSION_POLICY' app.js
           grep -Fq 'const QUESTIONNAIRE_SESSION_POLICY' app-v20261210.js
-          grep -q 'asesmen-klinis-shell-v92-assessment-dashboard-v2-' sw-v11.js
+          grep -q 'asesmen-klinis-shell-v93-psychiatry-hub-v1-' sw-v11.js
           node --test tests/hasil-asesmen-responsive.test.mjs
           grep -q "versionName '1.50.0'" android/app/build.gradle
           grep -q "versionCode 31" android/app/build.gradle
@@ -1096,8 +1096,12 @@ jobs:
             echo "::error::${label} did not expose every expected asset after 60 propagation checks."
             return 1
           }
-          page_assets=('psych-tools-workflow-htp-v3.js?v=20270102-cognitive-lab-entry-v2' 'app-v20261210.js?v=20261231-perbaikan-audit-v4' 'instruments.js?v=20261231-kategori-klinis-v1' 'client-records-v20261210.js?v=20261231-kategori-klinis-v1')
+          page_assets=('psych-tools-workflow-htp-v3.js?v=20270102-psychiatry-hub-v1' 'app-v20261210.js?v=20261231-perbaikan-audit-v4' 'instruments.js?v=20261231-kategori-klinis-v1' 'client-records-v20261210.js?v=20261231-kategori-klinis-v1')
           html="$(wait_for_page_assets "$base/" 'apex HTML with the current release assets' "${page_assets[@]}")"
+          psychiatry_page="$(curl --fail --silent --show-error --location --retry 5 --retry-all-errors --retry-delay 2 "$base/psychiatry-laboratory.html")"
+          grep -Fq 'id="kedai-psikiatri"' <<< "$psychiatry_page"
+          grep -Fq 'id="klinik-psikiatri"' <<< "$psychiatry_page"
+          curl --fail --silent --show-error --location --retry 5 --retry-all-errors --retry-delay 2 "$base/psychiatry-laboratory.css?v=20270102-psychiatry-hub-v1" >/dev/null
           grep -Fq 'clinical-workspace-clean.css?v=20261216-clean-shell-v1' <<< "$html"
           grep -Fq 'kedaicerita-dashboard.css?v=20261227-responsive-layout-v5' <<< "$html"
           grep -Fq 'kedaicerita-dashboard.js?v=20261227-kc-dashboard-v2' <<< "$html"
@@ -1417,10 +1421,10 @@ jobs:
           grep -Fq 'client-journaling-v20261210.js?v=20261231-hasil-terpadu-v2' <<< "$html"
           sw_js="$(wait_for_page_content "$base/sw-v11.js" '/clinical-workspace-clean.css?v=20261216-clean-shell-v1' 'Service Worker shell')"
           grep -Fq '/integrated-assessment-report-v20261210.js?v=20261231-hasil-terpadu-v2' <<< "$sw_js"
-          grep -Fq "asesmen-klinis-shell-v92-assessment-dashboard-v2-" <<< "$sw_js"
+          grep -Fq "asesmen-klinis-shell-v93-psychiatry-hub-v1-" <<< "$sw_js"
           grep -Fq 'client-journaling-v20261210.js' <<< "$html"
           grep -Fq 'client-journaling-v20261210.js' <<< "$sw_js"
-          grep -Fq 'CACHE_PREFIX = "asesmen-klinis-shell-v92-assessment-dashboard-v2-"' <<< "$sw_js"
+          grep -Fq 'CACHE_PREFIX = "asesmen-klinis-shell-v93-psychiatry-hub-v1-"' <<< "$sw_js"
           for private_asset in clinical-assessment-schema.js clinical-assessment-scoring.js hiv-psychosocial-worker.js drawing-session-worker.js drawing-ai-parallel.js; do
             private_asset_status="$(curl --silent --show-error --location --output /dev/null --write-out '%{http_code}' "$base/$private_asset")"
             if [ "$private_asset_status" != "404" ]; then
