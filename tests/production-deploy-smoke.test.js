@@ -18,7 +18,8 @@ test("production smoke verifies the versioned psychiatry knowledge directory", (
   assert.match(workflow, /WHO-MHGAP-3-2023/);
   assert.match(workflow, /knowledgeSources/);
 });
-\ntest("production smoke test waits for the new Worker API release on both custom domains", () => {
+
+test("production smoke test waits for the new Worker API release on both custom domains", () => {
   assert.match(workflow, /wait_for_api_release\(\)/);
   assert.match(workflow, /wait_for_page_content\(\)/);
   assert.doesNotMatch(workflow, /expected_build_id/);
