@@ -2099,7 +2099,10 @@ async function handleLogin(request, env) {
   const body = parsed.body || {};
   const username = String(body.username || "").trim().slice(0, 150);
   const password = String(body.password || "");
-  if (!env.COUNSELOR_USERNAME || !env.COUNSELOR_PASSWORD || !env.TOKEN_SECRET) {
+  // COUNSELOR_NAME is the legacy production secret; accept it as the owner username
+  // when the newer COUNSELOR_USERNAME binding has not yet been provisioned.
+  const configuredUsername = String(env.COUNSELOR_USERNAME || env.COUNSELOR_NAME || "").trim();
+  if (!configuredUsername || !env.COUNSELOR_PASSWORD || !env.TOKEN_SECRET) {
     return jsonResponse({ ok: false, message: "Autentikasi belum dikonfigurasi." }, 503);
   }
   let loginAttempt;
@@ -2111,7 +2114,7 @@ async function handleLogin(request, env) {
   if (!loginAttempt || !loginAttempt.ok) {
     return jsonResponse({ ok: false, message: "Terlalu banyak percobaan login. Coba lagi setelah 15 menit." }, 429);
   }
-  const expectedUser = String(env.COUNSELOR_USERNAME).trim();
+  const expectedUser = configuredUsername;
   const isOwnerLogin = safeEqual(username.toLowerCase(), expectedUser.toLowerCase()) &&
     safeEqual(password, String(env.COUNSELOR_PASSWORD));
   let professional = null;
