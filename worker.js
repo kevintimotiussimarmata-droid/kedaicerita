@@ -8790,6 +8790,12 @@ export class ClientAccessLock {
           if (!kv) return {ok:false,reason:"storage_unavailable"};
           const clientRaw=await kv.get("client:"+clientId);
           if (clientRaw===null || clientRaw===undefined) return {ok:false,reason:"client_not_found"};
+          let clientRecord;
+          try{clientRecord=JSON.parse(clientRaw);}catch(_){return {ok:false,reason:"client_unreadable"};}
+          if(!clientRecord||typeof clientRecord!=="object"||Array.isArray(clientRecord))return {ok:false,reason:"client_unreadable"};
+          const retentionExpiresAt=Number(clientRecord.research&&clientRecord.research.retentionExpiresAt);
+          if(clientRecord.createdByResearch===true&&(!Number.isFinite(retentionExpiresAt)||retentionExpiresAt<=Date.now()))return {ok:false,reason:"client_not_found"};
+          const retentionOptions=clientRecord.createdByResearch===true?{expirationTtl:Math.max(1,Math.ceil((retentionExpiresAt-Date.now())/1000))}:undefined;
           let current=null;
           const raw=await kv.get(key);
           if (raw!==null && raw!==undefined) {
@@ -8802,7 +8808,7 @@ export class ClientAccessLock {
           const actual=current&&current.updatedAt?String(current.updatedAt):null;
           if (actual!==expected) return {ok:false,reason:"record_conflict"};
           if (current && current.status==="completed" && record.status!=="completed") return {ok:false,reason:"already_completed"};
-          await kv.put(key,JSON.stringify(record));
+          await kv.put(key,JSON.stringify(record),retentionOptions);
           return {ok:true,record};
         });
       } catch (_) {
@@ -8846,7 +8852,10 @@ export class ClientAccessLock {
             ids.push({assessmentId,instrument,createdAt:new Date(now).toISOString()});
             record.hivPsychosocialAssessmentIds=ids.slice(-40);
             record.updatedAt=new Date(now).toISOString();
-            await kv.put(key,JSON.stringify(record));
+            const retentionExpiresAt=Number(record.research&&record.research.retentionExpiresAt);
+            const retentionOptions=record.createdByResearch===true&&Number.isFinite(retentionExpiresAt)
+              ?{expirationTtl:Math.max(1,Math.ceil((retentionExpiresAt-Date.now())/1000))}:undefined;
+            await kv.put(key,JSON.stringify(record),retentionOptions);
           }
           return {ok:true,record,idempotent:Boolean(existing)};
         });
@@ -9190,7 +9199,11 @@ export class ClientAccessLock {
           if (!kv) return {ok:false,reason:"storage_unavailable"};
           const key="client:"+clientId;
           if (await this.ctx.storage.get("client:record-created") || await kv.get(key)) return {ok:false,reason:"client_exists"};
-          await kv.put(key,JSON.stringify(record));
+          const researchRecord=record.createdByResearch===true;
+          const retentionExpiresAt=Number(record.research&&record.research.retentionExpiresAt);
+          if(researchRecord&&(!Number.isFinite(retentionExpiresAt)||retentionExpiresAt<=Date.now()))return {ok:false,reason:"invalid_retention"};
+          const retentionOptions=researchRecord?{expirationTtl:Math.max(1,Math.ceil((retentionExpiresAt-Date.now())/1000))}:undefined;
+          await kv.put(key,JSON.stringify(record),retentionOptions);
           await this.ctx.storage.put("client:record-created",{source:"registration",createdAt:Date.now()});
           return {ok:true,created:true};
         });
