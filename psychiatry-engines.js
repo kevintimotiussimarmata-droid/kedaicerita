@@ -64,6 +64,72 @@
     }
 ];
 
+  const knowledgeCatalog = [
+    {
+      id: "who-mental-health",
+      title: "Mental health",
+      publisher: "World Health Organization",
+      category: "Psikoedukasi & kebijakan",
+      description: "Ikhtisar kesehatan mental, faktor pelindung dan risiko, beban kondisi, serta respons WHO.",
+      update: "Halaman topik WHO; periksa tanggal revisi pada sumber.",
+      url: "https://www.who.int/health-topics/mental-health"
+    },
+    {
+      id: "who-mhgap-2023",
+      title: "mhGAP guideline — third edition",
+      publisher: "World Health Organization",
+      category: "Pedoman",
+      description: "Pedoman WHO untuk kondisi mental, neurologis, dan penggunaan zat; edisi ketiga diterbitkan pada 2023.",
+      update: "20 November 2023",
+      url: "https://www.who.int/publications/i/item/9789240084278"
+    },
+    {
+      id: "who-icd-api-v2",
+      title: "ICD-API documentation — version 2",
+      publisher: "World Health Organization",
+      category: "Klasifikasi",
+      description: "Dokumentasi API ICD. Workflow kode ICD-11 perlu mencatat release dan linearization; WHO merekomendasikan MMS untuk kebutuhan kode.",
+      update: "Dokumentasi API resmi; periksa release notes terkini.",
+      url: "https://icd.who.int/docs/icd-api/APIDoc-Version2/"
+    },
+    {
+      id: "who-icd-supported",
+      title: "Supported classifications, versions, and languages",
+      publisher: "World Health Organization",
+      category: "Klasifikasi",
+      description: "Daftar release klasifikasi dan bahasa yang tersedia. Jangan mengasumsikan terjemahan Bahasa Indonesia tersedia sebelum memeriksa daftar resmi.",
+      update: "Release list mencakup 2026-01.",
+      url: "https://icd.who.int/docs/icd-api/SupportedClassifications/"
+    },
+    {
+      id: "pubmed",
+      title: "PubMed",
+      publisher: "National Library of Medicine",
+      category: "Literatur ilmiah",
+      description: "Pencarian sitasi dan abstrak biomedis. Tautan full text tersedia hanya jika disediakan oleh penerbit atau repositori.",
+      update: "Basis data aktif; periksa tanggal publikasi tiap artikel.",
+      url: "https://pubmed.ncbi.nlm.nih.gov/"
+    },
+    {
+      id: "dailymed",
+      title: "DailyMed",
+      publisher: "National Library of Medicine",
+      category: "Label obat",
+      description: "Pencarian label obat yang diserahkan oleh perusahaan dan tersedia untuk penggunaan di Amerika Serikat; bukan panduan dosis personal.",
+      update: "Label dapat berubah; periksa tanggal revisi label.",
+      url: "https://dailymed.nlm.nih.gov/dailymed/"
+    },
+    {
+      id: "openfda-label",
+      title: "openFDA — drug labeling API",
+      publisher: "U.S. Food and Drug Administration",
+      category: "Label obat",
+      description: "Data label obat terstruktur dari pengajuan SPL. FDA menyatakan konten label yang dikonversi belum diverifikasi dan tidak boleh menjadi dasar tunggal keputusan perawatan.",
+      update: "Data API diperbarui berkala; periksa metadata rekaman.",
+      url: "https://open.fda.gov/apis/drug/label/"
+    }
+  ];
+
   const modules = [
     {
       id: "assessment",
@@ -119,7 +185,7 @@
         "Pencarian semantik baru boleh memakai materi yang lisensinya mengizinkan pengindeksan."
       ],
       link: { href: "https://www.who.int/publications", label: "Buka publikasi WHO" },
-      status: "Struktur pengetahuan direncanakan; indeks sumber terkurasi belum dipublikasikan."
+      status: "Perpustakaan awal sumber resmi dapat dicari; belum mengindeks teks penuh atau menggantikan telaah profesional."
     },
     {
       id: "patient-management",
@@ -196,6 +262,63 @@
         link.rel = "noopener noreferrer";
       }
       details.append(summaryToggle, list, status, link);
+      if (module.id === "knowledge") {
+        const catalog = document.createElement("section");
+        catalog.className = "knowledge-catalog";
+        catalog.dataset.psychiatryKnowledgeCatalog = "true";
+        const heading = document.createElement("h4");
+        heading.textContent = "Perpustakaan sumber klinis resmi";
+        const note = document.createElement("p");
+        note.textContent = "Pencarian metadata dan tautan sumber primer. Periksa tanggal, yurisdiksi, versi, dan cakupan sebelum menggunakan suatu sumber. Ini bukan rekomendasi klinis.";
+        const label = document.createElement("label");
+        label.textContent = "Cari judul, penerbit, atau topik";
+        const search = document.createElement("input");
+        search.type = "search";
+        search.className = "knowledge-catalog-search";
+        search.placeholder = "Contoh: WHO, ICD, obat, PubMed";
+        search.setAttribute("aria-label", "Cari sumber pengetahuan klinis");
+        const results = document.createElement("div");
+        results.className = "knowledge-catalog-results";
+        results.setAttribute("aria-live", "polite");
+        const renderKnowledge = (query) => {
+          const normalized = String(query || "").trim().toLocaleLowerCase("id-ID");
+          const matches = knowledgeCatalog.filter((entry) =>
+            [entry.id, entry.title, entry.publisher, entry.category, entry.description].some((value) => value.toLocaleLowerCase("id-ID").includes(normalized))
+          );
+          results.replaceChildren();
+          if (!matches.length) {
+            const empty = document.createElement("p");
+            empty.className = "knowledge-catalog-empty";
+            empty.textContent = "Tidak ada sumber yang cocok dengan pencarian.";
+            results.append(empty);
+            return;
+          }
+          matches.forEach((entry) => {
+            const item = document.createElement("article");
+            item.className = "knowledge-source";
+            const title = document.createElement("h5");
+            title.textContent = entry.title;
+            const meta = document.createElement("p");
+            meta.textContent = entry.publisher + " · " + entry.category;
+            const description = document.createElement("p");
+            description.textContent = entry.description;
+            const update = document.createElement("small");
+            update.textContent = entry.update;
+            const link = document.createElement("a");
+            link.href = entry.url;
+            link.target = "_blank";
+            link.rel = "noopener noreferrer";
+            link.textContent = "Buka sumber resmi";
+            item.append(title, meta, description, update, link);
+            results.append(item);
+          });
+        };
+        search.addEventListener("input", () => renderKnowledge(search.value));
+        renderKnowledge("");
+        label.append(search);
+        catalog.append(heading, note, label, results);
+        details.append(catalog);
+      }
       if (module.id === "assessment") {
         const catalog = document.createElement("section");
         catalog.className = "assessment-catalog";
