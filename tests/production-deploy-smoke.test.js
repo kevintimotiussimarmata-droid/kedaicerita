@@ -62,7 +62,7 @@ test("production smoke verifies KedaiCerita split-screen login, clean workspace,
   assert.ok(workflow.includes("grid-template-columns:minmax(0,1fr) minmax(0,1fr)"));
   assert.ok(workflow.includes("clinical-workspace-clean.css?v=20261216-clean-shell-v1"));
   assert.ok(workflow.includes('<button id="btn-cancel-pin"'));
-  assert.ok(workflow.includes("asesmen-klinis-shell-v95-counsel-relationship-v1-"));
+  assert.ok(workflow.includes("asesmen-klinis-shell-v96-counsel-formulation-v1-"));
   assert.ok(workflow.includes("visual-stimulus-lab.js?v=20270102-visual-experiment-designer-v1"));
   assert.ok(workflow.includes("counselor-login-glass.css?v=20261227-kedaicerita-v1"));
   assert.ok(workflow.includes("Ruang tenang untuk bercerita dan menjaga dirimu."));
