@@ -46,14 +46,14 @@ test("production smoke test waits for the new Worker API release on both custom 
 test("production smoke verifies K1/K2 education, counselor contact and WhatsApp-ready asset routing", () => {
   assert.match(workflow, /id="hiv-psychoeducation-root"/);
   assert.match(workflow, /hiv-psychosocial-education\.js\?v=20270102-k2-education-v1/);
-  assert.match(workflow, /hiv-psychosocial-client\.js\?v=20270102-k2-education-v2/);
-  assert.match(workflow, /hiv-psychosocial-dashboard\.js\?v=20270102-k2-education-v2/);
+  assert.match(workflow, /hiv-psychosocial-client\.js\?v=20270102-k2-research-v1/);
+  assert.match(workflow, /hiv-psychosocial-dashboard\.js\?v=20270102-k2-research-v1/);
   assert.match(workflow, /counselor_contact_status/);
   assert.match(workflow, /hiv-psychosocial\/contact/);
   assert.doesNotMatch(workflow, /id="k3-psychoeducation"/);
   assert.match(workflow, /node --check hiv-psychosocial-education\.js/);
-  assert.match(workflow, /hiv-psychosocial-client\.js\?v=20270102-k2-education-v2/);
-  assert.match(workflow, /hiv-psychosocial-dashboard\.js\?v=20270102-k2-education-v2/);
+  assert.match(workflow, /hiv-psychosocial-client\.js\?v=20270102-k2-research-v1/);
+  assert.match(workflow, /hiv-psychosocial-dashboard\.js\?v=20270102-k2-research-v1/);
   assert.match(workflow, /hiv-psychosocial-core\.js\?v=20270102-k2-education-v2/);
   assert.match(workflow, /hiv-psychosocial-education\.js\?v=20270102-k2-education-v1/);
 });
