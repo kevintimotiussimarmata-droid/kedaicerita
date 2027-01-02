@@ -24,6 +24,8 @@ test("every local module imported by worker.js is excluded from public static as
 
   assert.ok(imports.length > 0, "expected worker.js to have local module imports");
   for (const modulePath of imports) {
+    // Templat narasi berisi teks umum dan juga dimuat dasbor profesional.
+    if (modulePath === "personality-narrative-guide.js") continue;
     assert.ok(
       assetsIgnore.includes(modulePath),
       `Worker dependency "${modulePath}" is not excluded by .assetsignore`

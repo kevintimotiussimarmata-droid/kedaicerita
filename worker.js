@@ -1,4 +1,5 @@
 import { anthropicProviderStatus, callAnthropicClinicalModel } from "./anthropic-adapter.js";
+import "./personality-narrative-guide.js";
 import { assistantProviderStatus, callGeneralAssistantProvider, getGeneralAssistantProviderOrder } from "./assistant-provider-adapters.js";
 import { QUESTIONNAIRE_SCHEMA, getClinicalAssessmentRequiredItemIds, getClinicalAssessmentSessionsForAge } from "./clinical-assessment-schema.js";
 import { scoreClinicalAssessment } from "./clinical-assessment-scoring.js";
@@ -1169,6 +1170,7 @@ export default {
     if (url.pathname === "/api/questionnaire-link" && request.method === "POST") return handleCreateQuestionnaireLink(request, env);
     if (url.pathname === "/api/personality-submission" && request.method === "POST") return handleSavePersonalitySubmission(request, env);
     if (url.pathname === "/api/personality-submission" && request.method === "GET") return handleGetPersonalitySubmissions(request, url, env);
+    if (url.pathname === "/api/personality-narrative" && request.method === "POST") return handlePersonalityNarrative(request, env);
     if (url.pathname.startsWith("/api/drawing/")) {
       const drawingResponse = await drawingSessionApi.handle(request,url,env,ctx);
       if (drawingResponse) return drawingResponse;
@@ -5492,7 +5494,7 @@ async function handleSaveExploratoryPersonalitySubmission(body, env) {
   if(existingRaw){
     let existing=null;try{existing=JSON.parse(existingRaw);}catch(_){}
     if(existing&&JSON.stringify(existing.answers)===JSON.stringify(answers)&&existing.participantName===participantName)
-      return jsonResponse({ok:true,replayed:true,result:existing.result,completedAt:existing.completedAt});
+      return jsonResponse({ok:true,replayed:true,completedAt:existing.completedAt});
     return jsonResponse({ok:false,message:"Jawaban dengan tautan ini sudah pernah dikirim. Minta tautan baru kepada konselor untuk pengisian ulang."},409);
   }
   const submission={clientId,instrumentId,participantName,answers,result,
@@ -5501,7 +5503,7 @@ async function handleSaveExploratoryPersonalitySubmission(body, env) {
   let saved;try{saved=await persistClientRecordsGuarded(clientId,env,[{key,value:JSON.stringify(submission),expirationTtl:60*60*24*365*5,ifAbsent:true}]);}catch(_){return jsonResponse({ok:false,message:"Pengaman penyimpanan jawaban tidak tersedia. Silakan coba kembali."},503);}
   if(!saved||saved.ok!==true){const reason=saved&&saved.reason,status=reason==="client_deleted"?409:reason==="client_not_found"?404:reason==="already_exists"?409:503;return jsonResponse({ok:false,code:reason==="client_deleted"?"CLIENT_DELETED":"PERSONALITY_SUBMISSION_SAVE_FAILED",message:reason==="client_deleted"?"Tautan klien sudah tidak aktif. Jawaban tidak disimpan.":reason==="already_exists"?"Jawaban dengan tautan ini sudah pernah dikirim. Minta tautan baru kepada konselor untuk pengisian ulang.":"Jawaban belum berhasil disimpan. Silakan coba kembali."},status);}
   let auditRecorded=true;try{await appendClinicalAudit(env,clientId,{user:"client-invitation"},"submit_personality_reflection",["menu6",instrumentId,String(config.itemCount)+"_items"]);}catch(_){auditRecorded=false;}
-  return jsonResponse({ok:true,auditRecorded,result,completedAt:submission.completedAt});
+  return jsonResponse({ok:true,auditRecorded,completedAt:submission.completedAt});
 }
 
 async function handleCreateQuestionnaireLink(request, env) {
@@ -5653,7 +5655,7 @@ async function handleSavePersonalitySubmission(request, env) {
   if (existingRaw) {
     let existing = null; try { existing = JSON.parse(existingRaw); } catch (_) {}
     if (existing && JSON.stringify(existing.answers) === JSON.stringify(answers) && existing.participantName === participantName) {
-      return jsonResponse({ok:true,replayed:true,result:existing.result,completedAt:existing.completedAt});
+      return jsonResponse({ok:true,replayed:true,completedAt:existing.completedAt});
     }
     return jsonResponse({ok:false,message:"Jawaban dengan tautan ini sudah pernah dikirim. Minta tautan baru kepada konselor untuk pengisian ulang."},409);
   }
@@ -5665,7 +5667,7 @@ async function handleSavePersonalitySubmission(request, env) {
   let saved;try{saved=await persistClientRecordsGuarded(clientId,env,[{key,value:JSON.stringify(submission),expirationTtl:60*60*24*365*5,ifAbsent:true}]);}catch(_){return jsonResponse({ok:false,message:"Pengaman penyimpanan jawaban tidak tersedia. Silakan coba kembali."},503);}
   if(!saved||saved.ok!==true){const reason=saved&&saved.reason,status=reason==="client_deleted"?409:reason==="client_not_found"?404:reason==="already_exists"?409:503;return jsonResponse({ok:false,code:reason==="client_deleted"?"CLIENT_DELETED":"PERSONALITY_SUBMISSION_SAVE_FAILED",message:reason==="client_deleted"?"Tautan klien sudah tidak aktif. Jawaban tidak disimpan.":reason==="already_exists"?"Jawaban dengan tautan ini sudah pernah dikirim. Minta tautan baru kepada konselor untuk pengisian ulang.":"Jawaban belum berhasil disimpan. Silakan coba kembali."},status);}
   let auditRecorded=true;try{await appendClinicalAudit(env,clientId,{user:"client-invitation"},"submit_personality_reflection",["menu6","mbti40","40_items"]);}catch(_){auditRecorded=false;}
-  return jsonResponse({ok:true,auditRecorded,result,completedAt:submission.completedAt});
+  return jsonResponse({ok:true,auditRecorded,completedAt:submission.completedAt});
 }
 
 async function handleGetPersonalitySubmissions(request,url,env) {
@@ -5707,6 +5709,55 @@ async function handleGetPersonalitySubmissions(request,url,env) {
   } catch (_) {
     return jsonResponse({ok:false,message:"Hasil instrumen belum dapat dimuat secara lengkap. Coba lagi beberapa saat."},503);
   }
+}
+
+async function handlePersonalityNarrative(request, env) {
+  const actor = await authenticateCounselor(request, env);
+  if (!actor) return jsonResponse({ok:false,message:"Autentikasi konselor diperlukan."},401);
+  const parsed = await readJson(request, 4096);
+  if (parsed.error) return jsonResponse({ok:false,message:parsed.error},400);
+  const clientId = String(parsed.body && parsed.body.clientId || "").trim();
+  const instrumentId = String(parsed.body && parsed.body.instrumentId || "").trim();
+  if (!validClientId(clientId) || !(instrumentId === "mbti40" || Object.prototype.hasOwnProperty.call(PERSONALITY_EXPLORATORY_CONFIGS,instrumentId)))
+    return jsonResponse({ok:false,message:"ID klien atau instrumen tidak valid."},400);
+  if (await authorizeClientRequest(request, clientId, env, false) !== "counselor")
+    return jsonResponse({ok:false,message:"Narasi hanya tersedia bagi konselor yang terautentikasi."},403);
+  let latest = null;
+  const page = await env.ASESMEN_KV.list({prefix:"personality-submission:"+clientId+":"+instrumentId+":",limit:100});
+  for (const item of page.keys) {
+    let value = null; try { value = JSON.parse(await env.ASESMEN_KV.get(item.name)); } catch (_) {}
+    if (value && (!latest || Date.parse(value.completedAt||0) > Date.parse(latest.completedAt||0))) latest = value;
+  }
+  if (!latest || !latest.result) return jsonResponse({ok:false,message:"Belum ada jawaban untuk instrumen ini."},404);
+
+  // Hanya judul instrumen dan skor yang dikirim ke AI: tanpa nama, ID klien, jawaban, atau tanda tangan.
+  const result = latest.result;
+  const scores = Array.isArray(result.scores)
+    ? result.scores.map(d => ({dimensi:d.label,persen:d.scorePercent}))
+    : (result.dimensions||[]).map(d => ({dimensi:d.name,preferensi:d.dominant,persen:d.dominantPercent}));
+  const codes = [];
+  if (instrumentId === "mbti40") {
+    const code = String(result.code||"");
+    for (const letter of [code.charAt(0),code.charAt(2)]) if (["E","I","T","F"].includes(letter)) codes.push(letter);
+  } else if (instrumentId === "attachment") {
+    const top = (result.topDimensions||[])[0];
+    const map = {secure:"RELASI_AMAN",anxious:"RELASI_CEMAS",avoidant:"RELASI_MENGHINDAR"};
+    if (top && map[top.id]) codes.push(map[top.id]);
+  }
+  const guide = globalThis.KedaiCeritaInterpretation;
+  const template = guide.buildStaticNarrative({testName:result.title||"Tes Preferensi Kepribadian",codes});
+  const systemInstruction = "Anda membantu konselor, psikolog, dan psikiater menjelaskan hasil skor refleksi kepribadian. Tulis dalam Bahasa Indonesia, teks biasa, dengan bagian: Penjelasan skor; Kekuatan; Area yang perlu disadari; Relasi dan komunikasi; Implementasi pendampingan. Jangan mendiagnosis, jangan menyebut gangguan, jangan menambah skor yang tidak ada. Akhiri dengan: " + guide.PERSONALITY_DISCLAIMER;
+  const messages = [{role:"user",content:"Skor: "+JSON.stringify(scores)+"\nTemplat dasar: "+JSON.stringify(template)}];
+  for (const provider of getGeneralAssistantProviderOrder(env)) {
+    try {
+      const answer = await callGeneralAssistantProvider(provider, env, messages, {systemInstruction,maxOutputTokens:1200,timeoutMs:20000});
+      if (answer && answer.text) {
+        await appendClinicalAudit(env,clientId,actor,"generate_personality_narrative",["menu6",instrumentId]);
+        return jsonResponse({ok:true,source:"ai",text:answer.text,template});
+      }
+    } catch (_) {}
+  }
+  return jsonResponse({ok:true,source:"template",text:"",template});
 }
 
 async function handleAllowSession(request, env) {

@@ -61,10 +61,6 @@ test("the generic respondent page binds a signed invitation to the requested mod
   assert.match(pageClient, /api\/personality-submission/);
   assert.match(pageClient, /function showCompletion\(\)/);
   assert.match(pageClient, /showCompletion\(\);/);
-  assert.match(pageClient, /result\.topDimensions/);
-  assert.match(pageClient, /buildStaticNarrative/);
-  assert.match(pageClient, /buildPersonalityAiPrompt/);
-  assert.match(pageClient, /RELASI_AMAN|RELASI_CEMAS|RELASI_MENGHINDAR/);
   assert.match(html, /Terima kasih telah mengisi kuesioner ini/);
   assert.doesNotMatch(html, /result-scores|result-note|Hasil refleksi/);
   assert.match(pageClient, /signatureDataUrl:canvas\.toDataURL\("image\/png"\)/);
@@ -76,17 +72,15 @@ test("the generic respondent page binds a signed invitation to the requested mod
   assert.match(pointerMove[1], /signed\s*=\s*true/);
 });
 
-test("hybrid personality narrative guide remains IIFE-compatible and is loaded before personality clients", () => {
+test("hybrid personality narrative guide remains IIFE-compatible and is only loaded for professionals", () => {
   assert.match(narrativeGuide, /\(function \(global\)/);
   assert.match(narrativeGuide, /global\.KedaiCeritaInterpretation\.buildStaticNarrative/);
   assert.match(narrativeGuide, /global\.KedaiCeritaInterpretation\.buildPersonalityAiPrompt/);
   assert.doesNotMatch(narrativeGuide, /^\s*(?:import|export)\s/m);
   assert.match(narrativeGuide, /bukan diagnosis psikologis atau medis/);
-  assert.match(html, /instrument-interpretation-guide\.js[\s\S]*personality-narrative-guide\.js[\s\S]*personality-assessments\.js/);
-  assert.match(mbtiPage, /instrument-interpretation-guide\.js[\s\S]*personality-narrative-guide\.js[\s\S]*mbti-instrument\.js/);
+  for (const page of [html, mbtiPage]) assert.doesNotMatch(page, /instrument-interpretation-guide|personality-narrative-guide/);
+  assert.doesNotMatch(mbtiClient, /result\.dimensions|buildStaticNarrative/);
   assert.match(index, /instrument-interpretation-guide\.js[\s\S]*personality-narrative-guide\.js[\s\S]*assessment-dashboard-ui/);
-  assert.match(mbtiClient, /buildStaticNarrative/);
-  assert.match(mbtiClient, /buildPersonalityAiPrompt/);
 });
 
 test("Worker issues, resolves, stores, and retrieves each standalone Menu 6 module separately", () => {
@@ -122,7 +116,7 @@ test("counselor Menu 6 activates every supported module and retrieves results by
     assert.ok(workflow.includes('instrumentId="+encodeURIComponent(item.id)'));
   }
   assert.match(workflow, /Hasil terbaru/);
-  assert.match(workflow, /Kode sementara · /);
+  assert.doesNotMatch(mbtiClient, /result\.code|Kode sementara/);
   assert.match(workflow, /klarifikasi butir/);
   assert.match(workflow, /tidak dinormakan/);
   assert.match(workflow, /tidak memiliki cut-off klinis/);
@@ -138,7 +132,7 @@ test("PWA shell precaches all standalone Menu 6 assets under the active v65 cach
   assert.ok(mbtiPage.includes("mbti-instrument.js?v=menu6-mbti40-v4"));
   assert.ok(mbtiPage.includes("personality-client.js?v=menu6-mbti40-v4"));
   assert.match(mbtiClient, /signatureDrawn/);
-  assert.match(mbtiClient, /result\.requiresCounselorReview\?"Kode sementara · ":"Kode · "/);
+  assert.doesNotMatch(mbtiClient, /result\.code|Kode sementara/);
 });
 
 

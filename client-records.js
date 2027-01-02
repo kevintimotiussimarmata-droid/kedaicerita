@@ -411,6 +411,18 @@
           const bar=el("div",{class:"cw-bar"}),fill=el("i",{});fill.setAttribute("style","width:"+Math.max(0,Math.min(100,Number(percent)||0))+"%");bar.append(fill);box.append(metric,bar);
         });
         if(data.interpretationNote)box.append(el("p",{class:"cw-muted",text:data.interpretationNote}));
+        const narrative=el("div",{class:"cw-report-field"}),button=el("button",{type:"button",text:"Susun narasi (templat + AI)"});
+        button.addEventListener("click",async()=>{
+          button.disabled=true;narrative.textContent="Menyusun narasi…";
+          try{
+            const d=await request("/api/personality-narrative",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({clientId:r.clientId,instrumentId:item.instrumentId})},90000);
+            const t=d.template||{};
+            narrative.textContent=d.text||["AI belum tersedia; menampilkan templat.",t.summary,"Kekuatan: "+(t.strengths||[]).join("; "),"Area yang perlu disadari: "+(t.blindSpots||[]).join("; "),"Relasi dan komunikasi: "+(t.relationship||""),t.disclaimer].filter(Boolean).join("\n\n");
+            narrative.setAttribute("style","white-space:pre-wrap");
+          }catch(error){narrative.textContent=error.message||"Narasi belum dapat disusun.";}
+          finally{button.disabled=false;}
+        });
+        box.append(button,narrative);
         card.append(box);
       });
       return card;
