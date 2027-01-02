@@ -280,7 +280,7 @@ test("K1, K2, and K3 intake routes are restored independently while clinical int
   assert.ok(worker.includes("hivPsychosocialApi.save"));
   assert.ok(worker.includes("hivPsychosocialApi.results"));
   assert.ok(worker.includes("hivPsychosocialApi.review"));
-  assert.ok(moduleSource.includes('!["K1","K2"].includes(instrument)'));\n  assert.ok(moduleSource.includes('instrument&&!["K1","K2","K3"].includes(instrument)'));
+  assert.ok(moduleSource.includes('!["K1","K2"].includes(instrument)'));
   assert.ok(moduleSource.includes('instrument&&!["K1","K2","K3"].includes(instrument)'));
   assert.ok(dashboard.includes("/api/hiv-psychosocial/link"));
   assert.ok(dashboard.includes("Buat tautan K1"));
