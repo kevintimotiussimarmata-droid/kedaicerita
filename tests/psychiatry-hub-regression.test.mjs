@@ -59,6 +59,13 @@ test("six psychiatry engines are rendered with distinct scope and explicit imple
   assert.match(engines, /Buka dashboard asesmen profesional/);
   assert.doesNotMatch(engines, /link: \{ href: "assessment\.html"/);
   assert.match(engines, /status validasi, lisensi, bahasa, populasi/);
+  assert.match(engines, /knowledgeSources/);
+  for (const id of ["WHO-ICD-API-V2", "KEMKES-PNPK-SKIZOFRENIA-2025", "WHO-MHGAP-IG-2", "KEMKES-PNPK-JIWA-2015", "DAILYMED", "PUBMED"]) {
+    assert.ok(engines.includes(id), `knowledge base includes ${id}`);
+  }
+  assert.match(engines, /Cari sumber pengetahuan klinis/);
+  assert.match(engines, /noopener noreferrer/);
+  assert.match(engines, /full-text semantic search dan sinkronisasi otomatis belum aktif/);
   assert.match(engines, /Status: /);
   assert.match(engines, /DSM-5-TR hanya melalui akses berlisensi/);
   assert.match(engines, /AI tidak boleh menetapkan diagnosis atau kode final/);
