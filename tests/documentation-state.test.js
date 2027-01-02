@@ -6,28 +6,34 @@ const readme = fs.readFileSync("README.md", "utf8");
 const assistantDocs = fs.readFileSync("docs/GENERAL-AI-ASSISTANT.md", "utf8");
 const providerValidationDocs = fs.readFileSync("docs/PROVIDER-SYNTHETIC-VALIDATION.md", "utf8");
 
-test("README documents the complete current assessment sessions and guarded clinical AI state", () => {
+test("README documents current assessment sessions and Cloudflare clinical provider mismatch", () => {
   assert.match(readme, /WHODAS 2\.0/);
   assert.match(readme, /DPA_APPROVED_PROVIDERS/);
   assert.match(readme, /CLINICAL_AI_CLINICAL_SCOPE_APPROVED_PROVIDERS/);
   assert.match(readme, /AI Assistant umum/);
   assert.match(readme, /Cari Web/);
+  assert.match(readme, /deepseek v4\.1.*bukan provider ID yang didukung/s);
   assert.doesNotMatch(readme, /gemini-3\.8-flash/);
   assert.doesNotMatch(readme, /Google Gemini API is the only generative AI provider for clinical workflows/);
 });
 
-test("general AI documentation matches the verified Cloudflare-only production provider configuration", () => {
-  assert.ok(assistantDocs.includes("| Cloudflare Workers AI | Enabled | \`@cf/openai/gpt-oss-20b\` |"));
-  assert.ok(assistantDocs.includes("active automatic provider order is \`cloudflare\` only"));
-  for (const provider of ["OpenAI", "Google Gemini", "Groq", "OpenRouter", "Anthropic"]) {
-    assert.ok(assistantDocs.includes("| " + provider + " | Disabled | Not used |"), provider + " documentation must reflect its disabled production state");
+test("general AI documentation matches the current five-provider Cloudflare runtime snapshot", () => {
+  for (const [provider, secret, model] of [
+    ["DeepSeek", "DEEPSEEK_API_KEY", "deepseek-flash"],
+    ["GLM (Z.ai)", "GLM_API_KEY", "glm-5.3"],
+    ["RelinkGateway", "RELINKGATEWAY_API_KEY", "deepseek-v4.1"],
+    ["Cloudflare Workers AI", "AI", "@cf/openai/gpt-oss-20b"],
+    ["OpenAI", "OPENAI_API_KEY", "gpt-4.1-mini"]
+  ]) {
+    assert.ok(assistantDocs.includes(provider), provider);
+    assert.ok(assistantDocs.includes(secret), secret);
+    assert.ok(assistantDocs.includes(model), model);
   }
-  assert.match(assistantDocs, /AI_CLINICAL_EXTERNAL_PROVIDERS_ENABLED=false/);
-  assert.match(assistantDocs, /browser memory only/i);
-  assert.match(assistantDocs, /Cari Web|web search/i);
-  assert.match(assistantDocs, /AI_ASSISTANT_OPENROUTER_ENABLED=true/);
-  assert.doesNotMatch(assistantDocs, /gemini,openai,cloudflare/);
-  assert.doesNotMatch(assistantDocs, /gpt-4\.1-mini|gemini-3\.5-flash-lite|gpt-6\.2-astra/);
+  assert.match(assistantDocs, /deepseek,glm,relink,cloudflare,openai/);
+  assert.match(assistantDocs, /deepseek v4\.1.*not one of those IDs/s);
+  assert.match(assistantDocs, /DPA_APPROVED_PROVIDERS/);
+  assert.match(assistantDocs, /never.*client data/i);
+  assert.doesNotMatch(assistantDocs, /active automatic provider order is `cloudflare` only/);
 });
 
 test("provider validation instructions separate offline synthetic checks from clinical approval", () => {
@@ -35,5 +41,5 @@ test("provider validation instructions separate offline synthetic checks from cl
   assert.match(providerValidationDocs, /VALIDATION_LIVE_SYNTHETIC=1/);
   assert.match(providerValidationDocs, /bukan uji klinis/i);
   assert.match(providerValidationDocs, /data klien nyata tidak digunakan/i);
-  assert.match(providerValidationDocs, /AI_CLINICAL_EXTERNAL_PROVIDERS_ENABLED=false/);
+  assert.match(providerValidationDocs, /fail-closed/i);
 });

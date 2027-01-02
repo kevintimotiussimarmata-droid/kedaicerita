@@ -1,4 +1,4 @@
-# KedaiCerita — Asesmen Klinis & Dukungan Intervensi (25 Sesi Bertahap)\n\nVersi rilis aplikasi saat ini: **1.48.0** (web/PWA dan aplikasi Android dengan ruang klien native).  
+# KedaiCerita — Asesmen Klinis & Dukungan Intervensi (25 Sesi Bertahap)\n\nVersi rilis aplikasi saat ini: **1.50.0** (web/PWA dan aplikasi Android dengan ruang klien native).  
 
 ## Cognitive Lab (1.48.0)
 
@@ -61,10 +61,19 @@ Sesi 1–25 tercantum sebagai katalog kode, tetapi penerbitan/pemulihan tautan u
 15. **Sesi 15 — Psikologi Positif Relasi, Keintiman & Kesejahteraan Seksual Laki-Laki Belum Menikah** (`EKSPLORASI-RELASI-SEKSUAL-28` · 28 butir; tujuh dimensi). Ditujukan bagi laki-laki dewasa 18+ belum menikah, dengan atau tanpa pasangan, inklusif heteroseksual, gay, dan biseksual. Butir orisinal aplikasi; bukan reproduksi skala pihak ketiga, belum tervalidasi secara psikometrik, tanpa norma/cut-off, dan bukan alat diagnosis. Pilihan “Belum relevan/belum memiliki pengalaman” hanya tersedia untuk butir pengalaman keintiman seksual 21–24 dan dikecualikan dari rerata.
 16. **Sesi 16 — Psikologi Kognitif, Preferensi Kepribadian & Kekuatan Karakter** (19 instrumen; 442 butir total, laporan diri eksploratif). Kelompok kognitif berisi 15 instrumen orisinal (300 butir) tentang memori kerja, perhatian, kontrol inhibisi, fleksibilitas kognitif, pemrosesan informasi, pengenalan pola, penalaran, pemecahan masalah, metakognisi, bias kognitif, pikiran otomatis, distorsi kognitif, regulasi kognitif, pengambilan keputusan, dan ruminasi. Kelompok kepribadian berisi: (a) Eksplorasi Preferensi Kepribadian 32 butir — empat preferensi kontinu, bukan MBTI; (b) IPIP Big-Five Factor Markers 50 butir — terjemahan kerja Bahasa Indonesia dari bank butir domain publik, belum melalui adaptasi bahasa/budaya atau validasi lokal; (c) Eksplorasi Enam Dimensi Kepribadian 36 butir — kerangka independen, bukan HEXACO/HEXACO-PI-R; dan (d) Eksplorasi Kekuatan Karakter 24 butir — taksonomi independen, bukan VIA Survey. Semua skor bersifat deskriptif, tanpa norma/cut-off dan bukan diagnosis.
 
-Panduan konselor untuk membaca skor dan melakukan pendalaman wawancara tersedia di [Panduan Interpretasi Konselor Sesi 16](docs/SESI16-PANDUAN-INTERPRETASI-KONSELOR.md).\n\n## Konfigurasi Cloudflare Worker & KV
-1. Buat KV Namespace bernama `ASESMEN_KV` di dashboard Cloudflare (**Compute & AI -> Workers & Pages -> KV**).
-2. Pada pengaturan Worker, tambahkan binding KV dengan nama variabel `ASESMEN_KV` yang mengarah ke namespace tersebut.
-3. Pada **Settings -> Variables and Secrets**, wajib mengatur *Secret* `COUNSELOR_USERNAME`, `COUNSELOR_PASSWORD`, dan `TOKEN_SECRET`. Tidak ada kredensial bawaan di source code; login dinonaktifkan sampai seluruh Secret tersedia.
+Panduan konselor untuk membaca skor dan melakukan pendalaman wawancara tersedia di [Panduan Interpretasi Konselor Sesi 16](docs/SESI16-PANDUAN-INTERPRETASI-KONSELOR.md).\n\n## Konfigurasi Cloudflare Worker & KV (sinkron 2 Januari 2027)
+
+Konfigurasi produksi yang menjadi acuan adalah `wrangler.toml` dan binding Worker `kedaicerita`. Binding aktif: `ASESMEN_KV`, `ASSETS`, `CLIENT_ACCESS_LOCKS`, `DRAWING_PHOTOS`, `AI`, dan `CF_VERSION_METADATA`; Cron berjalan setiap jam pada menit 00. Worker menggunakan `APP_VERSION=1.50.0`, `ANDROID_VERSION_CODE=31`, dan `APP_ENV=production`.
+
+**Worker Secrets (nama saja; nilai tidak pernah disimpan di Git):**
+- Autentikasi: `COUNSELOR_NAME` (nama binding legacy yang saat ini aktif), `COUNSELOR_PASSWORD`, `TOKEN_SECRET`.
+- AI Assistant umum: `DEEPSEEK_API_KEY`, `GLM_API_KEY`, `RELINKGATEWAY_API_KEY`, `OPENAI_API_KEY`.
+
+Jangan membuat `COUNSELOR_USERNAME` atau `OPENAI_COMPAT_API_KEY` sebagai pengganti tanpa mengubah dan menguji kode yang menggunakannya. Kode login masih menerima `COUNSELOR_NAME` sebagai fallback kompatibilitas. Nilai secret tidak dapat dibaca kembali melalui API Cloudflare; untuk rotasi/perubahan, masukkan nilainya langsung melalui dashboard atau perintah secret yang aman, jangan pernah menyalinnya ke repositori.
+
+**Penting tentang AI klinis:** nilai runtime saat sinkronisasi ini menetapkan `ACTIVE_AI_PROVIDERS`, `CLINICAL_AI_PRIMARY_PROVIDER`, serta allowlist clinical/media ke `deepseek v4.1`. Itu bukan provider ID yang didukung router klinis Worker (yang mengenali `gemini`, `grok`, `qwen`, `openrouter`, `xai`, dan `compat`). Karena itu, jalur AI klinis tetap fail-closed dan tidak boleh dianggap aktif hanya karena secret atau flag lain tersedia. `deepseek-v4.1` saat ini tercatat sebagai model RelinkGateway untuk AI Assistant umum, bukan adapter klinis. Jangan mengaktifkan pemrosesan data klien sampai provider klinis yang valid, adapter, validasi teknis, dan consent provider-spesifik telah diselaraskan.
+
+Preview tetap menggunakan konfigurasi terisolasi pada blok `[previews.*]`; `APP_ENV=preview`, `IS_PREVIEW=true`, dan `PREVIEW_AI_ISOLATED_ENABLED=false` mencegah jalur klinis produksi dipakai dari preview.
 
 ## Panduan Penggunaan
 1. **Portal Klien:** K1 — ODHIV dan K2 — Masyarakat dapat diisi melalui tautan baru dari dashboard konselor. Tautan lama tidak otomatis berlaku.
@@ -123,15 +132,17 @@ APK debug berada di `android/app/build/outputs/apk/debug/app-debug.apk`. Build A
 
 ### Penyedia AI asisten umum
 
-Urutan mode otomatis dimulai dari penyedia baru; penyedia lama menjadi cadangan.
+Urutan fallback otomatis yang dikonfigurasi pada Worker produksi adalah `deepseek,glm,relink,cloudflare,openai`. Flag provider umum saat ini aktif; ketersediaan tetap bergantung pada binding/secret dan status endpoint.
 
-| Penyedia | Secret Worker | Model | Keterangan |
-|---|---|---|---|
-| DeepSeek | `DEEPSEEK_API_KEY` | `deepseek-flash` | Aktif |
-| GLM (Z.ai) | `GLM_API_KEY` | `glm-5.3` | Aktif |
-| RelinkGateway | `RELINKGATEWAY_API_KEY` | `AI_ASSISTANT_RELINK_MODEL` | Aktif, model `deepseek-v4.1` |
+| Provider | Secret Worker | Model runtime |
+|---|---|---|
+| DeepSeek | `DEEPSEEK_API_KEY` | `deepseek-flash` |
+| GLM (Z.ai) | `GLM_API_KEY` | `glm-5.3` |
+| RelinkGateway | `RELINKGATEWAY_API_KEY` | `deepseek-v4.1` |
+| Cloudflare Workers AI | Binding `AI` (tanpa API key eksternal) | `@cf/openai/gpt-oss-20b` |
+| OpenAI | `OPENAI_API_KEY` | `gpt-4.1-mini` |
 
-Ketiganya hanya untuk pertanyaan umum. Jalur AI klinis belum memakai penyedia ini.
+Provider ini hanya untuk AI Assistant umum. Urutan fallback tidak boleh dipakai untuk mengirim data klinis atau data yang dapat mengidentifikasi klien.
 
 
 AI Copilot umum pada dashboard konselor terpisah dari router pemrosesan klinis. Copilot dapat membantu mencari dan merangkum rujukan psikologi, psikiatri, kesehatan mental, kondisi fisik yang berkaitan dengan kesehatan mental, psikofarmakologi dari sudut pandang psikiatri, serta pendekatan terapi kesehatan mental. Copilot umum hanya menerima pertanyaan non-identifiable; jangan memasukkan identitas, jawaban asesmen, jurnal, foto, atau rekam klien. Provider Copilot mengikuti flag konfigurasi dan ketersediaan kredensial; produksi menggunakan Cloudflare Workers AI dengan OpenRouter sebagai opsi provider dan pencarian web referensi melalui server tool `openrouter:web_search`. Pencarian web dan pemanggilan model dapat menimbulkan biaya provider. Mode Bandingkan dapat memanggil beberapa provider dan menimbulkan biaya pada masing-masing provider.
@@ -140,32 +151,32 @@ Kunci API provider disimpan sebagai Cloudflare Worker Secrets; status `GET /api/
 
 **Larangan data klien:** jangan mengirim identitas, jawaban kuesioner, foto, laporan, rekam klinis, catatan konseling, atau informasi kesehatan klien ke AI Assistant umum, mode Bandingkan, atau Cari Web. Gunakan hanya pertanyaan umum tanpa data yang dapat mengidentifikasi atau mengungkap keadaan klien. Persetujuan composer Copilot tidak mengizinkan pengiriman data klinis.
 
-### Status jalur pemrosesan klinis
+### Status jalur pemrosesan klinis (runtime 2 Januari 2027)
 
-- Registry router klinis mencakup Gemini, Grok, Qwen (Cloudflare Workers AI), OpenRouter, dan xAI. Registry aktif tidak berarti provider otomatis menerima data klien: setiap provider tetap memerlukan flag validasi teknis/model yang sesuai serta consent klien yang secara eksplisit menyebut provider tujuan.
-- Gerbang runtime memeriksa `ACTIVE_AI_PROVIDERS`, `DPA_APPROVED_PROVIDERS`, dan `CLINICAL_AI_CLINICAL_SCOPE_APPROVED_PROVIDERS` per provider. Untuk media sensitif, `CLINICAL_AI_MEDIA_SCOPE_APPROVED_PROVIDERS` dan `CLINICAL_AI_ALLOW_SENSITIVE_MEDIA=true` juga wajib. Daftar kosong berarti tidak ada izin; nilai konfigurasi tidak menggantikan consent spesifik klien, validasi teknis/model, autentikasi klinisi, sanitasi PII backend, HMAC audit, checkpoint sesi, atau isolasi preview.
-- Tidak ada fallback lintas provider untuk data klien. Jika provider terpilih belum tervalidasi atau consent spesifik tidak tersedia, permintaan ditolak tanpa mengirim payload ke provider lain.
-- Jurnaling 30 hari dan semua sesi kuesioner menggunakan alur governance yang sama. Ringkasan jurnal/asesmen yang dihasilkan AI berstatus draf sementara; psikolog/psikiater meninjau, menyempurnakan, dan menetapkan diagnosis.
+- Router klinis di kode mengenali provider ID `gemini`, `grok`, `qwen`, `openrouter`, `xai`, dan `compat`.
+- Gerbang klinis juga memeriksa `DPA_APPROVED_PROVIDERS` sebagai persetujuan pemrosesan data provider; flag ini tidak dapat menggantikan consent klien atau validasi teknis. `deepseek v4.1` tidak lolos validasi provider ID meskipun allowlist runtime memuat label tersebut. Nilai runtime Cloudflare saat audit adalah `deepseek v4.1` pada `ACTIVE_AI_PROVIDERS`, `CLINICAL_AI_PRIMARY_PROVIDER`, dan kedua allowlist scope. Nilai itu tidak cocok dengan provider ID yang didukung; permintaan klinis ditolak secara fail-closed sebelum adapter mengirim data.
+- Flag model/lisensi Qwen yang masih bernilai true bukan bukti Qwen menjadi provider aktif: primary provider dan allowlist runtime saat ini menunjuk ke nilai yang tidak didukung.
+- `PREVIEW_AI_ISOLATED_ENABLED=true` pada konfigurasi produksi tercatat apa adanya untuk sinkronisasi. Blok preview sendiri tetap menetapkan `PREVIEW_AI_ISOLATED_ENABLED=false`, sehingga preview tidak diberi akses jalur klinis.
+- Jangan mengubah label `deepseek v4.1` menjadi provider klinis yang dianggap aktif tanpa adapter klinis DeepSeek yang benar-benar terimplementasi dan diuji. Model `deepseek-v4.1` yang terdaftar pada RelinkGateway adalah konfigurasi AI Assistant umum.
+- Tidak ada fallback lintas provider untuk data klien. Consent bertanda tangan per provider, autentikasi klinisi, sanitasi PII backend, HMAC audit, checkpoint sesi, dan validasi teknis/model tetap wajib. Semua keluaran AI yang diizinkan merupakan draf untuk tinjauan profesional; AI tidak menetapkan diagnosis.
 
 Worker tetap melakukan validasi struktur jawaban dan skoring deterministik di sisi server. Semua keluaran AI berupa draf sementara untuk ditinjau psikolog/psikiater; AI tidak menetapkan diagnosis atau menggantikan keputusan profesional. Lembar Kerja Ringkasan dan Rekam Klien diblokir dari generasi AI; penyimpanannya disinkronkan sebagai sumber data ke Hasil Asesmen.
 
 
-### Sesi Menggambar: Qwen visual-only dan OpenAI text-only
+### Sesi Menggambar: rancangan Qwen visual-only dan OpenAI text-only
 
-- Qwen pada Cloudflare Workers AI menerima foto rumah, pohon, dan orang untuk mendeskripsikan hal yang tampak serta menyalin tulisan. Qwen tidak diminta menafsirkan makna psikologis.
-- OpenAI hanya menerima deskripsi tekstual hasil Qwen dan jawaban klien yang telah disanitasi; foto asli maupun data gambar/base64 tidak diteruskan ke OpenAI.
-- Kedua tahap bergantung pada persetujuan klien, persetujuan dan validasi model masing-masing, lisensi Qwen, binding AI, serta secret OpenAI. Pada konfigurasi produksi yang sekarang, gerbang belum lengkap sehingga pemrosesan otomatis tetap diblokir.
+Kode menyediakan pemisahan tahap visual Qwen dan tahap tekstual OpenAI. Foto asli tidak boleh diteruskan ke tahap teks. Namun, pada konfigurasi runtime 2 Januari 2027, provider klinis utama `deepseek v4.1` tidak didukung oleh router klinis sehingga pemrosesan AI klinis tetap ditolak. Jangan menyimpulkan fitur otomatis aktif dari keberadaan binding AI, model, atau secret.
 - Pengiriman manual dan penyimpanan foto privat dapat digunakan terpisah dari analisis AI. Hasil menunggu peninjauan psikolog; hanya hasil yang disetujui psikolog yang dapat masuk ke laporan asesmen terintegrasi.
 - Kemungkinan makna gambar, bila kelak tersedia, hanya hipotesis eksploratif untuk memandu wawancara. Bukan diagnosis, bukan alat ukur tervalidasi, dan bukan dasar keputusan klinis tunggal.
 
-## Status Analisis Klinis Dengan AI (16 Desember 2026)
+## Status Analisis Klinis Dengan AI (catatan runtime 2 Januari 2027)
 
 - Setelah sesi kuesioner tersimpan dan ditandai selesai, Worker dapat menyusun draf enam bagian secara deterministik dari jawaban yang tersimpan di KV.
 - Worker memvalidasi ulang struktur/rentang jawaban dan menghitung ulang hasil yang didukung oleh `calculateServerClinicalScores`; browser hanya mengirim ID klien dan sesi, dan isi analisis atau skor.
 - Draf mencakup hasil skoring, batasan interpretasi, evaluasi kualitas respons yang tersedia, keterbatasan triangulasi, formulasi dari catatan konselor tersimpan, dan tindak lanjut untuk ditinjau konselor.
 - Data waktu respons belum disimpan terpisah per sesi, sehingga tidak digunakan untuk menyimpulkan validitas. Triangulasi otomatis lintas instrumen juga belum diklaim tersedia.
 - Peringatan PHQ-9 butir 9 positif dibawa ke draf sesi berikutnya selama sesi PHQ-9 sebelumnya sudah selesai dan tervalidasi.
-- Lima adapter klinis tersedia di kode, tetapi konfigurasi produksi saat ini masih menutup flag persetujuan/validasi provider. Karena itu, tidak boleh diklaim bahwa inferensi klinis produksi sudah berjalan sebelum uji integrasi dan verifikasi konfigurasi berhasil.
+- Adapter klinis yang didukung kode tidak mencakup provider ID `deepseek v4.1`; konfigurasi runtime saat ini karena itu menolak pemrosesan klinis. Jangan mengklaim inferensi klinis produksi aktif.
 - Secret API provider tidak diubah dan tidak digunakan oleh fitur deterministik. Jangan menyalin nilai secret ke source code, frontend, issue, atau percakapan.
 ## Fondasi Multi-AI Privat
 

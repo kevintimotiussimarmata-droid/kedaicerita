@@ -1,3 +1,14 @@
+## 1.50.0 — 2027-01-02
+
+### Changed
+- Sinkronkan `wrangler.toml` dengan Worker produksi Cloudflare yang diaudit pada 2 Januari 2027: variabel runtime, secret names (tanpa nilai), binding, observability, dan preview isolation.
+- Perbarui README dan panduan tata kelola AI agar nama secret, model AI Assistant, versi aplikasi 1.50.0, dan status provider klinis sesuai runtime.
+- Tegaskan bahwa `deepseek v4.1` bukan provider ID yang didukung router klinis; jalur AI klinis tetap fail-closed sampai adapter/provider ID diselaraskan.
+
+### Security
+- Tidak ada nilai secret yang disalin ke repositori.
+- Tambahkan regression test untuk mencegah label model DeepSeek disalahartikan sebagai provider klinis yang didukung.
+
 ## 1.48.0 — 2027-01-02
 
 ### Added

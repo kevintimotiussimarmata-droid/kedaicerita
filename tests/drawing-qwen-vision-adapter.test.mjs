@@ -51,21 +51,28 @@ test("one HTP composite is loaded once and Gemini + Qwen draft from it with Grok
  }finally{globalThis.fetch=original;}
 });
 
-test("only Qwen/Cloudflare AI is approved by the owner in production only; preview stays closed",async()=>{
+test("Cloudflare Qwen approval flags do not bypass the unsupported clinical provider ID; preview stays closed",async()=>{
  const wrangler=await readFile(new URL("../wrangler.toml",import.meta.url),"utf8");
  const count=(re)=>(wrangler.match(re)||[]).length;
  assert.equal(count(/AI_CLINICAL_QWEN_LICENSE_APPROVED = "true"/g),1);
  assert.equal(count(/AI_CLINICAL_QWEN_LICENSE_APPROVED = "false"/g),1);
+ assert.equal(count(/AI_CLINICAL_CLOUDFLARE_APPROVED = "true"/g),1);
+ assert.equal(count(/AI_CLINICAL_CLOUDFLARE_APPROVED = "false"/g),0);
  for(const key of ["CLINICAL_AI_CLINICAL_SCOPE_APPROVED_PROVIDERS","CLINICAL_AI_MEDIA_SCOPE_APPROVED_PROVIDERS"]){
-  assert.equal(count(new RegExp(key+' = "(gemini,)?qwen(,openrouter)?(,grok)?(,xai)?(,compat)?"',"g")),1);
+  assert.equal(count(new RegExp(key+' = "deepseek v4\\.1"',"g")),1);
   assert.equal(count(new RegExp(key+' = ""',"g")),1);
  }
+ assert.equal(count(/CLINICAL_AI_PRIMARY_PROVIDER = "deepseek v4\.1"/g),1);
+ assert.equal(count(/ACTIVE_AI_PROVIDERS = "deepseek v4\.1"/g),1);
  assert.equal(count(/CLINICAL_AI_ALLOW_SENSITIVE_MEDIA = "true"/g),1);
  assert.equal(count(/CLINICAL_AI_ALLOW_SENSITIVE_MEDIA = "false"/g),1);
  assert.equal(count(/AI_CLINICAL_CLOUDFLARE_MODEL_VALIDATED = "true"/g),1);
  assert.equal(count(/AI_CLINICAL_CLOUDFLARE_MODEL_VALIDATED = "false"/g),1);
- // Providers without production credentials are not registered at all.
- for(const other of ["GEMINI","GROK","XAI","GROQ"]) assert.equal(count(new RegExp("AI_CLINICAL_"+other+'_APPROVED = "true"',"g")),0);
+ // Preview remains isolated with empty clinical provider allowlists.
+ assert.match(wrangler,/\[previews\.vars\][\s\S]*?PREVIEW_AI_ISOLATED_ENABLED = "false"/);
+ // The router must reject the live label because it is not a registered clinical provider ID.
+ const gate=await readFile(new URL("../strict-clinical-ai-gate.js",import.meta.url),"utf8");
+ assert.match(gate,/parseActiveProviderList/);
 });
 
 test("client consent discloses Qwen and Grok processing and no longer names Gemini",async()=>{

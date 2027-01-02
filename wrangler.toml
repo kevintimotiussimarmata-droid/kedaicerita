@@ -46,23 +46,27 @@ binding = "AI"
 APP_VERSION = "1.50.0"
 ANDROID_VERSION_CODE = "31"
 APP_ENV = "production"
-PREVIEW_AI_ISOLATED_ENABLED = "false"
+PREVIEW_AI_ISOLATED_ENABLED = "true"
 AI_ENABLED = "true"
 CLINICAL_GATE_ENABLED = "true"
 # Hanya provider klinis Qwen/Workers AI yang diizinkan; provider eksternal tanpa kredensial tidak diregistrasikan.
 # Registry ini disinkronkan dengan secret yang benar-benar tersedia di Cloudflare produksi.
-ACTIVE_AI_PROVIDERS = "qwen"
+ACTIVE_AI_PROVIDERS = "deepseek v4.1"
 # Provider klinis yang diizinkan tetap memerlukan consent klien dan validasi backend.
-CLINICAL_AI_CLINICAL_SCOPE_APPROVED_PROVIDERS = "qwen"
-CLINICAL_AI_MEDIA_SCOPE_APPROVED_PROVIDERS = "qwen"
+CLINICAL_AI_CLINICAL_SCOPE_APPROVED_PROVIDERS = "deepseek v4.1"
+CLINICAL_AI_MEDIA_SCOPE_APPROVED_PROVIDERS = "deepseek v4.1"
 CLINICAL_AI_ALLOW_SENSITIVE_MEDIA = "true"
 AI_CLINICAL_CLOUDFLARE_LICENSE_APPROVED = "true"
 AI_CLINICAL_QWEN_LICENSE_APPROVED = "true"
 AI_CLINICAL_CLOUDFLARE_APPROVED = "true"
 AI_CLINICAL_CLOUDFLARE_MODEL_VALIDATED = "true"
-# Provider OpenAI-compatible generik (endpoint kustom). OPENAI_COMPAT_API_KEY disimpan sebagai
-# Worker Secret, bukan di file ini. Provider tetap fail-closed sampai base URL, model, dan key valid.
-CLINICAL_AI_PRIMARY_PROVIDER = "qwen"
+# Secret values are never stored in this file. Live production secret bindings (names only):
+# COUNSELOR_NAME, COUNSELOR_PASSWORD, TOKEN_SECRET, DEEPSEEK_API_KEY,
+# GLM_API_KEY, RELINKGATEWAY_API_KEY, OPENAI_API_KEY.
+# The clinical router does NOT support the label "deepseek v4.1" as a provider ID.
+# Keep this runtime value synchronized for auditability; clinical requests fail closed
+# until the provider ID and the clinical adapter are deliberately aligned.
+CLINICAL_AI_PRIMARY_PROVIDER = "deepseek v4.1"
 AI_CLINICAL_CLOUDFLARE_MODEL = "@cf/qwen/qwen3.8-27b"
 AI_ASSISTANT_OPENAI_ENABLED = "true"
 AI_ASSISTANT_AUTO_ORDER = "deepseek,glm,relink,cloudflare,openai"
