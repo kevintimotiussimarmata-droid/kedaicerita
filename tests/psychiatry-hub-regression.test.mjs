@@ -115,3 +115,10 @@ test("psychiatry engine links are safe and the PWA cache includes the new module
   assert.match(serviceWorker, /psychiatry-engines\.js\?v=20270102-six-engines-v2/);
   assert.match(serviceWorker, /asesmen-klinis-shell-v93-psychiatry-hub-v1-/);
 });
+
+test("searchable clinical knowledge directory renders each source ID only once", () => {
+  assert.match(engines, /const searchableKnowledgeSources = knowledgeSources\.filter/);
+  assert.match(engines, /searchableKnowledgeSources\.filter\(\(source\) =>/);
+  assert.match(engines, /knowledgeSourceIds\.has\(source\.id\)/);
+  assert.match(engines, /knowledgeSourceIds\.add\(source\.id\)/);
+});
