@@ -8,7 +8,7 @@ const providerValidationDocs = fs.readFileSync("docs/PROVIDER-SYNTHETIC-VALIDATI
 
 test("README documents current assessment sessions and Cloudflare clinical provider mismatch", () => {
   assert.match(readme, /WHODAS 2\.0/);
-  assert.match(readme, /DPA_APPROVED_PROVIDERS/);
+  assert.match(readme, /tidak ada binding runtime `DPA_APPROVED_PROVIDERS`/);
   assert.match(readme, /CLINICAL_AI_CLINICAL_SCOPE_APPROVED_PROVIDERS/);
   assert.match(readme, /AI Assistant umum/);
   assert.match(readme, /Cari Web/);
@@ -31,7 +31,7 @@ test("general AI documentation matches the current five-provider Cloudflare runt
   }
   assert.match(assistantDocs, /deepseek,glm,relink,cloudflare,openai/);
   assert.match(assistantDocs, /deepseek v4\.1.*not one of those IDs/s);
-  assert.match(assistantDocs, /DPA_APPROVED_PROVIDERS/);
+  assert.match(assistantDocs, /no `DPA_APPROVED_PROVIDERS` runtime binding/i);
   assert.match(assistantDocs, /never.*client data/i);
   assert.doesNotMatch(assistantDocs, /active automatic provider order is `cloudflare` only/);
 });
