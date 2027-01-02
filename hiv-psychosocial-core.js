@@ -174,7 +174,10 @@
     });
     const totalReady=dimensions.every(d=>d.score!==null);
     const totalScore=totalReady?dimensions.reduce((s,d)=>s+d.score,0):null;
-    const descriptive=K3.filter(q=>hasValue(a[q.id])).length;\n    dimensions.push({id:"sexual-health",label:"Kesehatan seksual & psikososial (deskriptif)",score:null,max:null,display:descriptive+"/18 butir terisi",category:"Deskriptif; bukan diagnosis atau klasifikasi risiko."});\n    const flags=a.k3_05==="Tidak, terjadi paksaan/tanpa persetujuan"?[{id:"consent_followup",severity:"HIGH",title:"Pengalaman seksual tanpa persetujuan dilaporkan",message:"Tawarkan dukungan trauma-informed tanpa meminta detail yang tidak diperlukan."}]:[];\n    return {instrument:"K2",title:DEFINITIONS.K2.title,answeredCount:answered,totalItems:42,complete:answered===42&&totalReady&&descriptive===18,dimensions,total:{score:totalScore,max:96,display:totalScore===null?"Belum lengkap":totalScore+" / 96",category:totalScore===null?"Belum lengkap":totalScore>=73?"Tinggi (Literasi Baik & Stigma Rendah)":totalScore>=49?"Sedang":"Rendah (Stigma Tinggi)"},flags,safetyStatus:"tidak_ada_item_keselamatan_khusus"};
+    const descriptive=K3.filter(q=>hasValue(a[q.id])).length;
+    dimensions.push({id:"sexual-health",label:"Kesehatan seksual & psikososial (deskriptif)",score:null,max:null,display:descriptive+"/18 butir terisi",category:"Deskriptif; bukan diagnosis atau klasifikasi risiko."});
+    const flags=a.k3_05==="Tidak, terjadi paksaan/tanpa persetujuan"?[{id:"consent_followup",severity:"HIGH",title:"Pengalaman seksual tanpa persetujuan dilaporkan",message:"Tawarkan dukungan trauma-informed tanpa meminta detail yang tidak diperlukan."}]:[];
+    return {instrument:"K2",title:DEFINITIONS.K2.title,answeredCount:answered,totalItems:42,complete:answered===42&&totalReady&&descriptive===18,dimensions,total:{score:totalScore,max:96,display:totalScore===null?"Belum lengkap":totalScore+" / 96",category:totalScore===null?"Belum lengkap":totalScore>=73?"Tinggi (Literasi Baik & Stigma Rendah)":totalScore>=49?"Sedang":"Rendah (Stigma Tinggi)"},flags,safetyStatus:"tidak_ada_item_keselamatan_khusus"};
   }
   function score(instrument,answers) {
     if(!DEFINITIONS[instrument])throw new Error("Instrumen HIV/psikososial tidak dikenal.");
