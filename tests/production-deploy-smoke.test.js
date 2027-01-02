@@ -80,3 +80,12 @@ test("KedaiCerita dashboard assets and release are wired into the PWA shell", ()
   assert.ok(dashboard.includes('data-section="billing"'));
   assert.ok(dashboard.includes('aria-current","page"'));
 });
+
+test("production smoke accepts only a valid configured VAPID key or an explicit optional-disabled response", () => {
+  assert.match(workflow, /journal_push_status=.*api\/journal\/push-public-key/);
+  assert.match(workflow, /200\)/);
+  assert.match(workflow, /len\(k\)>=60/);
+  assert.match(workflow, /503\)/);
+  assert.match(workflow, /VAPID keys are not configured/);
+  assert.match(workflow, /Unexpected journal push public-key status/);
+});
