@@ -135,26 +135,78 @@
     researchPanel.append(el("p","text-xs font-extrabold text-violet-950","PENELITIAN K2 • QR MULTI-RESPONDEN"));
     researchPanel.append(el("p","text-[11px] leading-relaxed text-slate-700","Buat satu QR untuk dibagikan kepada banyak calon responden. Setiap responden mengisi persetujuan terlebih dahulu, lalu sistem membuat Client ID dan Session ID K2 yang berbeda. Hanya kumpulkan data demografi yang disetujui dalam protokol penelitian."));
     const projectName=el("input","w-full rounded-xl border border-violet-200 bg-white px-3 py-2.5 text-xs");projectName.type="text";projectName.maxLength=120;projectName.placeholder="Nama proyek penelitian";projectName.setAttribute("aria-label","Nama proyek penelitian K2");
+    const researcherName=el("input","w-full rounded-xl border border-violet-200 bg-white px-3 py-2.5 text-xs");researcherName.type="text";researcherName.maxLength=120;researcherName.placeholder="Nama penanggung jawab penelitian";
+    const researchContact=el("input","w-full rounded-xl border border-violet-200 bg-white px-3 py-2.5 text-xs");researchContact.type="text";researchContact.maxLength=180;researchContact.placeholder="Kontak penanggung jawab (email/WhatsApp)";
+    const researchPurpose=el("textarea","w-full rounded-xl border border-violet-200 bg-white px-3 py-2.5 text-xs");researchPurpose.rows=3;researchPurpose.maxLength=1000;researchPurpose.placeholder="Tujuan penelitian dan bagaimana data K2 akan digunakan (minimal 20 karakter)";
+    const retentionLabel=el("label","block text-[11px] font-semibold text-slate-700","Masa penyimpanan data (hari)");
+    const retention=el("input","mt-1 w-full rounded-xl border border-violet-200 bg-white px-3 py-2.5 text-xs");retention.type="number";retention.min="30";retention.max="3650";retention.value="365";retentionLabel.append(retention);
     const ethicsLabel=el("label","flex items-start gap-2 text-[11px] leading-relaxed text-slate-700");
     const ethicsCheck=document.createElement("input");ethicsCheck.type="checkbox";ethicsCheck.className="mt-0.5";
     ethicsLabel.append(ethicsCheck,el("span","","Saya telah meninjau protokol penelitian, lembar informasi, persetujuan partisipan, dan persyaratan etik yang berlaku sebelum membagikan QR ini."));
+    const campaignSelect=el("select","w-full rounded-xl border border-violet-200 bg-white px-3 py-2.5 text-xs");campaignSelect.setAttribute("aria-label","Pilih proyek penelitian K2");
+    const participantHost=el("div","space-y-2");
+    const participantStatus=el("p","text-[11px] text-slate-600","Daftar responden K2 akan tampil setelah proyek dipilih.");
+    researchPanel.append(el("p","pt-2 text-xs font-extrabold text-violet-950","PROYEK & RESPONDEN K2"),campaignSelect,participantStatus,participantHost);
+    async function loadResearchParticipants(){
+      const campaignId=campaignSelect.value;
+      participantHost.replaceChildren();
+      if(!campaignId){participantStatus.textContent="Belum ada proyek penelitian.";return;}
+      participantStatus.textContent="Memuat responden…";
+      try{
+        const data=await api("/api/k2-research/participants?campaignId="+encodeURIComponent(campaignId),{headers:authHeaders(false)});
+        participantStatus.textContent=(data.campaign&&data.campaign.name||"Proyek K2")+" • "+data.participants.length+" responden tercatat.";
+        if(!data.participants.length){participantHost.append(el("p","rounded-lg border border-dashed border-violet-200 p-3 text-[11px] text-slate-600","Belum ada responden untuk QR ini."));return;}
+        data.participants.forEach(person=>{
+          const row=el("div","flex flex-wrap items-center justify-between gap-2 rounded-lg border border-violet-100 bg-white p-2");
+          const meta=el("div","min-w-0");
+          meta.append(el("p","break-all text-xs font-bold text-slate-900",person.clientId));
+          meta.append(el("p","text-[10px] text-slate-500","Sesi "+String(person.sessionId||"—")+" • "+(person.createdAt?new Date(person.createdAt).toLocaleString("id-ID"):"")));
+          const open=el("button",smallButton,"Lihat hasil K2");open.type="button";
+          open.addEventListener("click",()=>{
+            activeInstrument="K2";
+            const input=resultsRoot&&$(resultsRoot,"#hiv-psych-results-client-id");
+            if(input)input.value=person.clientId;
+            const tab=resultsRoot&&resultsRoot.querySelector('button[data-instrument="K2"]');
+            if(tab)tab.click();else loadResults();
+            const resultPanel=document.querySelector("#hiv-psychosocial-results");
+            if(resultPanel)resultPanel.scrollIntoView({behavior:"smooth",block:"start"});
+          });
+          row.append(meta,open);participantHost.append(row);
+        });
+      }catch(error){participantStatus.textContent=error.message||"Daftar responden belum dapat dimuat.";}
+    }
+    async function loadResearchCampaigns(preferredId){
+      try{
+        const data=await api("/api/k2-research/campaigns",{headers:authHeaders(false)});
+        campaignSelect.replaceChildren();
+        const placeholder=document.createElement("option");placeholder.value="";placeholder.textContent="Pilih proyek penelitian";campaignSelect.append(placeholder);
+        (data.campaigns||[]).forEach(item=>{
+          const option=document.createElement("option");option.value=item.campaignId;option.textContent=item.name+" ("+item.participantCount+")";campaignSelect.append(option);
+        });
+        if(preferredId)campaignSelect.value=preferredId;
+        if(!campaignSelect.value&&campaignSelect.options.length>1)campaignSelect.selectedIndex=1;
+        await loadResearchParticipants();
+      }catch(error){participantStatus.textContent=error.message||"Daftar proyek penelitian belum dapat dimuat.";}
+    }
+    campaignSelect.addEventListener("change",loadResearchParticipants);
     const campaignActions=el("div","flex flex-wrap gap-2");
     const createResearch=el("button",primaryButton,"Buat QR Penelitian K2");createResearch.type="button";
     const researchStatus=el("p","text-[11px] text-slate-600","QR penelitian berlaku 30 hari secara default.");
     researchStatus.setAttribute("role","status");researchStatus.setAttribute("aria-live","polite");
-    campaignActions.append(createResearch);researchPanel.append(projectName,ethicsLabel,campaignActions,researchStatus);shell.append(researchPanel);
+    campaignActions.append(createResearch);researchPanel.append(projectName,researcherName,researchContact,researchPurpose,retentionLabel,ethicsLabel,campaignActions,researchStatus);shell.append(researchPanel);
     createResearch.addEventListener("click",async()=>{
       const name=projectName.value.trim();
       if(!name){researchStatus.textContent="Isi nama proyek penelitian terlebih dahulu.";researchStatus.className="text-[11px] text-rose-700";projectName.focus();return;}
       if(!ethicsCheck.checked){researchStatus.textContent="Konfirmasi peninjauan protokol etik dan lembar persetujuan sebelum membuat QR.";researchStatus.className="text-[11px] text-rose-700";return;}
       createResearch.disabled=true;createResearch.textContent="Membuat QR…";researchStatus.textContent="Menyiapkan QR penelitian K2…";
       try{
-        const data=await api("/api/k2-research/campaign",{method:"POST",headers:authHeaders(true),body:JSON.stringify({name,ttlDays:30,ethicsApprovalConfirmed:true})});
+        const data=await api("/api/k2-research/campaign",{method:"POST",headers:authHeaders(true),body:JSON.stringify({name,researcherName:researcherName.value.trim(),contact:researchContact.value.trim(),purpose:researchPurpose.value.trim(),retentionDays:Number(retention.value)||365,ttlDays:30,ethicsApprovalConfirmed:true})});
         if(!data.url||!data.code)throw new Error("Respons QR penelitian tidak lengkap.");
         await copyText(data.url).catch(()=>{});
         researchStatus.textContent="QR penelitian berhasil dibuat. Setiap responden akan memperoleh ID Klien yang berbeda.";
         researchStatus.className="text-[11px] text-emerald-700";
         showK2ResearchQrModal(data.name,data.url,data.expiresAt);
+        await loadResearchCampaigns(data.campaignId);
       }catch(error){researchStatus.textContent=error.message||"QR penelitian belum berhasil dibuat.";researchStatus.className="text-[11px] text-rose-700";}
       finally{createResearch.disabled=false;createResearch.textContent="Buat QR Penelitian K2";}
     });
@@ -210,6 +262,7 @@
       catch(_){input.focus();input.select();status.textContent="Salin tautan dari kolom di atas.";}
     });
     root.appendChild(shell);
+    loadResearchCampaigns();
   }
 
   function createResultsShell(root) {
