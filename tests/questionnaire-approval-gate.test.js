@@ -55,7 +55,9 @@ test("K1 and integrated K2 respondent flow restores consent and q19e safety guid
  assert.ok(hivPage.includes("K1 berlaku 24 jam dan K2 berlaku 7 hari"));
  assert.ok(hivClient.includes("K1_CONSENT_VERSION"));
  assert.ok(hivClient.includes("Respons ini memerlukan tindak lanjut langsung"));
- assert.ok(hivClient.includes("q19e positif akan menjadi sinyal prioritas"));
+ assert.ok(hivClient.includes("q19e positif memerlukan tindak lanjut langsung oleh petugas"));
+ assert.ok(hivPage.includes("hiv-psychosocial-education.js?v=20270102-k2-education-v1"));
+ assert.ok(hivPage.includes("hiv-psychoeducation-root"));
  assert.ok(hivWorker.includes("expectedConsentVersion"));
  assert.ok(worker.includes("clinical-assessment-client.js"));
  assert.ok(!worker.includes("hiv-psychosocial-client.js.*status:410"));
