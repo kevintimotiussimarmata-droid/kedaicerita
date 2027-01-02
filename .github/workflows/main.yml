@@ -96,6 +96,14 @@ jobs:
           grep -q 'cognitive-lab.html' sw-v11.js
           grep -q '/cognitive-lab.js?v=20261216-telehealth-legacy-route-v1-journal-single-owner-v3' sw-v11.js
           node --test tests/cognitive-lab.test.js
+          test -f visual-stimulus-lab.html
+          test -f visual-stimulus-lab.css
+          test -f visual-stimulus-lab.js
+          grep -q 'Laboratorium Stimulus Visual' visual-stimulus-lab.html
+          grep -q 'data-visual-stimulus-lab-entry' dashboard-ui.js
+          grep -q 'visual-stimulus-lab.html' sw-v11.js
+          grep -q 'visual-stimulus-lab.js?v=20270102-visual-stimulus-v1' sw-v11.js
+          node --test tests/visual-stimulus-lab.test.js
           test -f hasil-asesmen-responsive.css
           grep -q 'kedaicerita v.1.48.0' app-v20261210.js
           grep -Fq 'const QUESTIONNAIRE_SESSION_POLICY' app.js
@@ -190,6 +198,7 @@ jobs:
           node --check communication-instruments.js
           node --check cognitive-instruments.js
           node --check cognitive-lab.js
+          node --check visual-stimulus-lab.js
           node --check session16-personality-instruments.js
           node --check mbti-instrument.js
           node --check personality-client.js
