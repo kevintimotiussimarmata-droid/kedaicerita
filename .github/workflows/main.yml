@@ -115,6 +115,7 @@ jobs:
           node --test tests/hasil-asesmen-responsive.test.mjs
           grep -q "versionName '1.50.0'" android/app/build.gradle
           grep -q "versionCode 31" android/app/build.gradle
+          grep -q 'ANDROID_VERSION_CODE = "31"' wrangler.toml
           grep -q 'binding = "DRAWING_PHOTOS"' wrangler.toml
           grep -q '6. Sesi Menggambar' psych-tools-workflow.js
           test -f drawing-session-worker.js
