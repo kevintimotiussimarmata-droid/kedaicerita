@@ -182,7 +182,7 @@ test("K2 supports a complete counselor-to-respondent intake, draft resume, devic
 
   const consent = {
     accepted: true,
-    version: "hiv-psychosocial-consent-2026-12-v2",
+    version: "hiv-psychosocial-consent-2027-01-k2-integrated-v1",
     acceptedAt: "2026-12-11T00:00:00.000Z"
   };
   const draftAnswers = { k2_01: 4, k2_02: 1, k2_03: 3 };
