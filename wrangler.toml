@@ -48,6 +48,7 @@ PREVIEW_AI_ISOLATED_ENABLED = "false"
 AI_ENABLED = "true"
 CLINICAL_GATE_ENABLED = "true"
 # Hanya provider klinis Qwen/Workers AI yang diizinkan; provider eksternal tanpa kredensial tidak diregistrasikan.
+# Registry ini disinkronkan dengan secret yang benar-benar tersedia di Cloudflare produksi.
 ACTIVE_AI_PROVIDERS = "qwen"
 # Provider klinis yang diizinkan tetap memerlukan consent klien dan validasi backend.
 CLINICAL_AI_CLINICAL_SCOPE_APPROVED_PROVIDERS = "qwen"
