@@ -8,6 +8,7 @@ const workflow = await readFile(new URL("../psych-tools-workflow-htp-v3.js", imp
 const index = await readFile(new URL("../index.html", import.meta.url), "utf8");
 const serviceWorker = await readFile(new URL("../sw-v11.js", import.meta.url), "utf8");
 const engines = await readFile(new URL("../psychiatry-engines.js", import.meta.url), "utf8");
+const instruments = await readFile(new URL("../instruments.js", import.meta.url), "utf8");
 
 test("psychiatry hub exposes separate Kedai and Klinik sections with working navigation", () => {
   assert.match(html, /id="kedai-psikiatri"/);
@@ -48,7 +49,7 @@ test("six psychiatry engines are rendered with distinct scope and explicit imple
     assert.match(engines, new RegExp('id: "' + id + '"'));
   }
   assert.match(html, /data-psychiatry-engines/);
-  assert.match(html, /psychiatry-engines\.js\?v=20270102-six-engines-v2/);
+  assert.match(html, /psychiatry-engines\.js\?v=20270102-six-engines-v3/);
   assert.match(engines, /assessmentCatalog/);
   for (const id of ["DERS-16", "LEC-5", "PCL-5", "ACES", "PANAS-20", "WHO-5", "PHQ-9", "GAD-7", "DASS-21", "WHODAS-2-12"]) {
     assert.ok(engines.includes(`"id": "${id}"`), `assessment catalog includes ${id}`);
@@ -100,6 +101,18 @@ test("six psychiatry engines are rendered with distinct scope and explicit imple
   assert.match(engines, /AI tidak boleh menetapkan diagnosis atau kode final/);
 });
 
+test("psychiatry assessment catalog covers every instrument registry entry and labels exploratory items", () => {
+  const catalog = engines.slice(engines.indexOf("const assessmentCatalog"), engines.indexOf("const knowledgeSources"));
+  const registryIds = [...instruments.matchAll(/^\\s{2}"([^"]+)":\\s*\\{/gm)].map((match) => match[1]);
+  assert.equal(registryIds.length, 14);
+  for (const id of registryIds) {
+    assert.ok(catalog.includes('"id": "' + id + '"'), "psychiatry catalog includes registry instrument " + id);
+  }
+  assert.match(catalog, /bukan instrumen tervalidasi atau alat diagnosis/);
+  assert.match(catalog, /memerlukan persetujuan terpisah/);
+  assert.match(engines, /entry\.limitation/);
+});
+
 test("clinical knowledge directory includes WHO, Indonesian, literature, and medicine sources", () => {
   assert.match(engines, /knowledgeSources/);
   for (const id of ["WHO-ICD-API-V2", "KEMKES-PNPK-SKIZOFRENIA-2025", "WHO-MHGAP-IG-2", "KEMKES-PNPK-JIWA-2015", "WHO-MENTAL-HEALTH", "WHO-MHGAP-3-2023", "WHO-ICD-SUPPORTED-RELEASES", "DAILYMED", "PUBMED", "OPENFDA-DRUG-LABEL"]) {
@@ -112,7 +125,7 @@ test("clinical knowledge directory includes WHO, Indonesian, literature, and med
 
 test("psychiatry engine links are safe and the PWA cache includes the new module", () => {
   assert.match(engines, /noopener noreferrer/);
-  assert.match(serviceWorker, /psychiatry-engines\.js\?v=20270102-six-engines-v2/);
+  assert.match(serviceWorker, /psychiatry-engines\.js\?v=20270102-six-engines-v3/);
   assert.match(serviceWorker, /asesmen-klinis-shell-v93-psychiatry-hub-v1-/);
 });
 
