@@ -6,7 +6,7 @@
   const instrument = String(params.get("instrument") || "").trim();
   const code = String(params.get("code") || "").trim();
   const K1_CONSENT_VERSION="hiv-psychosocial-consent-2026-12-k1-v3";
-  const K2_CONSENT_VERSION="hiv-psychosocial-consent-2026-12-v2";
+  const K2_CONSENT_VERSION="hiv-psychosocial-consent-2027-01-k2-integrated-v1";
   const K3_CONSENT_VERSION="hiv-psychosocial-consent-2026-12-k3-v1";
   const definition = window.HivPsychosocial && window.HivPsychosocial.DEFINITIONS[instrument];
   let accessToken = "";
