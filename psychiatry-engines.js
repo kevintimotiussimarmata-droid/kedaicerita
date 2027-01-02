@@ -634,8 +634,8 @@
         const worksheet = document.createElement("section");
         worksheet.className = "diagnostic-review-worksheet";
         worksheet.dataset.diagnosticReviewWorksheet = "local-only";
-        const heading = document.createElement("h4");
-        heading.textContent = "Lembar peninjauan klinis terstruktur";
+        const worksheetHeading = document.createElement("h4");
+        worksheetHeading.textContent = "Lembar peninjauan klinis terstruktur";
         const warning = document.createElement("p");
         warning.className = "diagnostic-review-warning";
         warning.textContent = "Template bantu dokumentasi untuk profesional berwenang. Jangan masukkan nama, nomor identitas, atau informasi yang dapat mengenali pasien. Isi hanya di perangkat ini: tidak disimpan, tidak dikirim ke server, dan bukan alat diagnosis.";
@@ -670,7 +670,7 @@
         const footer = document.createElement("p");
         footer.className = "diagnostic-review-footer";
         footer.textContent = "Catatan pada lembar ini hilang saat halaman ditutup atau dimuat ulang. Pindahkan hanya catatan yang sudah disanitasi ke sistem rekam resmi sesuai kebijakan fasilitas.";
-        worksheet.append(heading, warning, fields, footer);
+        worksheet.append(worksheetHeading, warning, fields, footer);
         details.append(worksheet);
       }
       if (module.id === "knowledge") {
