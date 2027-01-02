@@ -22,7 +22,7 @@ test("nine structured reflection worksheets are present and privacy warning is v
 test("entry is wired to app and PWA shell",()=>{
   assert.ok(index.includes("counsel-intelligence-entry.js?v=20270102-counsel-v1"));
   assert.ok(entry.includes("counsel-intelligence.html"));
-  for(const asset of ["counsel-intelligence.html","counsel-intelligence.css?v=20270102-counsel-v2","counsel-intelligence.js?v=20270102-counsel-v2"])assert.ok(sw.includes(asset),asset);
+  for(const asset of ["counsel-intelligence.html","counsel-intelligence.css?v=20270102-counsel-v3","counsel-intelligence.js?v=20270102-counsel-v3"])assert.ok(sw.includes(asset),asset);
 });
 test("responsive and accessible layout",()=>{
   assert.ok(css.includes("@media(max-width:460px)"));
@@ -41,9 +41,27 @@ test("emotion regulation and mindfulness lab exposes five guided skills",()=>{
 });
 test("emotion exercises stay local and PWA cache is versioned",()=>{
   assert.equal(/fetch\s*\(/.test(js),false);
-  assert.ok(html.includes("counsel-intelligence.css?v=20270102-counsel-v2"));
-  assert.ok(html.includes("counsel-intelligence.js?v=20270102-counsel-v2"));
+  assert.ok(html.includes("counsel-intelligence.css?v=20270102-counsel-v3"));
+  assert.ok(html.includes("counsel-intelligence.js?v=20270102-counsel-v3"));
   assert.ok(sw.includes("asesmen-klinis-shell-v94-counsel-emotion-v1-"));
-  assert.ok(sw.includes("counsel-intelligence.css?v=20270102-counsel-v2"));
-  assert.ok(sw.includes("counsel-intelligence.js?v=20270102-counsel-v2"));
+  assert.ok(sw.includes("counsel-intelligence.css?v=20270102-counsel-v3"));
+  assert.ok(sw.includes("counsel-intelligence.js?v=20270102-counsel-v3"));
+});
+
+test("Personal Growth Explorer provides five non-client reflection areas",()=>{
+  assert.ok(html.includes("Personal Growth & Journaling Explorer"));
+  assert.ok(html.includes('id="ci-growth-area"'));
+  assert.ok(html.includes('id="ci-growth-reflection"'));
+  assert.ok(html.includes('id="ci-growth-action"'));
+  for(const area of ["values","strengths","habits","relationships","wellbeing"])assert.ok(js.includes(area+":["),area);
+  assert.ok(js.includes("window.CounselGrowthTools"));
+  assert.ok(js.includes("bukan asesmen, diagnosis, atau rekam klien"));
+});
+test("Personal Growth Explorer remains local and cached assets use v3 URLs",()=>{
+  assert.equal(/fetch\\s*\\(/.test(js),false);
+  assert.equal(/localStorage|sessionStorage|indexedDB/.test(js),false);
+  assert.ok(html.includes("counsel-intelligence.css?v=20270102-counsel-v3"));
+  assert.ok(html.includes("counsel-intelligence.js?v=20270102-counsel-v3"));
+  assert.ok(sw.includes("counsel-intelligence.css?v=20270102-counsel-v3"));
+  assert.ok(sw.includes("counsel-intelligence.js?v=20270102-counsel-v3"));
 });
