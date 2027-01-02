@@ -51,6 +51,19 @@ test("K2 research campaign creates one reusable QR URL and requires ethics confi
   assert.ok(body.code);
 });
 
+test("public K2 QR disclosure exposes the approved research purpose, responsible contact, and retention plan",async()=>{
+  const h=harness();
+  const created=await h.api.createCampaign(h.req("https://k2.test/api/k2-research/campaign",{name:"Studi Komunitas",researcherName:"Peneliti",contact:"peneliti@example.org",purpose:"Meneliti pengalaman dan kebutuhan dukungan responden dewasa.",retentionDays:730,ethicsApprovalConfirmed:true},true),h.env);
+  const {code}=await created.json();
+  const response=await h.api.getCampaign(new Request("https://k2.test/api/k2-research/campaign?code="+encodeURIComponent(code)),new URL("https://k2.test/api/k2-research/campaign?code="+encodeURIComponent(code)),h.env);
+  assert.equal(response.status,200);
+  const data=await response.json();
+  assert.equal(data.campaign.name,"Studi Komunitas");
+  assert.equal(data.campaign.researcherName,"Peneliti");
+  assert.equal(data.campaign.contact,"peneliti@example.org");
+  assert.equal(data.campaign.retentionDays,730);
+});
+
 test("one K2 research QR provisions distinct pseudonymous client and session IDs per consenting adult",async()=>{
   const h=harness();
   const campaign=await h.api.createCampaign(h.req("https://k2.test/api/k2-research/campaign",{name:"Studi",researcherName:"Peneliti",contact:"peneliti@example.org",purpose:"Meneliti pengalaman dan kebutuhan dukungan responden dewasa.",ethicsApprovalConfirmed:true},true),h.env);
@@ -62,6 +75,8 @@ test("one K2 research QR provisions distinct pseudonymous client and session IDs
   const a=await first.json(),b=await second.json();
   assert.notEqual(a.clientId,b.clientId);
   assert.notEqual(a.sessionId,b.sessionId);
+  assert.notEqual(a.consentAcceptedAt,payload.consentAcceptedAt,"server receipt timestamp must not trust the browser clock");
+  assert.ok(Number.isFinite(Date.parse(a.consentAcceptedAt)));
   assert.match(a.assessmentUrl,/researchConsent=1/);
   assert.equal(JSON.parse(h.storage.get("client:"+a.clientId)).research.consent.accepted,true);
   assert.equal(JSON.parse(h.storage.get("client:"+b.clientId)).research.consent.version,"k2-research-consent-2027-01-v1");
