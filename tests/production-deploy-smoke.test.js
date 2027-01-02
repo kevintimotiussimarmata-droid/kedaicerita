@@ -22,6 +22,17 @@ test("production smoke test waits for the new Worker API release on both custom 
 });
 
 
+test("production smoke verifies K1/K2 education, counselor contact and WhatsApp-ready asset routing", () => {
+  assert.match(workflow, /id="hiv-psychoeducation-root"/);
+  assert.match(workflow, /hiv-psychosocial-education\.js\?v=20270102-k2-education-v1/);
+  assert.match(workflow, /hiv-psychosocial-client\.js\?v=20270102-k2-education-v2/);
+  assert.match(workflow, /hiv-psychosocial-dashboard\.js\?v=20270102-k2-education-v2/);
+  assert.match(workflow, /counselor_contact_status/);
+  assert.match(workflow, /hiv-psychosocial\/contact/);
+  assert.doesNotMatch(workflow, /id="k3-psychoeducation"/);
+  assert.match(workflow, /node --check hiv-psychosocial-education\.js/);
+});
+
 test("production smoke verifies KedaiCerita split-screen login, clean workspace, and removal of the clear button", () => {
   assert.ok(workflow.includes("grid-template-columns:minmax(0,1fr) minmax(0,1fr)"));
   assert.ok(workflow.includes("clinical-workspace-clean.css?v=20261216-clean-shell-v1"));
