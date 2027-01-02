@@ -5,6 +5,14 @@ const fs = require("node:fs");
 const workflow = fs.readFileSync(".github/workflows/main.yml", "utf8");
 const deployWorkflow = fs.readFileSync(".github/workflows/deploy-cloudflare.yml", "utf8");
 
+
+test("psychiatry hub is verified as its own page instead of being required in the main app shell", () => {
+  assert.match(workflow, /page_assets=\('psych-tools-workflow-htp-v3\.js\?v=20270102-psychiatry-hub-v1'/);
+  assert.doesNotMatch(workflow.match(/page_assets=\([^\n]+\)/)?.[0] || "", /psychiatry-laboratory\.html|psychiatry-laboratory\.css/);
+  assert.match(workflow, /curl --fail --silent --show-error --location --retry 5 --retry-all-errors --retry-delay 2 "\$base\/psychiatry-laboratory\.html"/);
+  assert.match(workflow, /curl --fail --silent --show-error --location --retry 5 --retry-all-errors --retry-delay 2 "\$base\/psychiatry-laboratory\.css\?v=20270102-psychiatry-hub-v1"/);
+});
+
 test("production smoke test waits for the new Worker API release on both custom domains", () => {
   assert.match(workflow, /wait_for_api_release\(\)/);
   assert.match(workflow, /wait_for_page_content\(\)/);
