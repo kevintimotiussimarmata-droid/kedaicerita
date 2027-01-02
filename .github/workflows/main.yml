@@ -75,7 +75,7 @@ jobs:
           grep -Fq '[ai]' wrangler.toml
       - name: Assert synchronized application release version
         run: |
-          grep -q 'version:"1.48.0"' worker.js
+          grep -q 'version:"1.49.0"' worker.js
           ! grep -q 'id="app-version-label"' index.html
           grep -q 'kedaicerita-dashboard.css?v=20261227-responsive-layout-v5' index.html
           grep -q 'hasil-asesmen-responsive.css?v=20261219-fullwidth-flat-v5' index.html
@@ -87,7 +87,7 @@ jobs:
           grep -q '/kedaicerita-dashboard.css?v=20261227-responsive-layout-v5' sw-v11.js
           grep -q '/hasil-asesmen-responsive.css?v=20261219-fullwidth-flat-v5' sw-v11.js
           grep -q '/kedaicerita-dashboard.js?v=20261227-kc-dashboard-v2' sw-v11.js
-          grep -q 'kedaicerita v.1.48.0' app.js
+          grep -q 'kedaicerita v.1.49.0' app.js
           test -f cognitive-lab.html
           test -f cognitive-lab.css
           test -f cognitive-lab.js
@@ -105,13 +105,13 @@ jobs:
           grep -q 'visual-stimulus-lab.js?v=20270102-visual-stimulus-v1' sw-v11.js
           node --test tests/visual-stimulus-lab.test.js
           test -f hasil-asesmen-responsive.css
-          grep -q 'kedaicerita v.1.48.0' app-v20261210.js
+          grep -q 'kedaicerita v.1.49.0' app-v20261210.js
           grep -Fq 'const QUESTIONNAIRE_SESSION_POLICY' app.js
           grep -Fq 'const QUESTIONNAIRE_SESSION_POLICY' app-v20261210.js
-          grep -q 'asesmen-klinis-shell-v92-assessment-dashboard-v2-' sw-v11.js
+          grep -q 'asesmen-klinis-shell-v93-visual-stimulus-lab-v1-' sw-v11.js
           node --test tests/hasil-asesmen-responsive.test.mjs
-          grep -q "versionName '1.48.0'" android/app/build.gradle
-          grep -q "versionCode 29" android/app/build.gradle
+          grep -q "versionName '1.49.0'" android/app/build.gradle
+          grep -q "versionCode 30" android/app/build.gradle
           grep -q 'binding = "DRAWING_PHOTOS"' wrangler.toml
           grep -q '6. Sesi Menggambar' psych-tools-workflow.js
           test -f drawing-session-worker.js
@@ -1392,10 +1392,10 @@ jobs:
           grep -Fq 'client-journaling-v20261210.js?v=20261231-hasil-terpadu-v2' <<< "$html"
           sw_js="$(wait_for_page_content "$base/sw-v11.js" '/clinical-workspace-clean.css?v=20261216-clean-shell-v1' 'Service Worker shell')"
           grep -Fq '/integrated-assessment-report-v20261210.js?v=20261231-hasil-terpadu-v2' <<< "$sw_js"
-          grep -Fq "asesmen-klinis-shell-v92-assessment-dashboard-v2-" <<< "$sw_js"
+          grep -Fq "asesmen-klinis-shell-v93-visual-stimulus-lab-v1-" <<< "$sw_js"
           grep -Fq 'client-journaling-v20261210.js' <<< "$html"
           grep -Fq 'client-journaling-v20261210.js' <<< "$sw_js"
-          grep -Fq 'CACHE_PREFIX = "asesmen-klinis-shell-v92-assessment-dashboard-v2-"' <<< "$sw_js"
+          grep -Fq 'CACHE_PREFIX = "asesmen-klinis-shell-v93-visual-stimulus-lab-v1-"' <<< "$sw_js"
           for private_asset in clinical-assessment-schema.js clinical-assessment-scoring.js hiv-psychosocial-worker.js drawing-session-worker.js drawing-ai-parallel.js; do
             private_asset_status="$(curl --silent --show-error --location --output /dev/null --write-out '%{http_code}' "$base/$private_asset")"
             if [ "$private_asset_status" != "404" ]; then
