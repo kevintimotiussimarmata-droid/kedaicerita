@@ -121,7 +121,7 @@ test("Android release and Cloudflare version metadata remain synchronized", () =
   const gradle = read("android/app/build.gradle");
   assert.match(gradle, /versionCode 31/);
   assert.match(gradle, /versionName '1\.50\.0'/);
-  assert.equal((read("wrangler.toml").match(/ANDROID_VERSION_CODE = "30"/g) || []).length, 2);
+  assert.equal((read("wrangler.toml").match(/ANDROID_VERSION_CODE = "31"/g) || []).length, 2);
 });
 
 test("Android reminder schedules once daily at 21:00 Jakarta instead of hourly repeats", () => {
