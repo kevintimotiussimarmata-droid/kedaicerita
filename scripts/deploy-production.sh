@@ -96,7 +96,7 @@ expect_status() {
 }
 
 app_version="$(toml_value APP_VERSION)"
-account_id="${CLOUDFLARE_ACCOUNT_ID:-$(toml_value CLOUDFLARE_ACCOUNT_ID)}"
+account_id="${CLOUDFLARE_ACCOUNT_ID:-$(toml_value account_id)}"
 
 if [ "$dry_run" -eq 1 ]; then
   note "Building the Worker bundle (no credentials used)"

@@ -51,7 +51,7 @@ test("one HTP composite is loaded once and Gemini + Qwen draft from it with Grok
  }finally{globalThis.fetch=original;}
 });
 
-test("Qwen/Cloudflare AI and Gemini are approved by the owner in production only; preview stays closed",async()=>{
+test("only Qwen/Cloudflare AI is approved by the owner in production only; preview stays closed",async()=>{
  const wrangler=await readFile(new URL("../wrangler.toml",import.meta.url),"utf8");
  const count=(re)=>(wrangler.match(re)||[]).length;
  assert.equal(count(/AI_CLINICAL_QWEN_LICENSE_APPROVED = "true"/g),1);
@@ -64,8 +64,8 @@ test("Qwen/Cloudflare AI and Gemini are approved by the owner in production only
  assert.equal(count(/CLINICAL_AI_ALLOW_SENSITIVE_MEDIA = "false"/g),1);
  assert.equal(count(/AI_CLINICAL_CLOUDFLARE_MODEL_VALIDATED = "true"/g),1);
  assert.equal(count(/AI_CLINICAL_CLOUDFLARE_MODEL_VALIDATED = "false"/g),1);
- for(const other of ["GEMINI","GROK","XAI"]) assert.equal(count(new RegExp("AI_CLINICAL_"+other+'_APPROVED = "true"',"g")),1);
- assert.equal(count(/AI_CLINICAL_GROQ_APPROVED = "true"/g),0);
+ // Providers without production credentials are not registered at all.
+ for(const other of ["GEMINI","GROK","XAI","GROQ"]) assert.equal(count(new RegExp("AI_CLINICAL_"+other+'_APPROVED = "true"',"g")),0);
 });
 
 test("client consent discloses Qwen and Grok processing and no longer names Gemini",async()=>{

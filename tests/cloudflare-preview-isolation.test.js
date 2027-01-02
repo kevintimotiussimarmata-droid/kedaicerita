@@ -23,9 +23,11 @@ test("Cloudflare Worker Previews isolate Durable Objects and expose required API
 });
 
 test("all generative providers are disabled in public Worker Previews and no secrets are embedded", () => {
-  for (const provider of ["OPENAI", "ANTHROPIC", "GEMINI", "CLOUDFLARE"]) {
+  for (const provider of ["OPENAI", "CLOUDFLARE"]) {
     assert.match(preview, new RegExp("AI_ASSISTANT_" + provider + "_ENABLED\\s*=\\s*\"false\""));
   }
+  // Providers are off unless their flag is "true", so no preview flag may enable one.
+  assert.doesNotMatch(preview, /AI_ASSISTANT_[A-Z]+_ENABLED\s*=\s*"true"/);
   assert.match(preview, /AI_ENABLED\s*=\s*"true"/);
   assert.match(preview, /CLINICAL_GATE_ENABLED\s*=\s*"true"/);
   assert.match(preview, /IS_PREVIEW\s*=\s*"true"/);

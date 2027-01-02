@@ -61,14 +61,13 @@ test("general assistant rate limit fails closed when Durable Objects are unavail
   assert.match(worker, /maxAttempts: compareMode \? 30 : 200/);
 });
 
-test("production Copilot runs Cloudflare, Gemini and OpenRouter in failover order", () => {
-  assert.match(wrangler, /AI_ASSISTANT_OPENAI_ENABLED = "true"/);
-  assert.match(wrangler, /AI_ASSISTANT_GEMINI_ENABLED = "true"/);
-  assert.match(wrangler, /AI_ASSISTANT_CLOUDFLARE_ENABLED = "true"/);
-  assert.match(wrangler, /AI_ASSISTANT_ANTHROPIC_ENABLED = "true"/);
-  assert.match(wrangler, /AI_ASSISTANT_AUTO_ORDER = "deepseek,glm,gemini,relink,cloudflare,openrouter,openai,anthropic,groq,compat"/);
+test("production Copilot runs only credential-backed providers in failover order", () => {
+  for (const provider of ["DEEPSEEK", "GLM", "CLOUDFLARE", "OPENAI"]) {
+    assert.match(wrangler, new RegExp("AI_ASSISTANT_" + provider + '_ENABLED = "true"'));
+  }
+  assert.doesNotMatch(wrangler, /AI_ASSISTANT_(ANTHROPIC|GEMINI|GROQ|OPENROUTER|COMPAT|RELINK)_ENABLED/);
+  assert.match(wrangler, /AI_ASSISTANT_AUTO_ORDER = "deepseek,glm,cloudflare,openai"/);
   assert.match(wrangler, /AI_ASSISTANT_CLOUDFLARE_MODEL = "@cf\/openai\/gpt-oss-20b"/);
-  assert.match(wrangler, /AI_ASSISTANT_OPENROUTER_ENABLED = "true"/);
   assert.match(adapter, /openrouter: \{/);
   assert.doesNotMatch(wrangler, /DPA_APPROVED_PROVIDERS/);
 });
@@ -173,7 +172,6 @@ test("external web search backend is exposed as an opt-in toggle", () => {
   assert.match(ui, /id="gaa-web"[^>]*aria-pressed="false"/);
   assert.match(ui, /message\.sources/);
   assert.match(ui, /noopener noreferrer/);
-  assert.match(wrangler, /AI_ASSISTANT_OPENROUTER_WEB_SEARCH_MODEL = "openrouter\/auto"/);
 });
 
 test("external web search remains counselor-authenticated and independent of clinical AI", () => {
@@ -220,7 +218,6 @@ test("AI provider failures return safe quota, authentication, model, and network
 });
 
 test("Gemini Assistant uses a supported non-retired model", () => {
-  assert.match(wrangler, /AI_ASSISTANT_GEMINI_MODEL = "gemini-3\.5-flash-lite"/);
   assert.match(adapter, /AI_ASSISTANT_GEMINI_MODEL \|\| "gemini-3\.5-flash-lite"/);
   assert.doesNotMatch(wrangler, /AI_ASSISTANT_GEMINI_MODEL = "gemini-2\.5-flash"/);
 });

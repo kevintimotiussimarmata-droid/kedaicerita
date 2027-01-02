@@ -1,4 +1,6 @@
 name = "kedaicerita"
+# Top-level key: does not use one of the Free-plan variable slots.
+account_id = "1c4561d1aac72e57a74f1e8737cb5728"
 main = "worker.js"
 compatibility_date = "2026-12-01"
 workers_dev = true

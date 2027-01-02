@@ -66,7 +66,7 @@ test("deploy script rejects unknown flags", () => {
 test("deploy script resolves the account id from wrangler.toml", () => {
   const accountId = fs
     .readFileSync(path.join("wrangler.toml"), "utf8")
-    .match(/^CLOUDFLARE_ACCOUNT_ID = "([^"]+)"/m)?.[1];
+    .match(/^account_id = "([^"]+)"/m)?.[1];
   assert.ok(accountId, "wrangler.toml must carry the account id");
-  assert.match(script, /toml_value CLOUDFLARE_ACCOUNT_ID/);
+  assert.match(script, /toml_value account_id/);
 });
