@@ -280,7 +280,7 @@
         "AI tidak boleh menetapkan diagnosis atau kode final, meresepkan, atau mengubah keputusan klinis."
       ],
       link: { href: "index.html", label: "Buka dashboard dan asisten yang tersedia" },
-      status: "Governance dan provider gate yang ada dipertahankan; skill pengembangan bukan runtime klinis."
+      status: "Perancang prompt lokal dan tautan ke asisten dashboard tersedia; permintaan AI tetap melalui provider gate dan consent yang sudah ada."
     }
   ];
 
@@ -329,6 +329,78 @@
         link.rel = "noopener noreferrer";
       }
       details.append(summaryToggle, list, status, link);
+      if (module.id === "ai-assistant") {
+        const composer = document.createElement("section");
+        composer.className = "psychiatry-ai-prompt-composer";
+        composer.dataset.aiPromptComposer = "local-only";
+        const heading = document.createElement("h4");
+        heading.textContent = "Perancang pertanyaan klinis yang aman";
+        const warning = document.createElement("p");
+        warning.className = "psychiatry-ai-prompt-warning";
+        warning.textContent = "Jangan masukkan nama, nomor rekam medis, tanggal lahir, kontak, atau rincian yang dapat mengenali pasien. Jangan gunakan alat ini untuk mengirim data klinis rahasia ke layanan AI eksternal.";
+        const label = document.createElement("label");
+        label.className = "psychiatry-ai-prompt-label";
+        label.textContent = "Pertanyaan umum tanpa identitas atau data pasien";
+        const question = document.createElement("textarea");
+        question.rows = 4;
+        question.maxLength = 2000;
+        question.autocomplete = "off";
+        question.placeholder = "Contoh: Apa keterbatasan bukti untuk penggunaan instrumen skrining tertentu pada populasi dewasa?";
+        question.setAttribute("aria-label", "Pertanyaan umum tanpa data pasien");
+        const previewLabel = document.createElement("label");
+        previewLabel.className = "psychiatry-ai-prompt-label";
+        previewLabel.textContent = "Draf prompt untuk ditinjau sebelum digunakan";
+        const preview = document.createElement("textarea");
+        preview.rows = 9;
+        preview.readOnly = true;
+        preview.className = "psychiatry-ai-prompt-preview";
+        preview.setAttribute("aria-label", "Pratinjau prompt AI");
+        const buildPrompt = () => [
+          "Bantu jawab pertanyaan edukatif/rujukan klinis umum berikut tanpa menilai pasien tertentu:",
+          question.value.trim() || "[Tuliskan pertanyaan umum tanpa data pasien]",
+          "",
+          "Ketentuan jawaban:",
+          "- Jangan menetapkan diagnosis atau kode diagnosis untuk individu.",
+          "- Jangan memberi resep, dosis personal, atau instruksi memulai, menghentikan, maupun mengubah obat.",
+          "- Bedakan fakta, bukti terbatas, ketidakpastian, dan hal yang belum diketahui.",
+          "- Cantumkan sumber primer/resmi, penerbit, versi atau tanggal, serta tautan yang dapat diperiksa.",
+          "- Jelaskan keterbatasan yurisdiksi, populasi, bahasa, dan validasi bila relevan.",
+          "- Jika pertanyaan memerlukan keputusan klinis individual, jelaskan bahwa profesional berwenang harus menilainya."
+        ].join("\n");
+        const updatePreview = () => { preview.value = buildPrompt(); };
+        question.addEventListener("input", updatePreview);
+        const actions = document.createElement("div");
+        actions.className = "psychiatry-ai-prompt-actions";
+        const copy = document.createElement("button");
+        copy.type = "button";
+        copy.className = "psychiatry-ai-prompt-copy";
+        copy.textContent = "Salin draf prompt";
+        const status = document.createElement("p");
+        status.className = "psychiatry-ai-prompt-status";
+        status.setAttribute("role", "status");
+        status.setAttribute("aria-live", "polite");
+        copy.addEventListener("click", async () => {
+          try {
+            if (!navigator.clipboard || !navigator.clipboard.writeText) throw new Error("clipboard unavailable");
+            await navigator.clipboard.writeText(preview.value);
+            status.textContent = "Draf prompt disalin. Tinjau lagi sebelum digunakan.";
+          } catch (_) {
+            preview.focus();
+            preview.select();
+            status.textContent = "Penyalinan otomatis tidak tersedia. Draf dipilih; salin secara manual.";
+          }
+        });
+        const link = document.createElement("a");
+        link.className = "psychiatry-ai-prompt-link";
+        link.href = "index.html";
+        link.textContent = "Buka dashboard dengan asisten yang sudah tersedia";
+        actions.append(copy, link);
+        updatePreview();
+        label.append(question);
+        previewLabel.append(preview);
+        composer.append(heading, warning, label, previewLabel, actions, status);
+        details.append(composer);
+      }
       if (module.id === "patient-management") {
         const workflow = document.createElement("section");
         workflow.className = "patient-management-workflow";

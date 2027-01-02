@@ -85,3 +85,16 @@ footer p{margin:5px 0}
 .patient-management-links{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:8px;margin-top:12px}
 .patient-management-links a{padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#fbfcff;color:var(--violet);font-size:.82rem;font-weight:750;text-decoration:underline;text-underline-offset:3px}
 .patient-management-notice{margin-top:10px;padding:10px 12px;border-left:3px solid #b7791f;border-radius:7px;background:#fff8e8;color:#624513;font-size:.8rem}
+
+.psychiatry-ai-prompt-composer{margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
+.psychiatry-ai-prompt-composer h4{margin:0 0 8px;color:#30245f;font-size:.95rem}
+.psychiatry-ai-prompt-warning{padding:10px 12px;border-left:3px solid #b7791f;border-radius:7px;background:#fff8e8;color:#624513;font-size:.8rem}
+.psychiatry-ai-prompt-label{display:grid;gap:6px;margin:12px 0;color:var(--ink);font-size:.82rem;font-weight:700}
+.psychiatry-ai-prompt-label textarea{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);font:inherit;resize:vertical}
+.psychiatry-ai-prompt-label textarea:focus-visible{outline:3px solid rgba(91,63,160,.22);outline-offset:2px;border-color:#5b3fa0}
+.psychiatry-ai-prompt-preview{background:#f7f5fc!important}
+.psychiatry-ai-prompt-actions{display:flex;flex-wrap:wrap;gap:9px;align-items:center}
+.psychiatry-ai-prompt-copy{padding:10px 14px;border:0;border-radius:10px;background:#5b3fa0;color:white;font:inherit;font-size:.82rem;font-weight:750;cursor:pointer}
+.psychiatry-ai-prompt-link{color:var(--violet);font-size:.82rem;font-weight:750;text-decoration:underline;text-underline-offset:3px}
+.psychiatry-ai-prompt-status{min-height:1.2em;color:var(--muted);font-size:.78rem}
+@media(max-width:480px){.psychiatry-ai-prompt-actions{align-items:stretch;flex-direction:column}.psychiatry-ai-prompt-copy{width:100%}}

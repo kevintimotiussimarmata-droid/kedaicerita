@@ -63,6 +63,14 @@ test("six psychiatry engines are rendered with distinct scope and explicit imple
   for (const id of ["WHO-ICD-API-V2", "WHO-ICD-SUPPORTED-CLASSIFICATIONS", "KEMKES-PNPK-SKIZOFRENIA-2025", "WHO-MHGAP-IG-2", "WHO-MHGAP-IG-3", "OPENFDA-DRUG-LABEL", "KEMKES-PNPK-JIWA-2015", "DAILYMED", "PUBMED"]) {
     assert.ok(engines.includes(id), `knowledge base includes ${id}`);
   }
+  assert.match(engines, /aiPromptComposer/);
+  assert.match(engines, /Perancang pertanyaan klinis yang aman/);
+  assert.match(engines, /Draf prompt untuk ditinjau sebelum digunakan/);
+  assert.match(engines, /navigator\.clipboard\.writeText/);
+  assert.match(engines, /Jangan menetapkan diagnosis atau kode diagnosis untuk individu/);
+  assert.match(engines, /Jangan memberi resep, dosis personal/);
+  assert.match(engines, /provider gate dan consent yang sudah ada/);
+  assert.match(engines, /Jangan gunakan alat ini untuk mengirim data klinis rahasia/);
   assert.match(engines, /patientManagementWorkflow/);
   assert.match(engines, /Alur kerja rekam dan tindak lanjut/);
   assert.match(engines, /index.html#dashboard-summary-view/);
