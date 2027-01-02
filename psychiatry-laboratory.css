@@ -98,3 +98,19 @@ footer p{margin:5px 0}
 .psychiatry-ai-prompt-link{color:var(--violet);font-size:.82rem;font-weight:750;text-decoration:underline;text-underline-offset:3px}
 .psychiatry-ai-prompt-status{min-height:1.2em;color:var(--muted);font-size:.78rem}
 @media(max-width:480px){.psychiatry-ai-prompt-actions{align-items:stretch;flex-direction:column}.psychiatry-ai-prompt-copy{width:100%}}
+
+.who-icd-search{margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
+.who-icd-search h4{margin:0 0 8px;color:#30245f;font-size:.95rem}
+.who-icd-search>p{color:var(--muted);font-size:.82rem}
+.who-icd-search-form{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:9px;align-items:end;margin-top:12px}
+.who-icd-search-form label{display:grid;gap:6px;color:var(--ink);font-size:.82rem;font-weight:700}
+.who-icd-search-form input{width:100%;min-height:42px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);font:inherit}
+.who-icd-search-form button{min-height:42px;padding:10px 14px;border:0;border-radius:10px;background:#5b3fa0;color:#fff;font:inherit;font-size:.82rem;font-weight:750;cursor:pointer}
+.who-icd-search-form button:disabled{opacity:.6;cursor:wait}
+.who-icd-search-status{min-height:1.2em;margin-top:10px;color:var(--muted);font-size:.8rem}
+.who-icd-search-results{display:grid;gap:8px;margin-top:10px}
+.who-icd-result{padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:#fbfcff}
+.who-icd-result h5{margin:0 0 4px;color:#30245f;font-size:.86rem}
+.who-icd-result p,.who-icd-result small{display:block;margin:3px 0;color:var(--muted);font-size:.78rem}
+.who-icd-search-disclaimer{padding:9px 11px;border-left:3px solid #b7791f;border-radius:7px;background:#fff8e8;color:#624513;font-size:.78rem}
+@media(max-width:520px){.who-icd-search-form{grid-template-columns:1fr}.who-icd-search-form button{width:100%}}
