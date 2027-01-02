@@ -281,7 +281,19 @@
   async function init() {
     if(researchCode){
       if(instrument!=="K2"||!definition||!/^[A-Za-z0-9_-]{40,80}$/.test(researchCode)){showError("QR penelitian K2 tidak valid atau tidak lengkap.");return;}
-      setInstrumentHeading();showPanel("consent-panel");return;
+      setInstrumentHeading();
+      try{
+        const disclosure=await api("/api/k2-research/campaign?code="+encodeURIComponent(researchCode),{headers:{Accept:"application/json"}});
+        const c=disclosure.campaign||{};
+        const details=$("research-study-details");
+        if(details){
+          details.textContent="Penelitian: "+String(c.name||"KedaiCerita K2")+". Tujuan: "+String(c.purpose||"").trim()+" Penanggung jawab: "+String(c.researcherName||"").trim()+". Kontak: "+String(c.contact||"").trim()+". Data penelitian disimpan maksimal "+String(c.retentionDays||365)+" hari sesuai kebijakan penelitian.";
+          details.hidden=false;
+        }
+        $("consent-description").textContent+=" Proyek ini dikelola oleh "+String(c.researcherName||"penanggung jawab penelitian")+". Untuk pertanyaan atau permintaan terkait data, hubungi "+String(c.contact||"penanggung jawab penelitian")+".";
+        showPanel("consent-panel");
+      }catch(error){showError(error.message||"Informasi persetujuan penelitian tidak dapat dimuat.");}
+      return;
     }
     if(!definition||!clientId||!/^[A-Za-z0-9_-]{1,100}$/.test(clientId)||!/^[A-Za-z0-9_-]{40,80}$/.test(code)){
       showError("Parameter tautan tidak lengkap atau tidak valid. Hubungi konselor untuk meminta tautan baru.");return;
