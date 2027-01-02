@@ -43,7 +43,7 @@ test("emotion exercises stay local and PWA cache is versioned",()=>{
   assert.equal(js.includes("fetch("),false);
   assert.ok(html.includes("counsel-intelligence.css?v=20270102-counsel-v5"));
   assert.ok(html.includes("counsel-intelligence.js?v=20270102-counsel-v5"));
-  assert.ok(sw.includes("asesmen-klinis-shell-v96-counsel-formulation-v1-"));
+  assert.ok(sw.includes("asesmen-klinis-shell-v97-k2-research-v1-"));
   assert.ok(sw.includes("counsel-intelligence.css?v=20270102-counsel-v5"));
   assert.ok(sw.includes("counsel-intelligence.js?v=20270102-counsel-v5"));
 });
@@ -99,5 +99,5 @@ test("Case Formulation Planner remains ephemeral, local-only, and uses versioned
   assert.ok(html.includes("counsel-intelligence.js?v=20270102-counsel-v5"));
   assert.ok(sw.includes("counsel-intelligence.css?v=20270102-counsel-v5"));
   assert.ok(sw.includes("counsel-intelligence.js?v=20270102-counsel-v5"));
-  assert.ok(sw.includes("asesmen-klinis-shell-v96-counsel-formulation-v1-"));
+  assert.ok(sw.includes("asesmen-klinis-shell-v97-k2-research-v1-"));
 });
