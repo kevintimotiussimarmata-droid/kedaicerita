@@ -35,9 +35,9 @@ test("psychiatry page and stylesheet are checked as standalone routes, not requi
   assert.ok(assetsLine, "production smoke must define the main-shell asset list");
   assert.doesNotMatch(assetsLine, /psychiatry-laboratory\\.html|psychiatry-laboratory\\.css/,
     "standalone psychiatry route assets must not be required as literal references in index.html");
-  assert.match(workflow, /curl --fail --silent --show-error --location --retry 5 --retry-all-errors --retry-delay 2 "\\$base\\/psychiatry-laboratory\\.html"/,
+  assert.ok(workflow.includes('curl --fail --silent --show-error --location --retry 5 --retry-all-errors --retry-delay 2 "$base/psychiatry-laboratory.html"'),
     "production smoke must fetch the psychiatry page directly");
-  assert.match(workflow, /curl --fail --silent --show-error --location --retry 5 --retry-all-errors --retry-delay 2 "\\$base\\/psychiatry-laboratory\\.css\\?v=20270102-psychiatry-hub-v1"/,
+  assert.ok(workflow.includes('curl --fail --silent --show-error --location --retry 5 --retry-all-errors --retry-delay 2 "$base/psychiatry-laboratory.css?v=20270102-psychiatry-hub-v1"'),
     "production smoke must fetch the psychiatry stylesheet directly");
 });
 
