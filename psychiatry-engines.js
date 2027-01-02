@@ -197,6 +197,15 @@
     }
   ];
 
+  // Keep the searchable directory deterministic: duplicate source IDs should
+  // appear only once, with the first curated entry retained.
+  const knowledgeSourceIds = new Set();
+  const searchableKnowledgeSources = knowledgeSources.filter((source) => {
+    if (knowledgeSourceIds.has(source.id)) return false;
+    knowledgeSourceIds.add(source.id);
+    return true;
+  });
+
   const modules = [
     {
       id: "assessment",
@@ -600,7 +609,7 @@
         results.setAttribute("aria-live", "polite");
         const renderSources = (query) => {
           const normalized = String(query || "").trim().toLocaleLowerCase("id-ID");
-          const matches = knowledgeSources.filter((source) =>
+          const matches = searchableKnowledgeSources.filter((source) =>
             [source.id, source.title, source.category, source.publisher, source.jurisdiction, source.version, source.note]
               .some((value) => value.toLocaleLowerCase("id-ID").includes(normalized))
           );
