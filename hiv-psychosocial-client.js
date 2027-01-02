@@ -202,7 +202,7 @@
   }
   async function begin() {
     if(!$("accept-consent").checked){setStatus("consent-status","Persetujuan perlu dicentang sebelum melanjutkan.","error");return;}
-    consent={accepted:true,version:instrument==="K1"?K1_CONSENT_VERSION:K2_CONSENT_VERSION,acceptedAt:new Date().toISOString()};
+    consent={accepted:true,version:instrument==="K1"?K1_CONSENT_VERSION:instrument==="K3"?K3_CONSENT_VERSION:K2_CONSENT_VERSION,acceptedAt:new Date().toISOString()};
     showPanel("quiz-panel");renderCurrentQuestion();
   }
   async function next() {
