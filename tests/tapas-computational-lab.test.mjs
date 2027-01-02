@@ -58,3 +58,17 @@ test("page styles preserve mobile and reduced-motion support",()=>{
   assert.match(css,/@media\(prefers-reduced-motion:reduce\)/);
   assert.match(css,/:focus-visible/);
 });
+
+test("synthetic scenarios are deterministic, binary, and visibly distinct",()=>{
+  for(const key of ["stable","reversal","volatile"]){
+    assert.ok(Object.isFrozen(lab.PROFILES[key]));
+    assert.ok(lab.PROFILES[key].length>=20);
+    assert.ok(lab.PROFILES[key].every(value=>value===0||value===1));
+  }
+  assert.notDeepEqual(lab.PROFILES.stable,lab.PROFILES.reversal);
+  assert.notDeepEqual(lab.PROFILES.reversal,lab.PROFILES.volatile);
+});
+test("no browser persistence or remote transport is introduced",()=>{
+  const source=lab.mount.toString();
+  assert.doesNotMatch(source,/localStorage|sessionStorage|indexedDB|fetch\s*\(|XMLHttpRequest|navigator\.sendBeacon/);
+});
