@@ -31,7 +31,7 @@ test("counselor questionnaire cards explain the HTTP 410 pause and omit issue co
 test("served application and installed PWA request the refreshed paused-state assets", () => {
   assert.ok(html.includes("app-v20261210.js?v=20261231-perbaikan-audit-v4"));
   assert.ok(html.includes("psych-tools-workflow-htp-v3.js?v=20270102-cognitive-lab-entry-v2"));
-  assert.ok(serviceWorker.includes("asesmen-klinis-shell-v92-assessment-dashboard-v2-"));
+  assert.ok(serviceWorker.includes("asesmen-klinis-shell-v93-psychiatry-hub-v1-"));
   assert.ok(serviceWorker.includes("/app-v20261210.js?v=20261231-perbaikan-audit-v4"));
   assert.ok(serviceWorker.includes("/psych-tools-workflow-htp-v3.js?v=20270102-cognitive-lab-entry-v2"));
 });
