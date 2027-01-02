@@ -7,7 +7,7 @@ export function createHivPsychosocialApi(deps) {
 
   const K1_SAFETY_PROTOCOL_VERSION = "k1-human-follow-up-2026-12-v1";
   const K1_CONSENT_VERSION = "hiv-psychosocial-consent-2026-12-k1-v3";
-  const K2_CONSENT_VERSION = "hiv-psychosocial-consent-2026-12-v2";
+  const K2_CONSENT_VERSION = "hiv-psychosocial-consent-2027-01-k2-integrated-v1";
   const K3_CONSENT_VERSION = "hiv-psychosocial-consent-2026-12-k3-v1";
 
   const K1_SINGLE = {
