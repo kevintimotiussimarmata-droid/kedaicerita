@@ -13,7 +13,12 @@ test("psychiatry hub is verified as its own page instead of being required in th
   assert.match(workflow, /curl --fail --silent --show-error --location --retry 5 --retry-all-errors --retry-delay 2 "\$base\/psychiatry-laboratory\.css\?v=20270102-psychiatry-hub-v2"/);
 });
 
-test("production smoke verifies the versioned psychiatry knowledge directory", () => {
+test("production smoke verifies the complete instrument registry is represented in the psychiatry catalog", () => {
+  assert.match(workflow, /psychiatry-engines\.js\?v=20270102-six-engines-v3/);
+  assert.match(workflow, /POLA-ASUH/);
+  assert.match(workflow, /KONDISI-TERKINI-25/);
+});
+\ntest("production smoke verifies the versioned psychiatry knowledge directory", () => {
   assert.match(workflow, /psychiatry-engines\.js\?v=20270102-six-engines-v2/);
   assert.match(workflow, /WHO-MHGAP-3-2023/);
   assert.match(workflow, /knowledgeSources/);
