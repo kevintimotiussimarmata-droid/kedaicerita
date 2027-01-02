@@ -1,6 +1,69 @@
 (() => {
   "use strict";
 
+  const assessmentCatalog = [
+    {
+        "id": "DERS-16",
+        "title": "Kesulitan Regulasi Emosi (DERS-16)",
+        "category": "Regulasi emosi",
+        "purpose": "Eksplorasi kesulitan mengenali dan mengelola emosi."
+    },
+    {
+        "id": "LEC-5",
+        "title": "Daftar Peristiwa Hidup Menekan (LEC-5)",
+        "category": "Paparan peristiwa",
+        "purpose": "Pemetaan paparan terhadap peristiwa hidup yang berpotensi traumatis."
+    },
+    {
+        "id": "PCL-5",
+        "title": "Respons terhadap Pengalaman Menekan / Traumatis (PCL-5)",
+        "category": "Gejala terkait trauma",
+        "purpose": "Skrining gejala terkait trauma; bukan penetapan PTSD."
+    },
+    {
+        "id": "ACES",
+        "title": "Pengalaman Masa Kecil & Lingkungan Keluarga (ACES)",
+        "category": "Riwayat perkembangan",
+        "purpose": "Eksplorasi pengalaman masa kecil dan lingkungan keluarga."
+    },
+    {
+        "id": "PANAS-20",
+        "title": "Positive and Negative Affect Schedule (PANAS) — 20 Item",
+        "category": "Afek",
+        "purpose": "Gambaran afek positif dan negatif yang dilaporkan."
+    },
+    {
+        "id": "WHO-5",
+        "title": "Indeks Kesejahteraan Psikologis (WHO-5)",
+        "category": "Kesejahteraan",
+        "purpose": "Skrining ringkas kesejahteraan subjektif."
+    },
+    {
+        "id": "PHQ-9",
+        "title": "Skrining Keparahan Depresi (PHQ-9)",
+        "category": "Gejala depresi",
+        "purpose": "Skrining gejala depresi; hasil bukan diagnosis."
+    },
+    {
+        "id": "GAD-7",
+        "title": "Skrining Kecemasan Umum (GAD-7)",
+        "category": "Gejala kecemasan",
+        "purpose": "Skrining gejala kecemasan; hasil bukan diagnosis."
+    },
+    {
+        "id": "DASS-21",
+        "title": "Kondisi Emosional Satu Minggu Terakhir (DASS-21)",
+        "category": "Gejala emosional",
+        "purpose": "Pengukuran laporan diri untuk depresi, kecemasan, dan stres."
+    },
+    {
+        "id": "WHODAS-2-12",
+        "title": "Penilaian Disabilitas & Fungsi Sehari-Hari (WHODAS 2.0 — 12 Butir)",
+        "category": "Fungsi sehari-hari",
+        "purpose": "Gambaran fungsi dan keterbatasan aktivitas yang dilaporkan."
+    }
+];
+
   const modules = [
     {
       id: "assessment",
@@ -13,7 +76,7 @@
         "Pencatatan hasil skrining secara deskriptif; skor tidak otomatis menjadi diagnosis.",
         "Peringatan untuk instrumen yang belum tervalidasi pada populasi atau bahasa terkait."
       ],
-      link: { href: "assessment.html", label: "Buka area asesmen yang tersedia" },
+      link: { href: "index.html", label: "Buka dashboard asesmen profesional" },
       status: "Terhubung ke area asesmen yang sudah ada; katalog psikiatri tervalidasi masih perlu kurasi."
     },
     {
@@ -133,6 +196,59 @@
         link.rel = "noopener noreferrer";
       }
       details.append(summaryToggle, list, status, link);
+      if (module.id === "assessment") {
+        const catalog = document.createElement("section");
+        catalog.className = "assessment-catalog";
+        catalog.dataset.psychiatryAssessmentCatalog = "true";
+        const heading = document.createElement("h4");
+        heading.textContent = "Katalog instrumen yang terdaftar";
+        const note = document.createElement("p");
+        note.textContent = "Katalog metadata untuk penelusuran. Ketersediaan instrumen tidak membuktikan validasi Bahasa Indonesia atau kesesuaian klinis. Skor tidak menetapkan diagnosis.";
+        const label = document.createElement("label");
+        label.className = "assessment-catalog-search-label";
+        label.textContent = "Cari nama, ID, atau area asesmen";
+        const search = document.createElement("input");
+        search.type = "search";
+        search.className = "assessment-catalog-search";
+        search.placeholder = "Contoh: PHQ-9 atau kecemasan";
+        search.setAttribute("aria-label", "Cari instrumen asesmen psikiatri");
+        const results = document.createElement("div");
+        results.className = "assessment-catalog-results";
+        results.setAttribute("aria-live", "polite");
+        const renderCatalog = (query) => {
+          const normalized = String(query || "").trim().toLocaleLowerCase("id-ID");
+          const matches = assessmentCatalog.filter((entry) =>
+            [entry.id, entry.title, entry.category, entry.purpose].some((value) => value.toLocaleLowerCase("id-ID").includes(normalized))
+          );
+          results.replaceChildren();
+          if (!matches.length) {
+            const empty = document.createElement("p");
+            empty.className = "assessment-catalog-empty";
+            empty.textContent = "Tidak ada instrumen yang cocok dengan pencarian.";
+            results.append(empty);
+            return;
+          }
+          matches.forEach((entry) => {
+            const item = document.createElement("article");
+            item.className = "assessment-catalog-item";
+            const name = document.createElement("h5");
+            name.textContent = entry.title;
+            const meta = document.createElement("p");
+            meta.textContent = entry.id + " · " + entry.category;
+            const purpose = document.createElement("p");
+            purpose.textContent = entry.purpose;
+            const limitation = document.createElement("small");
+            limitation.textContent = "Metadata katalog; status validasi, lisensi, bahasa, populasi, dan kelayakan penggunaan harus diperiksa sebelum interpretasi klinis.";
+            item.append(name, meta, purpose, limitation);
+            results.append(item);
+          });
+        };
+        search.addEventListener("input", () => renderCatalog(search.value));
+        renderCatalog("");
+        label.append(search);
+        catalog.append(heading, note, label, results);
+        details.append(catalog);
+      }
       card.append(header, title, summary, details);
       grid.append(card);
     });
