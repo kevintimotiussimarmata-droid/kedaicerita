@@ -80,7 +80,8 @@ test("clinical knowledge directory includes WHO, Indonesian, literature, and med
   assert.match(engines, /full-text semantic search dan sinkronisasi otomatis belum aktif/);
   assert.match(engines, /noopener noreferrer/);
 });
-\ntest("psychiatry engine links are safe and the PWA cache includes the new module", () => {
+
+test("psychiatry engine links are safe and the PWA cache includes the new module", () => {
   assert.match(engines, /noopener noreferrer/);
   assert.match(serviceWorker, /psychiatry-engines\.js\?v=20270102-six-engines-v2/);
   assert.match(serviceWorker, /asesmen-klinis-shell-v94-psychiatry-knowledge-base-v2-/);
