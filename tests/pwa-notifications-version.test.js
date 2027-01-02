@@ -98,6 +98,7 @@ test("counselor profile stays at the top-left without an intrusive install contr
  assert.ok(worker.includes('version:"1.50.0"'));
  assert.match(androidBuild,/versionCode 31/);
  assert.match(androidBuild,/versionName '1.50.0'/);
+ assert.ok(wrangler.includes('ANDROID_VERSION_CODE = "31"'));
 });
 
 test("push is delivered once: foreground uses app refresh, background uses a non-renotifying OS alert",()=>{
