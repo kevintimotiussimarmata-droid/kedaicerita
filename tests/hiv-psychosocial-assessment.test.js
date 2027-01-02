@@ -515,3 +515,25 @@ test("K1/K2/K3 draft and final saves are serialized and navigation awaits server
   assert.match(client,/await saveDraft\(false,nextStep\);step=nextStep;renderCurrentQuestion\(\)/);
   assert.match(client,/pendingSaves===0/);
 });
+
+
+test("K2 is the sole newly issued integrated instrument while legacy K3 remains readable", () => {
+  assert.equal(core.QUESTIONS.K2.length, 42);
+  assert.equal(core.QUESTIONS.K3.length, 18);
+  const dashboard = fs.readFileSync("hiv-psychosocial-dashboard.js", "utf8");
+  assert.match(dashboard, /Buat tautan K2/);
+  assert.match(dashboard, /K3 lama tidak lagi diterbitkan/);
+  assert.doesNotMatch(dashboard, /Buat tautan K3/);
+});
+
+test("client education distinguishes K1 from integrated K2 and launches WhatsApp using the profile contact", () => {
+  const education = fs.readFileSync("hiv-psychosocial-education.js", "utf8");
+  const client = fs.readFileSync("hiv-psychosocial-client.js", "utf8");
+  assert.match(education, /Edukasi dan dukungan • K1/);
+  assert.match(education, /Edukasi kesehatan seksual • K2/);
+  assert.match(education, /U=U/);
+  assert.match(education, /Doxy-PEP/);
+  assert.match(education, /https:\/\/wa\.me\//);
+  assert.match(education, /\/api\/hiv-psychosocial\/contact/);
+  assert.match(client, /HivPsychoeducation\.show\(instrument\)/);
+});
