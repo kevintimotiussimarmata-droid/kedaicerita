@@ -31,6 +31,10 @@ test("production smoke verifies K1/K2 education, counselor contact and WhatsApp-
   assert.match(workflow, /hiv-psychosocial\/contact/);
   assert.doesNotMatch(workflow, /id="k3-psychoeducation"/);
   assert.match(workflow, /node --check hiv-psychosocial-education\.js/);
+  assert.match(workflow, /hiv-psychosocial-client\.js\?v=20270102-k2-education-v2/);
+  assert.match(workflow, /hiv-psychosocial-dashboard\.js\?v=20270102-k2-education-v2/);
+  assert.match(workflow, /hiv-psychosocial-core\.js\?v=20270102-k2-education-v2/);
+  assert.match(workflow, /hiv-psychosocial-education\.js\?v=20270102-k2-education-v1/);
 });
 
 test("production smoke verifies KedaiCerita split-screen login, clean workspace, and removal of the clear button", () => {
