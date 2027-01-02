@@ -135,6 +135,11 @@
     researchPanel.append(el("p","text-xs font-extrabold text-violet-950","PENELITIAN K2 • QR MULTI-RESPONDEN"));
     researchPanel.append(el("p","text-[11px] leading-relaxed text-slate-700","Buat satu QR untuk dibagikan kepada banyak calon responden. Setiap responden mengisi persetujuan terlebih dahulu, lalu sistem membuat Client ID dan Session ID K2 yang berbeda. Hanya kumpulkan data demografi yang disetujui dalam protokol penelitian."));
     const projectName=el("input","w-full rounded-xl border border-violet-200 bg-white px-3 py-2.5 text-xs");projectName.type="text";projectName.maxLength=120;projectName.placeholder="Nama proyek penelitian";projectName.setAttribute("aria-label","Nama proyek penelitian K2");
+    const researcherName=el("input","w-full rounded-xl border border-violet-200 bg-white px-3 py-2.5 text-xs");researcherName.type="text";researcherName.maxLength=120;researcherName.placeholder="Nama penanggung jawab penelitian";
+    const researchContact=el("input","w-full rounded-xl border border-violet-200 bg-white px-3 py-2.5 text-xs");researchContact.type="text";researchContact.maxLength=180;researchContact.placeholder="Kontak penanggung jawab (email/WhatsApp)";
+    const researchPurpose=el("textarea","w-full rounded-xl border border-violet-200 bg-white px-3 py-2.5 text-xs");researchPurpose.rows=3;researchPurpose.maxLength=1000;researchPurpose.placeholder="Tujuan penelitian dan bagaimana data K2 akan digunakan (minimal 20 karakter)";
+    const retentionLabel=el("label","block text-[11px] font-semibold text-slate-700","Masa penyimpanan data (hari)");
+    const retention=el("input","mt-1 w-full rounded-xl border border-violet-200 bg-white px-3 py-2.5 text-xs");retention.type="number";retention.min="30";retention.max="3650";retention.value="365";retentionLabel.append(retention);
     const ethicsLabel=el("label","flex items-start gap-2 text-[11px] leading-relaxed text-slate-700");
     const ethicsCheck=document.createElement("input");ethicsCheck.type="checkbox";ethicsCheck.className="mt-0.5";
     ethicsLabel.append(ethicsCheck,el("span","","Saya telah meninjau protokol penelitian, lembar informasi, persetujuan partisipan, dan persyaratan etik yang berlaku sebelum membagikan QR ini."));
@@ -142,14 +147,14 @@
     const createResearch=el("button",primaryButton,"Buat QR Penelitian K2");createResearch.type="button";
     const researchStatus=el("p","text-[11px] text-slate-600","QR penelitian berlaku 30 hari secara default.");
     researchStatus.setAttribute("role","status");researchStatus.setAttribute("aria-live","polite");
-    campaignActions.append(createResearch);researchPanel.append(projectName,ethicsLabel,campaignActions,researchStatus);shell.append(researchPanel);
+    campaignActions.append(createResearch);researchPanel.append(projectName,researcherName,researchContact,researchPurpose,retentionLabel,ethicsLabel,campaignActions,researchStatus);shell.append(researchPanel);
     createResearch.addEventListener("click",async()=>{
       const name=projectName.value.trim();
       if(!name){researchStatus.textContent="Isi nama proyek penelitian terlebih dahulu.";researchStatus.className="text-[11px] text-rose-700";projectName.focus();return;}
       if(!ethicsCheck.checked){researchStatus.textContent="Konfirmasi peninjauan protokol etik dan lembar persetujuan sebelum membuat QR.";researchStatus.className="text-[11px] text-rose-700";return;}
       createResearch.disabled=true;createResearch.textContent="Membuat QR…";researchStatus.textContent="Menyiapkan QR penelitian K2…";
       try{
-        const data=await api("/api/k2-research/campaign",{method:"POST",headers:authHeaders(true),body:JSON.stringify({name,ttlDays:30,ethicsApprovalConfirmed:true})});
+        const data=await api("/api/k2-research/campaign",{method:"POST",headers:authHeaders(true),body:JSON.stringify({name,researcherName:researcherName.value.trim(),contact:researchContact.value.trim(),purpose:researchPurpose.value.trim(),retentionDays:Number(retention.value)||365,ttlDays:30,ethicsApprovalConfirmed:true})});
         if(!data.url||!data.code)throw new Error("Respons QR penelitian tidak lengkap.");
         await copyText(data.url).catch(()=>{});
         researchStatus.textContent="QR penelitian berhasil dibuat. Setiap responden akan memperoleh ID Klien yang berbeda.";
