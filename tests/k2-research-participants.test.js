@@ -4,13 +4,13 @@ const fs=require("node:fs");
 const vm=require("node:vm");
 
 function harness(){
-  const source=fs.readFileSync("k2-research-worker.js","utf8").replace(/^export\\s+/gm,"");
+  const source=fs.readFileSync("k2-research-worker.js","utf8").replace(/^export\s+/gm,"");
   let token=0,byte=0,hashNo=0;
   const context={
     URL,URLSearchParams,Response,Date,Math,Number,String,Array,Object,JSON,Set,
     crypto:{getRandomValues(array){for(let i=0;i<array.length;i++)array[i]=(byte++%250)+1;return array;}}
   };
-  vm.runInNewContext(source+"\\nglobalThis.createK2ResearchApi=createK2ResearchApi;",context);
+  vm.runInNewContext(source+"\nglobalThis.createK2ResearchApi=createK2ResearchApi;",context);
   const storage=new Map(),locks=new Map();
   const env={ASESMEN_KV:{
     async get(key){return storage.has(key)?storage.get(key):null;},
