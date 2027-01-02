@@ -1063,7 +1063,8 @@ export default {
     const hivIntakeRoute =
       (url.pathname === "/api/hiv-psychosocial/link" && request.method === "POST") ||
       (url.pathname === "/api/hiv-psychosocial/claim" && request.method === "POST") ||
-      (url.pathname === "/api/hiv-psychosocial" && ["GET","POST"].includes(request.method));
+      (url.pathname === "/api/hiv-psychosocial" && ["GET","POST"].includes(request.method)) ||
+      (url.pathname === "/api/hiv-psychosocial/contact" && request.method === "GET");
     if (hivIntakeRoute) {
       let instrument = url.searchParams.get("instrument") || "";
       if (request.method !== "GET") {
@@ -1074,6 +1075,7 @@ export default {
       }
       if (url.pathname === "/api/hiv-psychosocial/link") return hivPsychosocialApi.createLink(request,env);
       if (url.pathname === "/api/hiv-psychosocial/claim") return hivPsychosocialApi.claim(request,env);
+      if (url.pathname === "/api/hiv-psychosocial/contact" && request.method === "GET") return hivPsychosocialApi.publicContact(request,url,env);
       if (url.pathname === "/api/hiv-psychosocial" && request.method === "GET") return hivPsychosocialApi.get(request,url,env);
       if (url.pathname === "/api/hiv-psychosocial" && request.method === "POST") return hivPsychosocialApi.save(request,env);
     }

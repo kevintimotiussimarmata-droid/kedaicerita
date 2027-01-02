@@ -395,3 +395,34 @@ test("K1 requires human-coverage acknowledgement and completes a protected 24-ho
   assert.equal(listedBody.assessments[0].scoringResult.safetyStatus, "perlu_tinjauan_langsung");
   assert.equal(listedBody.assessments[0].safetyProtocolVersion, "k1-human-follow-up-2026-12-v1");
 });
+
+
+test("valid K1/K2 invitation exposes the counselor profile for the client education contact card", async () => {
+  const h = createHarness();
+  const clientId = "CLI-K2-CONTACT-001";
+  h.storage.set("counselor:profile", JSON.stringify({
+    name: "Dhery Finanda",
+    photoDataUrl: "data:image/jpeg;base64,QUJD",
+    profession: "Peer Counselor",
+    whatsapp: "6281717131292"
+  }));
+  const issued = await h.api.createLink(request("https://app.test/api/hiv-psychosocial/link", {
+    method: "POST",
+    headers: { Authorization: "Bearer counselor-test" },
+    body: { clientId, instrument: "K2" }
+  }), h.env);
+  const invitation = await issued.json();
+  const url = new URL("https://app.test/api/hiv-psychosocial/contact");
+  url.searchParams.set("clientId", clientId);
+  url.searchParams.set("instrument", "K2");
+  url.searchParams.set("code", invitation.code);
+  const response = await h.api.publicContact(request(url.toString()), url, h.env);
+  assert.equal(response.status, 200);
+  const body = await response.json();
+  assert.equal(body.profile.name, "Dhery Finanda");
+  assert.equal(body.profile.whatsapp, "6281717131292");
+  assert.equal(body.profile.photoDataUrl, "data:image/jpeg;base64,QUJD");
+  const invalid = new URL(url);
+  invalid.searchParams.set("code", "X".repeat(48));
+  assert.equal((await h.api.publicContact(request(invalid.toString()), invalid, h.env)).status, 404);
+});

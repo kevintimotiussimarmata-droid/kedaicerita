@@ -260,7 +260,7 @@ test("K1, K2, and K3 respondent page restores consent and questionnaire UI with 
   const client=fs.readFileSync("hiv-psychosocial-client.js","utf8");
   assert.ok(page.includes('id="consent-panel"'));
   assert.ok(page.includes('id="quiz-panel"'));
-  assert.ok(page.includes("hiv-psychosocial-client.js?v=20270102-k2-k3-integrated-v1"));
+  assert.ok(page.includes("hiv-psychosocial-client.js?v=20270102-k2-education-v2"));
   assert.ok(worker.includes('instrument !== "K1" && instrument !== "K2" && instrument !== "K3"'));
   assert.ok(!worker.includes("K1 tetap menunggu protokol tindak lanjut manusia"));
   assert.ok(worker.includes("hivPsychosocialApi.createLink"));
@@ -305,7 +305,7 @@ test("K1, K2, and K3 use secure shareable links and K2 generates a local client-
   assert.ok(dashboard.includes("new window.QRCode"));
   assert.ok(!dashboard.includes("createK2QrDialog"));
   assert.ok(serviceWorker.includes("qrcodejs.js?v=20261211-k2-qr-v1"));
-  assert.ok(serviceWorker.includes("hiv-psychosocial-client.js?v=20270102-k2-k3-integrated-v1"));
+  assert.ok(serviceWorker.includes("hiv-psychosocial-client.js?v=20270102-k2-education-v2"));
 });
 
 test("historical HIV results and Jurnaling Klien remain available alongside K2 intake", () => {
@@ -514,4 +514,26 @@ test("K1/K2/K3 draft and final saves are serialized and navigation awaits server
   assert.doesNotMatch(client,/if\(saving\)return null/);
   assert.match(client,/await saveDraft\(false,nextStep\);step=nextStep;renderCurrentQuestion\(\)/);
   assert.match(client,/pendingSaves===0/);
+});
+
+
+test("K2 is the sole newly issued integrated instrument while legacy K3 remains readable", () => {
+  assert.equal(core.QUESTIONS.K2.length, 42);
+  assert.equal(core.QUESTIONS.K3.length, 18);
+  const dashboard = fs.readFileSync("hiv-psychosocial-dashboard.js", "utf8");
+  assert.match(dashboard, /Buat tautan K2/);
+  assert.match(dashboard, /K3 lama tidak lagi diterbitkan/);
+  assert.doesNotMatch(dashboard, /Buat tautan K3/);
+});
+
+test("client education distinguishes K1 from integrated K2 and launches WhatsApp using the profile contact", () => {
+  const education = fs.readFileSync("hiv-psychosocial-education.js", "utf8");
+  const client = fs.readFileSync("hiv-psychosocial-client.js", "utf8");
+  assert.match(education, /Edukasi dan dukungan • K1/);
+  assert.match(education, /Edukasi kesehatan seksual • K2/);
+  assert.match(education, /U=U/);
+  assert.match(education, /Doxy-PEP/);
+  assert.match(education, /https:\/\/wa\.me\//);
+  assert.match(education, /\/api\/hiv-psychosocial\/contact/);
+  assert.match(client, /HivPsychoeducation\.show\(instrument\)/);
 });
