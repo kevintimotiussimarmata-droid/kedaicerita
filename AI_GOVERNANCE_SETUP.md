@@ -40,7 +40,7 @@ Nilai secret tidak dapat dibaca kembali melalui API Cloudflare. Jangan memasukka
 
 ## Preview dan binding
 
-Preview menggunakan konfigurasi terisolasi: `APP_ENV=preview`, `IS_PREVIEW=true`, `PREVIEW_AI_ISOLATED_ENABLED=false`, KV namespace terpisah, dan Durable Object namespace preview. Jangan menambahkan secret produksi atau data klien ke preview. Production Worker memakai binding KV `ASESMEN_KV`, assets `ASSETS`, Durable Object `CLIENT_ACCESS_LOCKS`, R2 `DRAWING_PHOTOS`, Workers AI `AI`, dan version metadata `CF_VERSION_METADATA`.
+Worker produksi saat audit melaporkan `PREVIEW_AI_ISOLATED_ENABLED=true`; blok `[previews.vars]` secara eksplisit menetapkan `APP_ENV=preview`, `IS_PREVIEW=true`, dan `PREVIEW_AI_ISOLATED_ENABLED=false`, dengan KV namespace dan Durable Object namespace preview terpisah. Jangan menambahkan secret produksi atau data klien ke preview. Production Worker memakai binding KV `ASESMEN_KV`, assets `ASSETS`, Durable Object `CLIENT_ACCESS_LOCKS`, R2 `DRAWING_PHOTOS`, Workers AI `AI`, dan version metadata `CF_VERSION_METADATA`.
 
 ## Verifikasi
 
