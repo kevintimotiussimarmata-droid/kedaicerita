@@ -957,7 +957,7 @@ function mountAsesmenPwaControls() {
   }
   fetch("/api/version",{cache:"no-store",headers:{Accept:"application/json"}}).then(function(response){if(!response.ok)throw new Error("version endpoint unavailable");return response.json();}).then(function(data){
     var label=document.getElementById("app-version-label");if(label&&data.version)label.textContent="kedaicerita v."+String(data.version).replace(/^v\.?/i,"");if(data.version)document.documentElement.dataset.appVersion=data.version;
-  }).catch(function(){var label=document.getElementById("app-version-label");if(label)label.textContent="kedaicerita v.1.48.0";});
+  }).catch(function(){var label=document.getElementById("app-version-label");if(label)label.textContent="kedaicerita v.1.49.0";});
 }
 
 async function loadCounselorNotifications() {

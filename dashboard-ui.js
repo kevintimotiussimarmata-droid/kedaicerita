@@ -46,6 +46,17 @@
       sessionTools.prepend(labEntry);
     }
 
+    // Visual Stimulus Laboratory is a separate Indonesian-language experimental module.
+    if (!sessionTools.querySelector("[data-visual-stimulus-lab-entry]")) {
+      const visualEntry = document.createElement("a");
+      visualEntry.href = "visual-stimulus-lab.html";
+      visualEntry.dataset.visualStimulusLabEntry = "true";
+      visualEntry.className = "block rounded-2xl border border-sky-200 bg-white p-4 mb-4 shadow-sm hover:border-sky-400 focus:outline-none focus:ring-2 focus:ring-sky-500";
+      visualEntry.setAttribute("aria-label", "Buka Laboratorium Stimulus Visual, eksperimen persepsi dan perhatian visual");
+      visualEntry.innerHTML = '<div class="flex flex-wrap items-center justify-between gap-3"><div><p class="text-xs font-bold uppercase tracking-wider text-sky-700">Modul eksperimen · V1</p><h2 class="text-lg font-bold text-slate-900">Visual Stimulus Laboratory</h2><p class="text-sm text-slate-600">Pencarian Visual · Flanker · Rotasi Mental · Memori Visual</p></div><span class="rounded-xl bg-sky-700 px-4 py-2 text-sm font-semibold text-white">Buka Lab</span></div>';
+      sessionTools.prepend(visualEntry);
+    }
+
     const reportHeader = document.getElementById("report-client-title")?.closest(".glass-panel");
     const alerts = document.getElementById("clinical-alerts");
     const validity = document.getElementById("response-validity-box");
