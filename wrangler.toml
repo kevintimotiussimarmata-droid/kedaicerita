@@ -49,8 +49,8 @@ APP_ENV = "production"
 PREVIEW_AI_ISOLATED_ENABLED = "true"
 AI_ENABLED = "true"
 CLINICAL_GATE_ENABLED = "true"
-# Hanya provider klinis Qwen/Workers AI yang diizinkan; provider eksternal tanpa kredensial tidak diregistrasikan.
-# Registry ini disinkronkan dengan secret yang benar-benar tersedia di Cloudflare produksi.
+# Runtime snapshot is synchronized with Cloudflare production on 2027-01-02.
+# The configured clinical provider label is not a supported router ID; clinical calls fail closed.
 ACTIVE_AI_PROVIDERS = "deepseek v4.1"
 # Provider klinis yang diizinkan tetap memerlukan consent klien dan validasi backend.
 CLINICAL_AI_CLINICAL_SCOPE_APPROVED_PROVIDERS = "deepseek v4.1"

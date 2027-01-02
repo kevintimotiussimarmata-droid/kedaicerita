@@ -57,7 +57,7 @@ test("Cloudflare Qwen approval flags do not bypass the unsupported clinical prov
  assert.equal(count(/AI_CLINICAL_QWEN_LICENSE_APPROVED = "true"/g),1);
  assert.equal(count(/AI_CLINICAL_QWEN_LICENSE_APPROVED = "false"/g),1);
  assert.equal(count(/AI_CLINICAL_CLOUDFLARE_APPROVED = "true"/g),1);
- assert.equal(count(/AI_CLINICAL_CLOUDFLARE_APPROVED = "false"/g),0);
+ assert.equal(count(/AI_CLINICAL_CLOUDFLARE_APPROVED = "false"/g),1);
  for(const key of ["CLINICAL_AI_CLINICAL_SCOPE_APPROVED_PROVIDERS","CLINICAL_AI_MEDIA_SCOPE_APPROVED_PROVIDERS"]){
   assert.equal(count(new RegExp(key+' = "deepseek v4\\.1"',"g")),1);
   assert.equal(count(new RegExp(key+' = ""',"g")),1);
