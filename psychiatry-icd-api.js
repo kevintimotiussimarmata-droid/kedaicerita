@@ -90,6 +90,10 @@ export function createWhoIcdApi({ fetchImpl = fetch, now = () => Date.now() } = 
   async function search(request, url, env) {
     if (request.method !== "GET") return jsonResponse({ ok: false, code: "METHOD_NOT_ALLOWED" }, 405);
     const query = String(url.searchParams.get("q") || "").trim();
+    const looksLikeIdentifier = /(?:[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,})|(?:\b\d{6,}\b)|(?:\b\d{1,2}[/-]\d{1,2}[/-]\d{2,4}\b)/i.test(query);
+    if (looksLikeIdentifier) {
+      return jsonResponse({ ok: false, code: "POTENTIAL_IDENTIFIER", message: "Masukkan istilah klasifikasi umum saja; email, nomor identitas, nomor telepon, atau tanggal pribadi tidak boleh dikirim." }, 400);
+    }
     if (query.length < 2 || query.length > 120) {
       return jsonResponse({ ok: false, code: "INVALID_QUERY", message: "Masukkan istilah umum sepanjang 2–120 karakter." }, 400);
     }
