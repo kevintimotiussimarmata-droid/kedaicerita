@@ -103,6 +103,9 @@ jobs:
           grep -q 'data-visual-stimulus-lab-entry' dashboard-ui.js
           grep -q 'visual-stimulus-lab.html' sw-v11.js
           grep -q 'visual-stimulus-lab.js?v=20270102-visual-experiment-designer-v1' sw-v11.js
+          grep -q 'function normalizeConfig' visual-stimulus-lab.js
+          grep -q 'function designer' visual-stimulus-lab.js
+          grep -q 'configuration:s.config' visual-stimulus-lab.js
           node --test tests/visual-stimulus-lab.test.js
           test -f hasil-asesmen-responsive.css
           grep -q 'kedaicerita v.1.50.0' app-v20261210.js
