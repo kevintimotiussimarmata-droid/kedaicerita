@@ -39,3 +39,16 @@ test("production Worker bindings stay within the Cloudflare Free plan variable l
     "unused empty compatibility model binding must not consume a production variable slot");
   assert.ok(names.includes("APP_VERSION"), "release version binding must remain available");
 });
+
+test("unused empty compatibility bindings do not consume Worker variable slots", async () => {
+  const config = await readFile(new URL("../wrangler.toml", import.meta.url), "utf8");
+  const varsStart = config.indexOf("[vars]");
+  const varsEnd = config.indexOf("\n[triggers]", varsStart);
+  const names = [...config.slice(varsStart, varsEnd).matchAll(/^([A-Z][A-Z0-9_]*)\s*=/gm)].map((match) => match[1]);
+  assert.ok(names.length <= 54,
+    `production text variables (${names.length}) leave room for ten Worker secrets within Cloudflare Free's 64-variable limit`);
+  assert.ok(!names.includes("OPENAI_COMPAT_BASE_URL"));
+  assert.ok(!names.includes("OPENAI_COMPAT_VISION_MODEL"));
+  assert.ok(names.includes("OPENAI_COMPAT_MODEL"),
+    "The clinical compatibility model selector remains available");
+});
