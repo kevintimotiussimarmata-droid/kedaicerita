@@ -28,11 +28,11 @@ export function createK2ResearchApi(deps) {
     if (parsed.body?.ethicsApprovalConfirmed !== true) return jsonResponse({ok:false,code:"K2_RESEARCH_ETHICS_CONFIRMATION_REQUIRED",message:"Konfirmasi bahwa protokol penelitian dan lembar persetujuan telah ditinjau sesuai ketentuan etik wajib diberikan."},422);
     const ttlDays = Math.max(1,Math.min(90,Number(parsed.body?.ttlDays)||30));
     const campaign = {
-      type:"k2_research_campaign", name, researcherName, contact, purpose, retentionDays, createdAt:new Date(now).toISOString(),
+      type:"k2_research_campaign", name, researcherName, contact, purpose, retentionDays, createdAt:new Date(now).toISOString(), retentionExpiresAt:now+retentionDays*86400000,
       createdBy:String(actor.user||"counselor").slice(0,120), expiresAt:now+ttlDays*86400000,
       consentVersion:CONSENT_VERSION, participantCount:0, status:"active"
     };
-    try { await env.ASESMEN_KV.put(campaignKey(hash),JSON.stringify(campaign),{expirationTtl:ttlDays*86400}); }
+    try { await env.ASESMEN_KV.put(campaignKey(hash),JSON.stringify(campaign),{expirationTtl:retentionDays*86400}); }
     catch (_) { return jsonResponse({ok:false,message:"QR penelitian belum dapat dibuat. Coba kembali."},503); }
     const base = new URL("/hiv-assessment.html",request.url);
     base.searchParams.set("instrument","K2");
@@ -76,7 +76,7 @@ export function createK2ResearchApi(deps) {
       const record=Object.assign(defaultClientRecord(clientId),{
         createdAt:now,updatedAt:now,createdByResearch:true,
         registrationSource:"k2_research",registrationStatus:"research_participant",
-        research:{campaignHash,projectName:campaign.name,consent:{accepted:true,version:CONSENT_VERSION,acceptedAt:now,campaignCodeHash:campaignHash},demographics:{ageRange:ageRange||null}}
+        research:{campaignHash,projectName:campaign.name,retentionExpiresAt:campaign.retentionExpiresAt,consent:{accepted:true,version:CONSENT_VERSION,acceptedAt:now,campaignCodeHash:campaignHash},demographics:{ageRange:ageRange||null}}
       });
       let created;
       try { created=await callClientAccessLock(clientId,env,{type:"client_record_registration_create",clientId,record}); }
@@ -98,13 +98,13 @@ export function createK2ResearchApi(deps) {
         await env.ASESMEN_KV.put("hiv-psychosocial-link:"+codeHash,JSON.stringify(invitation),{expirationTtl:7*86400});
         const indexed=await callClientAccessLock(clientId,env,{type:"client_record_hiv_assessment_link_add",clientId,assessmentId,instrument:"K2",now:Date.now()});
         if (!indexed || indexed.ok!==true) throw new Error("ASSESSMENT_INDEX_FAILED");
-        await env.ASESMEN_KV.put("k2-research-participant:"+campaignHash+":"+clientId,JSON.stringify({clientId,sessionId:assessmentId,createdAt:now,status:"invited",ageRange:ageRange||null}));
+        await env.ASESMEN_KV.put("k2-research-participant:"+campaignHash+":"+clientId,JSON.stringify({clientId,sessionId:assessmentId,createdAt:now,status:"invited",ageRange:ageRange||null,retentionExpiresAt:campaign.retentionExpiresAt}),{expirationTtl:Math.max(1,Math.ceil((campaign.retentionExpiresAt-Date.now())/1000))});
         const link=new URL("/hiv-assessment.html",request.url);
         link.searchParams.set("client",clientId);link.searchParams.set("instrument","K2");link.searchParams.set("code",linkCode);link.searchParams.set("researchConsent","1");
         link.hash=new URLSearchParams({access:accessToken}).toString();
         campaign.participantCount=Number(campaign.participantCount||0)+1;
         campaign.lastParticipantAt=new Date().toISOString();
-        await env.ASESMEN_KV.put(campaignKey(campaignHash),JSON.stringify(campaign),{expirationTtl:Math.max(60,Math.ceil((campaign.expiresAt-Date.now())/1000))});
+        await env.ASESMEN_KV.put(campaignKey(campaignHash),JSON.stringify(campaign),{expirationTtl:Math.max(1,Math.ceil((campaign.retentionExpiresAt-Date.now())/1000))});
         return noStore(jsonResponse({ok:true,clientId,sessionId:assessmentId,assessmentUrl:link.toString(),consentVersion:CONSENT_VERSION,consentAcceptedAt:record.research.consent.acceptedAt},201));
       } catch (_) {
         return jsonResponse({ok:false,message:"ID Klien telah dibuat, tetapi sesi K2 belum berhasil disiapkan. Hubungi pengelola penelitian dengan ID "+clientId+"; jangan mengirim formulir berulang kali."},503);
@@ -122,7 +122,7 @@ export function createK2ResearchApi(deps) {
     for(const item of page.keys||[]){
       try{
         const raw=await env.ASESMEN_KV.get(item.name),c=JSON.parse(raw||"null");
-        if(c&&c.type==="k2_research_campaign")campaigns.push({campaignId:item.name.slice(CAMPAIGN_PREFIX.length),name:c.name,researcherName:c.researcherName,createdAt:c.createdAt,expiresAt:new Date(c.expiresAt).toISOString(),participantCount:Number(c.participantCount)||0,status:c.status});
+        if(c&&c.type==="k2_research_campaign")campaigns.push({campaignId:item.name.slice(CAMPAIGN_PREFIX.length),name:c.name,researcherName:c.researcherName,createdAt:c.createdAt,expiresAt:new Date(c.expiresAt).toISOString(),retentionExpiresAt:new Date(c.retentionExpiresAt).toISOString(),participantCount:Number(c.participantCount)||0,status:c.status});
       }catch(_){}
     }
     campaigns.sort((a,b)=>String(b.createdAt).localeCompare(String(a.createdAt)));
