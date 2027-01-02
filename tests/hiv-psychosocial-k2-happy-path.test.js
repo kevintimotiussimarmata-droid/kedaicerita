@@ -206,19 +206,20 @@ test("K2 supports a complete counselor-to-respondent intake, draft resume, devic
 
   const answers = {};
   for (let n = 1; n <= 24; n++) answers["k2_" + String(n).padStart(2, "0")] = n % 2 ? 4 : 1;
+  for (let n = 1; n <= 18; n++) answers["k3_" + String(n).padStart(2, "0")] = "Tidak ingin menjawab";
   const submitted = await h.api.save(request("https://app.test/api/hiv-psychosocial", {
     method: "POST",
     headers,
     body: {
       clientId, instrument: "K2", code: h.code, consent,
-      answers, completed: true, currentQuestionIndex: 23
+      answers, completed: true, currentQuestionIndex: 41
     }
   }), h.env);
   assert.equal(submitted.status, 200);
   const submittedBody = await submitted.json();
   assert.equal(submittedBody.status, "completed");
-  assert.equal(submittedBody.answeredCount, 24);
-  assert.equal(submittedBody.totalItems, 24);
+  assert.equal(submittedBody.answeredCount, 42);
+  assert.equal(submittedBody.totalItems, 42);
 
   const completed = await h.api.get(request(getUrl(), { headers }), new URL(getUrl()), h.env);
   const completedBody = await completed.json();
