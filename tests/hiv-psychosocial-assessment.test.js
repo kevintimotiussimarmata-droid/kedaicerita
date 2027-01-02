@@ -147,7 +147,7 @@ test("K2 reverses every even-numbered item and applies the 24-96 total bands", (
   const favorable = core.score("K2", favorableAnswers);
   assert.equal(favorable.answeredCount, 42);
   assert.equal(favorable.complete, true);
-  assert.deepEqual(Array.from(favorable.dimensions, d => d.score), [24,24,24,24]);
+  assert.deepEqual(Array.from(favorable.dimensions, d => d.score), [24,24,24,24,null]);
   assert.equal(favorable.total.score, 96);
   assert.match(favorable.total.category, /tinggi/i);
 
@@ -155,7 +155,7 @@ test("K2 reverses every even-numbered item and applies the 24-96 total bands", (
   for (let n = 1; n <= 24; n++) rawAgree["k2_" + String(n).padStart(2,"0")] = 4;
   for (let n = 1; n <= 18; n++) rawAgree["k3_" + String(n).padStart(2,"0")] = "Tidak ingin menjawab";
   const reversed = core.score("K2", rawAgree);
-  assert.deepEqual(Array.from(reversed.dimensions, d => d.score), [15,15,15,15]);
+  assert.deepEqual(Array.from(reversed.dimensions, d => d.score), [15,15,15,15,null]);
   assert.equal(reversed.total.score, 60);
   assert.equal(reversed.total.category, "Sedang");
 });
@@ -298,7 +298,7 @@ test("K1, K2, and K3 use secure shareable links and K2 generates a local client-
   const serviceWorker=fs.readFileSync("sw-v11.js","utf8");
   assert.ok(index.includes("qrcodejs.js?v=20261211-k2-qr-v1"));
   assert.ok(dashboard.includes("Buat tautan K1"));
-  assert.ok(dashboard.includes("Buat tautan K2") && dashboard.includes("Buat tautan K3"));
+  assert.ok(dashboard.includes("Buat tautan K2") && !dashboard.includes("Buat tautan K3"));
   assert.ok(dashboard.includes('link.searchParams.set("instrument",instrument)'));
   assert.ok(dashboard.includes('safetyProtocolVersion="k1-human-follow-up-2026-12-v1"'));
   assert.ok(dashboard.includes("navigator.clipboard.writeText"));
