@@ -31,8 +31,8 @@ mbsr:["Perhatikan posisi tubuh dan titik kontak.","Amati napas alami tanpa memak
 const roadmap=[
 ["Katalog 14 framework + router edukatif","Tersedia pada MVP"],
 ["Lembar refleksi CBT, REBT, ACT, SFBT, MI, DBT, PPT, Narrative, MBSR","Tersedia lokal; tanpa penyimpanan"],
-["Emotion Regulation & Mindfulness Laboratory","Rencana"],
-["Journaling dan Personal Growth Explorer","Integrasi dengan Jurnaling Klien; rencana"],
+["Emotion Regulation & Mindfulness Laboratory","Tersedia"],
+["Personal Growth & Journaling Explorer","Tersedia lokal; tanpa penyimpanan"],
 ["Relationship Workspace & Grief Support","Rencana"],
 ["Case Formulation & Intervention Planner","Rencana; wajib tinjauan profesional"],
 ["Progress Tracker & Documentation Generator","Integrasi modul yang ada; rencana"],
