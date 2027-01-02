@@ -33,7 +33,7 @@ test("external module navigation uses the existing dashboard navigation handler"
 });
 
 test("dashboard navigation cache version is synchronized with the PWA shell", () => {
-  const version = "dashboard-ui.js?v=20270102-unified-dashboard-nav-v1";
+  const version = "dashboard-ui.js?v=20261216-telehealth-legacy-route-v1-journal-single-owner-v3-unified-nav-v1";
   assert.ok(index.includes(version), "index.html must load the new dashboard navigation version");
   assert.ok(serviceWorker.includes("/" + version), "service worker must precache the same dashboard navigation version");
 });
