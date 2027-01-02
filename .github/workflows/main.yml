@@ -1104,8 +1104,8 @@ jobs:
           grep -Fq 'id="kedai-psikiatri"' <<< "$psychiatry_page"
           grep -Fq 'id="klinik-psikiatri"' <<< "$psychiatry_page"
           curl --fail --silent --show-error --location --retry 5 --retry-all-errors --retry-delay 2 "$base/psychiatry-laboratory.css?v=20270102-psychiatry-hub-v2" >/dev/null
-          grep -Fq 'psychiatry-engines.js?v=20270102-six-engines-v2' <<< "$psychiatry_page"
-          knowledge_engines_js="$(curl --fail --silent --show-error --location --retry 5 --retry-all-errors --retry-delay 2 "$base/psychiatry-engines.js?v=20270102-six-engines-v2")"
+          grep -Fq 'psychiatry-engines.js?v=20270102-six-engines-v3' <<< "$psychiatry_page"
+          knowledge_engines_js="$(curl --fail --silent --show-error --location --retry 5 --retry-all-errors --retry-delay 2 "$base/psychiatry-engines.js?v=20270102-six-engines-v3")"
           grep -Fq 'WHO-MHGAP-3-2023' <<< "$knowledge_engines_js"
           grep -Fq 'knowledgeSources' <<< "$knowledge_engines_js"
           grep -Fq 'clinical-workspace-clean.css?v=20261216-clean-shell-v1' <<< "$html"
