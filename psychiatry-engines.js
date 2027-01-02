@@ -86,6 +86,36 @@
       note: "Pedoman nasional khusus skizofrenia. Periksa dokumen lengkap, tanggal berlaku, dan konteks fasilitas sebelum digunakan."
     },
     {
+      id: "WHO-MHGAP-IG-3",
+      title: "mhGAP guideline — third edition",
+      category: "Pedoman klinis",
+      publisher: "World Health Organization",
+      jurisdiction: "Internasional",
+      version: "Third edition (2023)",
+      url: "https://www.who.int/publications/i/item/9789240084278",
+      note: "Edisi ketiga WHO untuk kondisi mental, neurologis, dan penggunaan zat. Gunakan edisi yang berlaku dan adaptasi nasional."
+    },
+    {
+      id: "WHO-ICD-SUPPORTED-CLASSIFICATIONS",
+      title: "WHO ICD — supported classifications, versions, and languages",
+      category: "Klasifikasi",
+      publisher: "World Health Organization",
+      jurisdiction: "Internasional",
+      version: "Daftar release dan bahasa yang dipublikasikan WHO",
+      url: "https://icd.who.int/docs/icd-api/SupportedClassifications/",
+      note: "Periksa ketersediaan release, linearization, dan bahasa secara langsung; jangan mengasumsikan terjemahan Bahasa Indonesia tersedia."
+    },
+    {
+      id: "OPENFDA-DRUG-LABEL",
+      title: "openFDA — drug labeling API",
+      category: "Informasi obat",
+      publisher: "U.S. Food and Drug Administration",
+      jurisdiction: "Amerika Serikat",
+      version: "Data label SPL yang dipublikasikan",
+      url: "https://open.fda.gov/apis/drug/label/",
+      note: "Data label terstruktur AS; FDA menyatakan data tidak diverifikasi dan tidak boleh menjadi satu-satunya dasar keputusan perawatan."
+    },
+    {
       id: "WHO-MHGAP-IG-2",
       title: "mhGAP Intervention Guide — Version 2.0",
       category: "Pedoman klinis",
