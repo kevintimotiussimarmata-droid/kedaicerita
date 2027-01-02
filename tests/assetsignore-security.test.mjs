@@ -34,7 +34,7 @@ test("every local module imported by worker.js is excluded from public static as
 });
 
 test("PWA shell does not precache backend-only modules excluded from public assets", () => {
-  for (const modulePath of ["clinical-assessment-schema.js", "clinical-assessment-scoring.js", "hiv-psychosocial-worker.js"]) {
+  for (const modulePath of ["clinical-assessment-schema.js", "clinical-assessment-scoring.js", "hiv-psychosocial-worker.js", "k2-research-worker.js"]) {
     assert.ok(assetsIgnore.includes(modulePath), `Backend module "${modulePath}" must remain excluded from public assets`);
     assert.ok(!activeServiceWorker.includes("/" + modulePath), `PWA shell must not precache backend-only module "${modulePath}"`);
   }
