@@ -107,6 +107,7 @@ jobs:
           test -f visual-stimulus-lab.js
           grep -q 'Laboratorium Stimulus Visual' visual-stimulus-lab.html
           grep -q 'data-visual-stimulus-lab-entry' dashboard-ui.js
+          node --test tests/unified-dashboard-navigation.test.mjs
           grep -q 'visual-stimulus-lab.html' sw-v11.js
           grep -q 'visual-stimulus-lab.js?v=20270102-visual-experiment-designer-v1' sw-v11.js
           grep -q 'function normalizeConfig' visual-stimulus-lab.js
