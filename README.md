@@ -153,7 +153,8 @@ Kunci API provider disimpan sebagai Cloudflare Worker Secrets; status `GET /api/
 
 ### Status jalur pemrosesan klinis (runtime 2 Januari 2027)
 
-- Router klinis di kode mengenali provider ID `gemini`, `grok`, `qwen`, `openrouter`, `xai`, dan `compat`. Nilai runtime Cloudflare saat audit adalah `deepseek v4.1` pada `ACTIVE_AI_PROVIDERS`, `CLINICAL_AI_PRIMARY_PROVIDER`, dan kedua allowlist scope. Nilai itu tidak cocok dengan provider ID yang didukung; permintaan klinis ditolak secara fail-closed sebelum adapter mengirim data.
+- Router klinis di kode mengenali provider ID `gemini`, `grok`, `qwen`, `openrouter`, `xai`, dan `compat`.
+- Gerbang klinis juga memeriksa `DPA_APPROVED_PROVIDERS` sebagai persetujuan pemrosesan data provider; flag ini tidak dapat menggantikan consent klien atau validasi teknis. `deepseek v4.1` tidak lolos validasi provider ID meskipun allowlist runtime memuat label tersebut. Nilai runtime Cloudflare saat audit adalah `deepseek v4.1` pada `ACTIVE_AI_PROVIDERS`, `CLINICAL_AI_PRIMARY_PROVIDER`, dan kedua allowlist scope. Nilai itu tidak cocok dengan provider ID yang didukung; permintaan klinis ditolak secara fail-closed sebelum adapter mengirim data.
 - Flag model/lisensi Qwen yang masih bernilai true bukan bukti Qwen menjadi provider aktif: primary provider dan allowlist runtime saat ini menunjuk ke nilai yang tidak didukung.
 - `PREVIEW_AI_ISOLATED_ENABLED=true` pada konfigurasi produksi tercatat apa adanya untuk sinkronisasi. Blok preview sendiri tetap menetapkan `PREVIEW_AI_ISOLATED_ENABLED=false`, sehingga preview tidak diberi akses jalur klinis.
 - Jangan mengubah label `deepseek v4.1` menjadi provider klinis yang dianggap aktif tanpa adapter klinis DeepSeek yang benar-benar terimplementasi dan diuji. Model `deepseek-v4.1` yang terdaftar pada RelinkGateway adalah konfigurasi AI Assistant umum.
