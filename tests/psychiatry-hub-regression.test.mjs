@@ -1,0 +1,43 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
+
+const html = await readFile(new URL("../psychiatry-laboratory.html", import.meta.url), "utf8");
+const css = await readFile(new URL("../psychiatry-laboratory.css", import.meta.url), "utf8");
+const workflow = await readFile(new URL("../psych-tools-workflow-htp-v3.js", import.meta.url), "utf8");
+const index = await readFile(new URL("../index.html", import.meta.url), "utf8");
+const serviceWorker = await readFile(new URL("../sw-v11.js", import.meta.url), "utf8");
+
+test("psychiatry hub exposes separate Kedai and Klinik sections with working navigation", () => {
+  assert.match(html, /id="kedai-psikiatri"/);
+  assert.match(html, /id="klinik-psikiatri"/);
+  assert.match(html, /href="#kedai-psikiatri"/);
+  assert.match(html, /href="#klinik-psikiatri"/);
+  assert.match(workflow, /Kedai Psikiatri/);
+  assert.match(workflow, /Klinik Psikiatri/);
+  assert.match(workflow, /psychiatry-laboratory\.html#kedai-psikiatri/);
+  assert.match(workflow, /psychiatry-laboratory\.html#klinik-psikiatri/);
+});
+
+test("psychiatry hub states clinical, privacy, and copyright boundaries", () => {
+  assert.match(html, /bukan alat diagnosis/i);
+  assert.match(html, /tidak menerima atau menyimpan data pasien/i);
+  assert.match(html, /Keputusan klinis tetap berada pada/i);
+  assert.match(html, /AI tidak menetapkan diagnosis atau kode secara mandiri/i);
+  assert.match(html, /DSM-5-TR tidak direproduksi/i);
+  assert.match(html, /release, linearization, bahasa, dan versi API wajib dicatat/i);
+});
+
+test("psychiatry hub uses the versioned stylesheet and remains responsive/accessibility-aware", () => {
+  assert.match(html, /psychiatry-laboratory\.css\?v=20270102-psychiatry-hub-v1/);
+  assert.match(css, /@media\(max-width:680px\)/);
+  assert.match(css, /:focus-visible/);
+  assert.match(css, /prefers-reduced-motion:reduce/);
+});
+
+test("psychiatry hub is linked from the app and included in the PWA shell", () => {
+  assert.match(index, /psych-tools-workflow-htp-v3\.js\?v=20270102-psychiatry-hub-v1/);
+  assert.match(serviceWorker, /psychiatry-laboratory\.html/);
+  assert.match(serviceWorker, /psychiatry-laboratory\.css\?v=20270102-psychiatry-hub-v1/);
+  assert.match(serviceWorker, /asesmen-klinis-shell-v93-psychiatry-hub-v1-/);
+});
